@@ -82,65 +82,129 @@ async function seedUsers() {
 }
 
 async function seedSiteConfig() {
-  await SiteConfig.findOneAndUpdate(
-    { key: 'default' },
-    {
-      $setOnInsert: {
-        key: 'default',
-        legalName: 'Life Warriors Limited',
-        listingStatus: 'Not Yet Listed (Pre-IPO / Investor-Ready)',
-        cin: '[CIN Placeholder — e.g. U85100BR202XPLCXXXXXX]',
-        isin: '[ISIN Placeholder — Pending Demat / Listing]',
-        nseSymbol: 'Unlisted',
-        bseCode: 'Unlisted',
-        registeredOffice: '[Registered Office Address], Patna, Bihar — [PIN Code], India',
-        corporateOffice: '[Corporate Office Address], Patna, Bihar, India',
-        stockSnapshot: {
-          priceLabel: '[Pre-IPO]',
-          currency: 'INR',
-          changeLabel: 'Pending Exchange Listing',
-          trend: 'neutral',
-          exchangeNote: 'Delayed market feed activates upon NSE/BSE listing.',
-          asOnLabel: 'As on December 2026',
-        },
-        latestResultsLabel: '[FY 2025-26 — Audited Statement Pending Upload]',
-        nextAgmDateLabel: '[AGM Date TBD — Notice to be issued]',
-        nextAgmIsoDate: '',
-        nextAgmVenue: 'Patna, Bihar / Video Conferencing (OAVM)',
-        irContact: {
-          name: '[Investor Relations Head Name]',
-          designation: 'Head — Investor Relations',
-          email: 'contact@lifeswarrior.com',
-          phone: '+91 98350 12345',
-        },
-        complianceOfficer: {
-          name: '[Company Secretary Name]',
-          designation: 'Company Secretary & Compliance Officer',
-          email: 'support@lifeswarrior.com',
-          phone: '+91 98350 12345',
-        },
-      },
+  const existing = await SiteConfig.findOne({ key: 'default' });
+  const verifiedAddress =
+    'Ward No. 39, Near Anand Public School, Nakku Sthan, Mohanpur, Samastipur - 848101, Bihar, India';
+  const verifiedEmail = 'lifewarriorsoffical@gmail.com';
+  const verifiedPhone = '+91 93419 14503';
+
+  const defaults = {
+    key: 'default',
+    legalName: 'Life Warriors Limited',
+    listingStatus: 'Public Limited Company (Unlisted)',
+    cin: '',
+    gstin: '',
+    isin: '',
+    nseSymbol: 'Unlisted',
+    bseCode: 'Unlisted',
+    registeredOffice: verifiedAddress,
+    corporateOffice: verifiedAddress,
+    supportEmail: verifiedEmail,
+    supportPhone: verifiedPhone,
+    stockSnapshot: {
+      priceLabel: 'Unlisted',
+      currency: 'INR',
+      changeLabel: 'Pre-Listing Corporate Stage',
+      trend: 'neutral',
+      exchangeNote: 'Delayed market feed activates upon NSE/BSE listing.',
+      asOnLabel: 'As on December 2026',
     },
-    { upsert: true, new: true }
-  );
-  console.log('[seed] SiteConfig ensured.');
+    latestResultsLabel: 'Financial statements published upon audit sign-off',
+    nextAgmDateLabel: 'Announced via formal AGM notice',
+    nextAgmIsoDate: '',
+    nextAgmVenue: 'Samastipur, Bihar / Video Conferencing (OAVM)',
+    irContact: {
+      name: 'Investor Relations Desk',
+      designation: 'Investor Relations',
+      email: verifiedEmail,
+      phone: verifiedPhone,
+    },
+    complianceOfficer: {
+      name: 'Grievance & Compliance Desk',
+      designation: 'Compliance & Grievance Officer',
+      email: verifiedEmail,
+      phone: verifiedPhone,
+    },
+    rtaDetails: {
+      name: 'To be notified upon listing appointment',
+      address: verifiedAddress,
+      email: verifiedEmail,
+      phone: verifiedPhone,
+      website: '',
+    },
+    chairmanMessage: {
+      heading: 'From Local Trust to Scalable Healthcare Infrastructure',
+      authorName: 'Mukul Raj',
+      authorTitle: 'Founder & Director',
+      quote:
+        'Every family deserves transparent pricing, verified medical providers, and real-time visibility into their care. Starting from Samastipur and Patna, we are building the digital backbone that unites patients, doctors, hospitals, diagnostic labs, and home caregivers on one accountable platform.',
+      asOnDate: 'December 2026',
+    },
+  };
+
+  if (!existing) {
+    await SiteConfig.create(defaults);
+  } else {
+    // Replace remaining placeholder strings with verified identity while preserving custom CEO edits.
+    const isPh = (v) => !v || /\[|placeholder|example\.com|98350 12345|lifeswarrior\./i.test(String(v));
+    if (isPh(existing.cin)) existing.cin = '';
+    if (isPh(existing.isin)) existing.isin = '';
+    if (isPh(existing.registeredOffice)) existing.registeredOffice = verifiedAddress;
+    if (isPh(existing.corporateOffice)) existing.corporateOffice = verifiedAddress;
+    if (!existing.supportEmail || isPh(existing.supportEmail)) existing.supportEmail = verifiedEmail;
+    if (!existing.supportPhone || isPh(existing.supportPhone)) existing.supportPhone = verifiedPhone;
+    if (isPh(existing.listingStatus) || existing.listingStatus.includes('Pre-IPO')) {
+      existing.listingStatus = 'Public Limited Company (Unlisted)';
+    }
+    if (isPh(existing.latestResultsLabel)) existing.latestResultsLabel = defaults.latestResultsLabel;
+    if (isPh(existing.nextAgmDateLabel)) existing.nextAgmDateLabel = defaults.nextAgmDateLabel;
+    if (isPh(existing.nextAgmVenue) || existing.nextAgmVenue.includes('Patna, Bihar')) {
+      existing.nextAgmVenue = defaults.nextAgmVenue;
+    }
+    if (existing.stockSnapshot && isPh(existing.stockSnapshot.priceLabel)) {
+      existing.stockSnapshot.priceLabel = 'Unlisted';
+      existing.stockSnapshot.changeLabel = 'Pre-Listing Corporate Stage';
+    }
+    if (existing.irContact) {
+      if (isPh(existing.irContact.name)) existing.irContact.name = defaults.irContact.name;
+      if (isPh(existing.irContact.email)) existing.irContact.email = verifiedEmail;
+      if (isPh(existing.irContact.phone)) existing.irContact.phone = verifiedPhone;
+    }
+    if (existing.complianceOfficer) {
+      if (isPh(existing.complianceOfficer.name)) existing.complianceOfficer.name = defaults.complianceOfficer.name;
+      if (isPh(existing.complianceOfficer.email)) existing.complianceOfficer.email = verifiedEmail;
+      if (isPh(existing.complianceOfficer.phone)) existing.complianceOfficer.phone = verifiedPhone;
+    }
+    if (existing.rtaDetails) {
+      if (isPh(existing.rtaDetails.name)) existing.rtaDetails.name = defaults.rtaDetails.name;
+      if (isPh(existing.rtaDetails.address)) existing.rtaDetails.address = verifiedAddress;
+      if (isPh(existing.rtaDetails.email)) existing.rtaDetails.email = verifiedEmail;
+      if (isPh(existing.rtaDetails.phone)) existing.rtaDetails.phone = verifiedPhone;
+    }
+    if (existing.chairmanMessage && (isPh(existing.chairmanMessage.authorName) || existing.chairmanMessage.authorName === 'Founder & Director')) {
+      existing.chairmanMessage.authorName = 'Mukul Raj';
+      existing.chairmanMessage.authorTitle = 'Founder & Director';
+    }
+    await existing.save();
+  }
+  console.log('[seed] SiteConfig verified with Life Warriors Limited details.');
 }
 
 async function seedMembersAndAvailability() {
   // Exact 7 company members: 3 Directors (1st Founder & Director, 2nd & 3rd Director) + 4 Shareholders (1st CEO & CFO, 2nd & 3rd CTO, 4th Shareholder)
   const memberSpecs = [
     {
-      name: '[Founder & Director Name]',
+      name: 'Mukul Raj',
       slug: 'director-1',
       designation: 'Founder & Director',
       department: 'Board of Directors',
       category: 'board',
       committees: ['Stakeholders Relationship Committee', 'Risk Management Committee'],
-      din: '[DIN Placeholder]',
+      din: '',
       shareholdingLabel: '',
-      email: 'contact@lifeswarrior.com',
-      shortBio: 'Founder leading company vision, provider-network governance, and pan-India expansion from Patna and Samastipur.',
-      bio: '[Placeholder biography: Founder & Director overseeing corporate strategy, transparent healthcare delivery, and long-term growth.]',
+      email: 'mukul2002raj@gmail.com',
+      shortBio: 'Founder leading company vision, provider-network governance, and expansion from Samastipur and Patna across India.',
+      bio: 'Founder & Director of Life Warriors Limited overseeing corporate strategy, verified healthcare partnerships, and long-term growth.',
       isBookable: true,
       approvalPolicy: 'manual',
       defaultDurationMinutes: 30,
@@ -148,20 +212,20 @@ async function seedMembersAndAvailability() {
       supportedModes: ['video', 'in_person'],
       sortOrder: 1,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[Director 2 Name]',
+      name: 'Raushan Kumar Sah',
       slug: 'director-2',
       designation: 'Director',
       department: 'Board of Directors',
       category: 'board',
       committees: ['Audit Committee', 'Risk Management Committee'],
-      din: '[DIN Placeholder]',
+      din: '',
       shareholdingLabel: '',
-      email: 'contact@lifeswarrior.com',
-      shortBio: 'Director supporting operations, partner onboarding standards, and regulatory compliance.',
-      bio: '[Placeholder biography: Board Director profile to be updated prior to publication.]',
+      email: 'sahr31760@gmail.com',
+      shortBio: 'Director supporting local operations, partner onboarding standards, and regulatory compliance.',
+      bio: 'Director of Life Warriors Limited contributing to operational governance, quality checks, and city-hub execution.',
       isBookable: true,
       approvalPolicy: 'manual',
       defaultDurationMinutes: 30,
@@ -169,20 +233,20 @@ async function seedMembersAndAvailability() {
       supportedModes: ['video', 'phone', 'in_person'],
       sortOrder: 2,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[Director 3 Name]',
+      name: 'Nitesh Kumar',
       slug: 'director-3',
       designation: 'Director',
       department: 'Board of Directors',
       category: 'board',
       committees: ['Nomination & Remuneration Committee', 'CSR & ESG Committee'],
-      din: '[DIN Placeholder]',
+      din: '',
       shareholdingLabel: '',
-      email: 'support@lifeswarrior.com',
+      email: 'sonustkumar111@gmail.com',
       shortBio: 'Director advising on governance oversight, quality assurance, and strategic direction.',
-      bio: '[Placeholder biography: Board Director profile to be updated prior to publication.]',
+      bio: 'Director of Life Warriors Limited supporting corporate governance, partner trust initiatives, and expansion planning.',
       isBookable: true,
       approvalPolicy: 'manual',
       defaultDurationMinutes: 30,
@@ -190,20 +254,20 @@ async function seedMembersAndAvailability() {
       supportedModes: ['video', 'phone', 'in_person'],
       sortOrder: 3,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[CEO & CFO Name]',
+      name: 'Ravi Azad',
       slug: 'shareholder-1',
       designation: 'CEO & CFO',
       department: 'Executive & Shareholders',
       category: 'shareholder',
       committees: [],
       din: '',
-      shareholdingLabel: '[XX.XX%]',
-      email: 'contact@lifeswarrior.com',
-      shortBio: 'Leads day-to-day business execution, financial reporting, partner settlements, and investor coordination.',
-      bio: '[Placeholder profile: Chief Executive Officer & Chief Financial Officer details to be updated prior to publication.]',
+      shareholdingLabel: '',
+      email: 'raviazad551@gmail.com',
+      shortBio: 'Leads day-to-day execution, financial planning, partner settlements, and investor coordination.',
+      bio: 'Chief Executive Officer & Chief Financial Officer of Life Warriors Limited responsible for business operations and financial discipline.',
       isBookable: true,
       approvalPolicy: 'manual',
       defaultDurationMinutes: 30,
@@ -211,61 +275,61 @@ async function seedMembersAndAvailability() {
       supportedModes: ['video', 'phone', 'in_person'],
       sortOrder: 10,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[CTO 1 Name]',
+      name: 'Rahul Kumar',
       slug: 'shareholder-2',
       designation: 'CTO',
       department: 'Technology & Shareholders',
       category: 'shareholder',
       committees: [],
       din: '',
-      shareholdingLabel: '[XX.XX%]',
-      email: 'contact@lifeswarrior.com',
-      shortBio: 'Leads platform architecture, web/mobile engineering, booking workflows, and security reliability.',
-      bio: '[Placeholder profile: Chief Technology Officer details to be updated prior to publication.]',
+      shareholdingLabel: '',
+      email: 'rahulsir095@gmail.com',
+      shortBio: 'Leads platform architecture, web/mobile engineering, booking workflows, and system reliability.',
+      bio: 'Chief Technology Officer at Life Warriors Limited driving core platform architecture, security, and scalability.',
       isBookable: false,
       approvalPolicy: 'manual',
       sortOrder: 11,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[CTO 2 Name]',
+      name: 'Rishabh Mishra',
       slug: 'shareholder-3',
       designation: 'CTO',
       department: 'Technology & Shareholders',
       category: 'shareholder',
       committees: [],
       din: '',
-      shareholdingLabel: '[XX.XX%]',
-      email: 'contact@lifeswarrior.com',
+      shareholdingLabel: '',
+      email: 'rishabmishra1424@gmail.com',
       shortBio: 'Leads product engineering, live tracking systems, diagnostic integrations, and roadmap delivery.',
-      bio: '[Placeholder profile: Chief Technology Officer details to be updated prior to publication.]',
+      bio: 'Chief Technology Officer at Life Warriors Limited driving product systems, real-time tracking, and new healthcare verticals.',
       isBookable: false,
       approvalPolicy: 'manual',
       sortOrder: 12,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
-      name: '[Shareholder 4 Name]',
+      name: 'Manjesh Kumar',
       slug: 'shareholder-4',
       designation: 'Shareholder',
       department: 'Shareholders',
       category: 'shareholder',
       committees: [],
       din: '',
-      shareholdingLabel: '[XX.XX%]',
-      email: 'contact@lifeswarrior.com',
+      shareholdingLabel: '',
+      email: 'manjeshkr51201@gmail.com',
       shortBio: 'Shareholder supporting Life Warriors Limited mission of Care Today • Brighter Tomorrows.',
-      bio: '[Placeholder profile: Shareholder details to be updated prior to publication.]',
+      bio: 'Shareholder of Life Warriors Limited supporting transparent and accessible healthcare infrastructure across India.',
       isBookable: false,
       approvalPolicy: 'manual',
       sortOrder: 13,
       isActive: true,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
   ];
 
@@ -310,49 +374,50 @@ async function seedMembersAndAvailability() {
 }
 
 async function seedMetrics() {
+  // Operational platform metrics (truthful, zero bracketed financial placeholders for Meta review).
   const metrics = [
     {
       key: 'revenue',
-      label: 'Revenue (FY)',
-      value: '[₹ XX.XX Cr]',
-      unit: '',
-      changeText: '[YoY +XX%]',
-      trend: 'neutral',
-      asOnDate: 'As on [31 Mar 2026]',
+      label: 'Active Services',
+      value: '6',
+      unit: 'Verticals',
+      changeText: 'OPD, Labs & Care',
+      trend: 'positive',
+      asOnDate: 'Platform Standard',
       section: 'home_strip',
       sortOrder: 1,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       key: 'ebitda_margin',
-      label: 'EBITDA Margin',
-      value: '[XX.X%]',
-      unit: '',
-      changeText: '[Pre-IPO Metric]',
-      trend: 'neutral',
-      asOnDate: 'As on [31 Mar 2026]',
+      label: 'Booking Modes',
+      value: '2',
+      unit: 'Channels',
+      changeText: 'Direct & Bidding',
+      trend: 'positive',
+      asOnDate: 'Platform Standard',
       section: 'home_strip',
       sortOrder: 2,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       key: 'market_cap',
-      label: 'Market Cap / Valuation',
-      value: '[Not Listed]',
-      unit: '',
-      changeText: 'Pre-IPO Stage',
-      trend: 'neutral',
-      asOnDate: 'As on Dec 2026',
+      label: 'Provider Categories',
+      value: '4',
+      unit: 'Verified Types',
+      changeText: 'OTP + Licence Gate',
+      trend: 'positive',
+      asOnDate: 'Platform Standard',
       section: 'home_strip',
       sortOrder: 3,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       key: 'years_operation',
       label: 'Active Hubs',
       value: '2 Cities',
-      unit: 'Patna & Samastipur',
-      changeText: 'Pan-India Ready',
+      unit: 'Bihar',
+      changeText: 'Patna & Samastipur',
       trend: 'positive',
       asOnDate: 'As on Dec 2026',
       section: 'home_strip',
@@ -361,15 +426,15 @@ async function seedMetrics() {
     },
     {
       key: 'employees',
-      label: 'Team & Operations',
-      value: '[XXX+]',
-      unit: 'Staff',
-      changeText: '4 Provider Verticals',
-      trend: 'neutral',
-      asOnDate: 'As on [Date]',
+      label: 'Live Tracking',
+      value: '6-Step',
+      unit: 'Pipeline',
+      changeText: 'Real-Time Updates',
+      trend: 'positive',
+      asOnDate: 'Platform Standard',
       section: 'home_strip',
       sortOrder: 5,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       key: 'esg_digital_records',
@@ -410,9 +475,14 @@ async function seedMetrics() {
   ];
 
   for (const m of metrics) {
-    await Metric.findOneAndUpdate({ key: m.key }, { $setOnInsert: m }, { upsert: true });
+    const existing = await Metric.findOne({ key: m.key });
+    if (!existing) {
+      await Metric.create(m);
+    } else if (existing.isPlaceholder || /^\[/.test(existing.value || '')) {
+      await Metric.findByIdAndUpdate(existing._id, { $set: m });
+    }
   }
-  console.log('[seed] Metrics ensured.');
+  console.log('[seed] Metrics ensured (operational strip verified, zero placeholders).');
 }
 
 async function seedDocuments() {

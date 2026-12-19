@@ -16,8 +16,11 @@
             <h2 style="font-size: var(--text-lg);">Statutory Identifiers</h2>
             <div class="form-grid form-grid--2" style="margin-bottom: var(--space-5);">
               <div class="form-group"><label class="form-label">Listing Status</label><input name="listingStatus" class="form-control" value="<%= config.listingStatus %>" /></div>
-              <div class="form-group"><label class="form-label">CIN</label><input name="cin" class="form-control tabular-nums" value="<%= config.cin %>" /></div>
-              <div class="form-group"><label class="form-label">ISIN</label><input name="isin" class="form-control tabular-nums" value="<%= config.isin %>" /></div>
+              <div class="form-group"><label class="form-label">CIN</label><input name="cin" class="form-control tabular-nums" value="<%= config.cin || '' %>" placeholder="U85100BR..." /></div>
+              <div class="form-group"><label class="form-label">GSTIN (optional)</label><input name="gstin" class="form-control tabular-nums" value="<%= config.gstin || '' %>" placeholder="10AAAAA0000A1Z5" /></div>
+              <div class="form-group"><label class="form-label">ISIN (optional)</label><input name="isin" class="form-control tabular-nums" value="<%= config.isin || '' %>" /></div>
+              <div class="form-group"><label class="form-label">Official Support Email</label><input name="supportEmail" type="email" class="form-control" value="<%= config.supportEmail || '' %>" /></div>
+              <div class="form-group"><label class="form-label">Official Support Phone</label><input name="supportPhone" class="form-control tabular-nums" value="<%= config.supportPhone || '' %>" /></div>
               <div class="form-group"><label class="form-label">NSE / BSE</label><div style="display:flex;gap:8px;"><input name="nseSymbol" class="form-control" value="<%= config.nseSymbol %>" placeholder="NSE" /><input name="bseCode" class="form-control" value="<%= config.bseCode %>" placeholder="BSE" /></div></div>
             </div>
             <div class="form-group" style="margin-bottom: var(--space-6);">

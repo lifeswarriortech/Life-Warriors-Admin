@@ -81,6 +81,14 @@ const envSchema = z.object({
   ANALYTICS_DOMAIN: z.string().optional().default(''),
   ANALYTICS_SCRIPT_URL: z.string().optional().default(''),
 
+  // Meta Business Verification & Developer App Settings
+  META_DOMAIN_VERIFICATION_TOKEN: z.string().optional().default(''),
+  META_APP_ID: z.string().optional().default(''),
+  META_APP_SECRET: z.string().optional().default(''),
+  FACEBOOK_URL: z.string().optional().default(''),
+  INSTAGRAM_URL: z.string().optional().default(''),
+  LINKEDIN_URL: z.string().optional().default(''),
+
   FORCE_SECURE_COOKIES: boolFromEnv(false),
   ENABLE_HSTS: boolFromEnv(false),
 });

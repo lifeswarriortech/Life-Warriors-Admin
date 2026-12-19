@@ -26,7 +26,7 @@
         </div>
 
         <% if (!jobs || jobs.length === 0) { %>
-          <div class="empty-state">There are no active openings at this moment. You may send a general profile to <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a>.</div>
+          <div class="empty-state">There are no active openings at this moment. You may send a general profile to <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a>.</div>
         <% } else { %>
           <div class="grid" style="gap: var(--space-5);">
             <% jobs.forEach(function (job) { %>

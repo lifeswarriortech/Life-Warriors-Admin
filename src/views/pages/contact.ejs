@@ -29,8 +29,10 @@
                 <%= siteConfig.registeredOffice %>
               </p>
               <p class="text-xs tabular-nums text-secondary" style="margin: 0;">
-                CIN: <%= siteConfig.cin %><br />
-                ISIN: <%= siteConfig.isin %>
+                Website: <a href="<%= brand.websiteUrl %>"><%= brand.domain %></a>
+                <% if (siteConfig.cin) { %><br />CIN: <%= siteConfig.cin %><% } %>
+                <% if (siteConfig.gstin) { %><br />GSTIN: <%= siteConfig.gstin %><% } %>
+                <% if (siteConfig.isin) { %><br />ISIN: <%= siteConfig.isin %><% } %>
               </p>
             </article>
 
@@ -39,34 +41,31 @@
               <p class="text-sm text-muted" style="margin: 0;">
                 <strong><%= siteConfig.irContact.name %></strong> — <%= siteConfig.irContact.designation %><br />
                 Email: <a href="mailto:<%= siteConfig.irContact.email %>"><%= siteConfig.irContact.email %></a><br />
-                Phone: <span class="tabular-nums"><%= siteConfig.irContact.phone %></span>
+                Phone: <a href="tel:<%= brand.support.partnerHelplineTel %>" class="tabular-nums"><%= siteConfig.irContact.phone %></a>
               </p>
             </article>
 
             <article class="card">
-              <h3>Company Secretary &amp; Compliance Officer</h3>
+              <h3>Compliance &amp; Grievance Officer</h3>
               <p class="text-sm text-muted" style="margin: 0;">
                 <strong><%= siteConfig.complianceOfficer.name %></strong> — <%= siteConfig.complianceOfficer.designation %><br />
                 Email: <a href="mailto:<%= siteConfig.complianceOfficer.email %>"><%= siteConfig.complianceOfficer.email %></a><br />
-                Phone: <span class="tabular-nums"><%= siteConfig.complianceOfficer.phone %></span>
+                Phone: <a href="tel:<%= brand.support.partnerHelplineTel %>" class="tabular-nums"><%= siteConfig.complianceOfficer.phone %></a>
               </p>
             </article>
 
             <article class="card card--flat">
               <h3>Patient &amp; Healthcare Partner Support</h3>
               <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
-                <strong>Patient Support:</strong>
-                <a href="mailto:support@lifeswarrior.in">support@lifeswarrior.in</a> /
-                <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a>
+                <strong>Official Support Email:</strong>
+                <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a>
               </p>
-              <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
-                <strong>Partner / Provider Support:</strong>
-                <a href="mailto:support@lifeswarrior.com">support@lifeswarrior.com</a> /
-                <a href="mailto:providers@lifeswarrior.in">providers@lifeswarrior.in</a>
-              </p>
-              <p class="text-sm text-muted tabular-nums" style="margin: 0;">
-                <strong>Partner Helpline:</strong> <a href="tel:+919835012345"><%= brand.support.partnerHelpline %></a><br />
+              <p class="text-sm text-muted tabular-nums" style="margin-bottom: var(--space-2);">
+                <strong>Helpline:</strong> <a href="tel:<%= brand.support.partnerHelplineTel %>"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a><br />
                 <span class="text-xs"><%= brand.support.supportHours %></span>
+              </p>
+              <p class="text-xs text-muted" style="margin: 0;">
+                <strong>Emergency Notice:</strong> For medical emergencies, immediately call <strong>108 / 112</strong> or visit the nearest hospital.
               </p>
             </article>
           </div>

@@ -3,13 +3,13 @@
 <div class="topbar">
   <div class="container topbar__inner">
     <div class="topbar__meta">
-      <span><%= siteConfig.listingStatus %></span>
-      <span class="tabular-nums">Partner Helpline: <a href="tel:+919835012345"><%= brand.support.partnerHelpline %></a></span>
+      <span><%= brand.legalName %></span>
+      <span class="tabular-nums">Helpline: <a href="tel:<%= brand.support.partnerHelplineTel %>"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a></span>
     </div>
     <div class="topbar__meta">
-      <a href="/investors/financials">Financial Results</a>
-      <a href="/investors/archive">Regulatory Archive</a>
-      <a href="/admin/login">Admin Portal</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/data-deletion">Data Deletion</a>
+      <a href="/contact">Support</a>
     </div>
   </div>
 </div>
@@ -17,7 +17,7 @@
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="<%= brand.legalName %> home">
-      <img src="/img/brand-mark.svg" alt="" width="38" height="38" />
+      <img src="/img/logo-mark.png" alt="" width="42" height="42" style="border-radius: 6px; border: 1px solid var(--color-border); background: #FCFBF8;" />
       <span class="brand__text">
         <span class="brand__name"><%= brand.legalName %></span>
         <span class="brand__sub"><%= brand.tagline %></span>

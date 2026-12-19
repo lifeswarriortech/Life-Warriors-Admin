@@ -2,25 +2,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %></title>
-  <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Official corporate and investor relations portal of Life Warriors Limited — an integrated digital healthcare platform connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers.' %>" />
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Official corporate website of Life Warriors Limited — an integrated digital healthcare platform connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers.' %>" />
   <meta name="robots" content="<%= typeof robotsContent !== 'undefined' && robotsContent ? robotsContent : 'index, follow' %>" />
   <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
+
+  <% if (typeof metaVerificationToken !== 'undefined' && metaVerificationToken) { %>
+  <meta name="facebook-domain-verification" content="<%= metaVerificationToken %>" />
+  <% } %>
+  <% if (typeof metaAppId !== 'undefined' && metaAppId) { %>
+  <meta property="fb:app_id" content="<%= metaAppId %>" />
+  <% } %>
 
   <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
   <link rel="canonical" href="<%= canonicalUrl %>" />
   <% } %>
 
-  <!-- Open Graph -->
+  <!-- Open Graph (PNG required by Meta Sharing Debugger) -->
   <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
   <meta property="og:site_name" content="<%= brand.legalName %>" />
-  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : brand.legalName %>" />
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %>" />
   <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Integrated healthcare infrastructure platform — Care Today • Brighter Tomorrows.' %>" />
   <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
   <meta property="og:url" content="<%= canonicalUrl %>" />
   <% } %>
+  <meta property="og:image" content="<%= appOrigin %>/img/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="<%= brand.legalName %> — <%= brand.tagline %>" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="<%= appOrigin %>/img/og-image.png" />
 
-  <link rel="icon" href="/img/brand-mark.svg" type="image/svg+xml" />
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" sizes="180x180" />
 
   <!-- Webfonts: Playfair Display (headings) + Inter (body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />

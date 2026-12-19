@@ -60,7 +60,7 @@
         <div id="presentations" class="card card--flat" style="margin-top: var(--space-10);">
           <h3>Media &amp; Press Inquiries</h3>
           <p class="text-sm text-muted" style="margin: 0;">
-            Journalists and editors may reach our Corporate Communications desk at <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a> or schedule a briefing via <a href="/book-a-meeting?purpose=media">Book a Meeting</a>.
+            Journalists and editors may reach our Corporate Communications desk at <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a> or schedule a briefing via <a href="/book-a-meeting?purpose=media">Book a Meeting</a>.
           </p>
         </div>
       </div>

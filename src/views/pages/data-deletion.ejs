@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Privacy Controls</span>
+        <h1>User Data Deletion Instructions</h1>
+        <p class="page-hero__lead">
+          How to request permanent deletion of your account, contact information, booking history, or uploaded data from <%= brand.legalName %>.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Legal', href: '/legal' }, { label: 'Data Deletion' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="card" style="margin-bottom: var(--space-6);">
+          <h2>How to Request Deletion of Your Data</h2>
+          <p class="text-sm text-muted">
+            <%= brand.legalName %> respects your right to control and erase your personal information under the DPDP Act, 2023 and Meta Platform Policies. You may request deletion using either method below:
+          </p>
+
+          <h3>Option 1: Submit a Deletion Request Online</h3>
+          <p class="text-sm text-muted">Use the verified form below. You will receive a unique tracking reference ID immediately upon submission.</p>
+
+          <form action="/data-deletion-request" method="post" style="margin-bottom: var(--space-6);">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="del-name">Full Name <span class="form-required">*</span></label>
+                <input id="del-name" name="name" type="text" class="form-control" required maxlength="120" value="<%= formData?.name || '' %>" />
+                <% if (fieldErrors?.name) { %><span class="form-error"><%= fieldErrors.name %></span><% } %>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="del-email">Registered Email Address <span class="form-required">*</span></label>
+                <input id="del-email" name="email" type="email" class="form-control" required maxlength="180" value="<%= formData?.email || '' %>" />
+                <% if (fieldErrors?.email) { %><span class="form-error"><%= fieldErrors.email %></span><% } %>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+              <label class="form-label" for="del-phone">Registered Phone Number (Optional)</label>
+              <input id="del-phone" name="phone" type="tel" class="form-control tabular-nums" maxlength="30" value="<%= formData?.phone || '' %>" />
+            </div>
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+              <label class="form-label" for="del-details">Details / Scope of Deletion <span class="form-required">*</span></label>
+              <textarea id="del-details" name="message" rows="3" class="form-control" required maxlength="1000" placeholder="Example: Please delete my meeting inquiry / account data associated with this email."><%= formData?.message || '' %></textarea>
+              <% if (fieldErrors?.message) { %><span class="form-error"><%= fieldErrors.message %></span><% } %>
+            </div>
+            <button type="submit" class="btn btn--gold">Submit Data Deletion Request</button>
+          </form>
+
+          <h3>Option 2: Email Request Directly</h3>
+          <p class="text-sm text-muted">
+            Send an email from your registered email address to <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>?subject=Data%20Deletion%20Request"><strong><%= siteConfig.supportEmail || brand.support.primaryEmail %></strong></a> with the subject line <strong>&ldquo;Data Deletion Request&rdquo;</strong>, including your full name and phone number/reference ID.
+          </p>
+
+          <h3>What Gets Deleted &amp; Timeline</h3>
+          <ul class="text-sm text-muted" style="margin-bottom: 0;">
+            <li><strong>Verification:</strong> We verify ownership of the email/phone within <strong>48 business hours</strong> to prevent unauthorized deletion requests.</li>
+            <li><strong>Completion:</strong> All eligible personal data, booking contact details, uploaded prescriptions, and WhatsApp/Meta app identifiers are permanently erased within <strong>30 calendar days</strong>.</li>
+            <li><strong>Statutory Exceptions:</strong> Minimal immutable logs required by Indian tax, corporate, or regulatory retention laws may be retained strictly in restricted archives for the legally mandated period.</li>
+            <li><strong>Meta / Facebook Login Removal:</strong> If you connected via Facebook Login, you can also revoke access directly inside your Facebook account under <em>Settings &amp; Privacy &rarr; Settings &rarr; Apps and Websites</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card card--flat">
+          <p class="text-xs text-muted" style="margin: 0;">
+            <strong>Contact:</strong> <%= brand.legalName %>, <%= siteConfig.registeredOffice %> &middot;
+            Phone: <a href="tel:<%= brand.support.partnerHelplineTel %>" class="tabular-nums"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Booking Policy</span>
+        <h1>Cancellation &amp; Refund Policy</h1>
+        <p class="page-hero__lead">
+          Clear, transparent rules for appointments, diagnostic tests, home caregiving bookings, and future online payments on <%= brand.legalName %>.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Legal', href: '/legal' }, { label: 'Refund Policy' }] }) %>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="card">
+          <p class="text-xs text-muted tabular-nums" style="margin-bottom: var(--space-4);">
+            <strong>Effective Date:</strong> December 19, 2026 &nbsp;|&nbsp;
+            <strong>Entity:</strong> <%= brand.legalName %>
+          </p>
+
+          <h2>1. Current Payment Mode</h2>
+          <p class="text-sm text-muted">
+            Platform healthcare bookings currently operate on <strong>Pay at Visit / Booking Confirmed</strong>. No advance payment is charged on this corporate website for scheduling investor, partner, or corporate meetings.
+          </p>
+
+          <h2>2. Cancellations &amp; Rescheduling</h2>
+          <ul class="text-sm text-muted">
+            <li><strong>Corporate / Investor Meetings:</strong> You may reschedule or cancel free of charge by contacting <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a> or calling <a href="tel:<%= brand.support.partnerHelplineTel %>" class="tabular-nums"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a>.</li>
+            <li><strong>Doctor OPD, Lab Tests &amp; Home Caregivers:</strong> Cancellation timelines depend on the selected provider&rsquo;s dispatch stage (e.g., before phlebotomist or caregiver dispatch). Exact terms are shown before confirming each booking.</li>
+          </ul>
+
+          <h2>3. Future Online Payments &amp; Refunds</h2>
+          <p class="text-sm text-muted">
+            When digital wallet or online payment gateways are activated on Life Warriors mobile/web apps, eligible refunds for cancellations or unfulfilled services will be initiated back to the original payment source within <strong>5–7 business days</strong> (subject to banking partner settlement timelines).
+          </p>
+
+          <h2>4. Disputes &amp; Support</h2>
+          <p class="text-sm text-muted" style="margin-bottom: 0;">
+            For billing or cancellation assistance, email <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a> or call <a href="tel:<%= brand.support.partnerHelplineTel %>" class="tabular-nums"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a> (<%= brand.support.supportHours %>).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

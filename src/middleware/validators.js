@@ -59,7 +59,24 @@ const contactInquiryValidator = [
     .withMessage('Please provide a brief message (10–2000 characters).'),
 ];
 
+const dataDeletionValidator = [
+  body('name')
+    .trim()
+    .isLength({ min: 2, max: 120 })
+    .withMessage('Full name is required.'),
+  body('email')
+    .trim()
+    .isEmail()
+    .normalizeEmail()
+    .withMessage('A valid registered email address is required.'),
+  body('message')
+    .trim()
+    .isLength({ min: 8, max: 1000 })
+    .withMessage('Please describe the data you want deleted (8–1000 characters).'),
+];
+
 module.exports = {
   bookingDetailsValidator,
   contactInquiryValidator,
+  dataDeletionValidator,
 };

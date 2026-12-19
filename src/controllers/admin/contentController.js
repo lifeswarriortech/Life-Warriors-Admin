@@ -187,7 +187,10 @@ async function saveSiteConfig(req, res, next) {
     const updates = {
       listingStatus: String(req.body.listingStatus || '').trim(),
       cin: String(req.body.cin || '').trim(),
+      gstin: String(req.body.gstin || '').trim(),
       isin: String(req.body.isin || '').trim(),
+      supportEmail: String(req.body.supportEmail || '').trim(),
+      supportPhone: String(req.body.supportPhone || '').trim(),
       nseSymbol: String(req.body.nseSymbol || '').trim(),
       bseCode: String(req.body.bseCode || '').trim(),
       registeredOffice: String(req.body.registeredOffice || '').trim(),

@@ -23,40 +23,43 @@ async function getSiteConfigCached() {
   // Safe structural fallback before seed is run.
   return {
     legalName: BRAND.legalName,
-    listingStatus: BRAND.listingStatus,
-    cin: BRAND.cin,
-    isin: BRAND.isin,
-    nseSymbol: BRAND.nseCode,
-    bseCode: BRAND.bseCode,
+    listingStatus: 'Public Limited Company (Unlisted)',
+    cin: '',
+    gstin: '',
+    isin: '',
+    nseSymbol: 'Unlisted',
+    bseCode: 'Unlisted',
     registeredOffice: BRAND.headquarters,
+    supportEmail: BRAND.support.primaryEmail,
+    supportPhone: BRAND.support.partnerHelpline,
     stockSnapshot: {
-      priceLabel: '[Pre-IPO]',
+      priceLabel: 'Unlisted',
       currency: 'INR',
-      changeLabel: 'Pending Listing',
+      changeLabel: 'Pre-Listing Corporate Stage',
       exchangeNote: 'Delayed market feed activates upon NSE/BSE listing.',
       asOnLabel: 'As on December 2026',
     },
-    latestResultsLabel: '[Pending Upload]',
-    nextAgmDateLabel: '[AGM Date TBD]',
+    latestResultsLabel: 'Financial statements published upon audit sign-off',
+    nextAgmDateLabel: 'Announced via formal AGM notice',
     nextAgmIsoDate: '',
-    nextAgmVenue: 'Patna, Bihar / Video Conferencing',
+    nextAgmVenue: 'Samastipur, Bihar / Video Conferencing',
     irContact: {
-      name: '[IR Head Name]',
-      designation: 'Head — Investor Relations',
-      email: 'contact@lifeswarrior.com',
+      name: 'Investor Relations Desk',
+      designation: 'Investor Relations',
+      email: BRAND.support.primaryEmail,
       phone: BRAND.support.partnerHelpline,
     },
     complianceOfficer: {
-      name: '[Company Secretary Name]',
-      designation: 'Company Secretary & Compliance Officer',
-      email: 'support@lifeswarrior.com',
+      name: 'Grievance & Compliance Desk',
+      designation: 'Compliance & Grievance Officer',
+      email: BRAND.support.primaryEmail,
       phone: BRAND.support.partnerHelpline,
     },
     rtaDetails: {
-      name: '[RTA Name]',
-      address: '[RTA Address]',
-      email: '[rta@example.com]',
-      phone: '[RTA Helpline]',
+      name: 'To be notified upon listing appointment',
+      address: BRAND.headquarters,
+      email: BRAND.support.primaryEmail,
+      phone: BRAND.support.partnerHelpline,
     },
     regulatoryLinks: {
       scoresUrl: 'https://scores.sebi.gov.in/',
@@ -66,8 +69,8 @@ async function getSiteConfigCached() {
     },
     chairmanMessage: {
       heading: 'From Local Trust to Scalable Healthcare Infrastructure',
-      authorName: '[Chairman & Managing Director Name]',
-      authorTitle: 'Chairman & Managing Director',
+      authorName: 'Founder & Director',
+      authorTitle: 'Founder & Director',
       quote: 'Transparent pricing, verified providers, and real-time care visibility across India.',
       asOnDate: 'December 2026',
     },
@@ -92,6 +95,13 @@ async function attachLocals(req, res, next) {
     res.locals.flash = consumeFlash(req);
     res.locals.formatDate = formatDate;
     res.locals.formatDateTime = formatDateTime;
+    res.locals.metaVerificationToken = env.META_DOMAIN_VERIFICATION_TOKEN || '';
+    res.locals.metaAppId = env.META_APP_ID || '';
+    res.locals.socialLinks = {
+      facebook: env.FACEBOOK_URL || '',
+      instagram: env.INSTAGRAM_URL || '',
+      linkedin: env.LINKEDIN_URL || '',
+    };
     res.locals.analytics = env.ANALYTICS_SCRIPT_URL
       ? {
           provider: env.ANALYTICS_PROVIDER,

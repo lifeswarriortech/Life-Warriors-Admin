@@ -137,7 +137,7 @@ async function handleLogin(req, res, next) {
     user.lastLoginAt = new Date();
     await user.save();
 
-    // Regenerate session ID to prevent session fixation attacks.
+    // Regenerate session ID to prevent session fixation attacks, and save before redirect.
     req.session.regenerate(async (err) => {
       if (err) return next(err);
       req.session.userId = user._id.toString();
@@ -155,7 +155,10 @@ async function handleLogin(req, res, next) {
         entityId: user._id,
         summary: `${user.email} signed in (${user.role}).`,
       });
-      return res.redirect('/admin');
+      return req.session.save((saveErr) => {
+        if (saveErr) return next(saveErr);
+        return res.redirect(user.role === 'founder' ? '/admin/appointments' : '/admin');
+      });
     });
   } catch (err) {
     return next(err);

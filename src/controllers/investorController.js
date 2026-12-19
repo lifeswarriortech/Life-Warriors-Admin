@@ -20,7 +20,7 @@ async function renderOverview(req, res, next) {
 async function renderFinancials(req, res, next) {
   try {
     const selectedFy = String(req.query.fy || '').trim();
-    const baseFilter = { isArchived: false };
+    const baseFilter = { isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } };
     if (selectedFy) baseFilter.financialYear = selectedFy;
 
     const [resultsDocs, annualReports, presentations, years] = await Promise.all([
@@ -52,8 +52,8 @@ async function renderFinancials(req, res, next) {
 async function renderStockShareholding(req, res, next) {
   try {
     const [shareholdingRows, shareholdingDocs] = await Promise.all([
-      Shareholding.find().sort({ sortOrder: 1 }).lean(),
-      Document.find({ category: 'shareholding_pdf', isArchived: false }).sort({ publishedDate: -1 }).lean(),
+      Shareholding.find({ isPlaceholder: { $ne: true } }).sort({ sortOrder: 1 }).lean(),
+      Document.find({ category: 'shareholding_pdf', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
     ]);
     const periodLabel = shareholdingRows[0]?.periodLabel || '';
 
@@ -79,8 +79,8 @@ async function renderGovernance(req, res, next) {
       Member.find({ isActive: true, category: 'shareholder' })
         .sort({ sortOrder: 1 })
         .lean(),
-      Document.find({ category: 'policy', isArchived: false }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'governance_report', isArchived: false }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'policy', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'governance_report', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
     ]);
 
     res.render('pages/investors/governance', {
@@ -100,9 +100,9 @@ async function renderGovernance(req, res, next) {
 async function renderNotices(req, res, next) {
   try {
     const [notices, votingResults, disclosures] = await Promise.all([
-      Document.find({ category: 'agm_egm_notice', isArchived: false }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'voting_result', isArchived: false }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'material_disclosure', isArchived: false }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'agm_egm_notice', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'voting_result', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'material_disclosure', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
     ]);
 
     res.render('pages/investors/notices', {
