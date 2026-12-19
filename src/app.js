@@ -24,9 +24,12 @@ function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
-  if (env.TRUST_PROXY > 0) {
-    app.set('trust proxy', env.TRUST_PROXY);
+  if (env.TRUST_PROXY > 0 || process.env.VERCEL) {
+    app.set('trust proxy', env.TRUST_PROXY > 0 ? env.TRUST_PROXY : 1);
   }
+
+  // Silence default /favicon.ico 404s by serving our official PNG brand icon
+  app.get('/favicon.ico', (req, res) => res.redirect(302, '/img/favicon-32.png'));
 
   // View engine: native EJS partials
   app.set('view engine', 'ejs');
@@ -107,4 +110,22 @@ function createApp() {
   return app;
 }
 
-module.exports = { createApp };
+let cachedAppPromise = null;
+
+async function vercelHandler(req, res) {
+  if (!cachedAppPromise) {
+    const { connectDB } = require('./config/db');
+    cachedAppPromise = connectDB()
+      .then(() => createApp())
+      .catch((err) => {
+        cachedAppPromise = null;
+        throw err;
+      });
+  }
+  const app = await cachedAppPromise;
+  return app(req, res);
+}
+
+vercelHandler.createApp = createApp;
+
+module.exports = vercelHandler;
