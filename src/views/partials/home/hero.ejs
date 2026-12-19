@@ -1,0 +1,38 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <span class="eyebrow"><%= brand.legalName %> &middot; <%= brand.tagline %></span>
+      <h1 class="hero__headline"><%= brand.heroHeadline %></h1>
+      <p class="hero__lead">
+        An integrated digital healthcare platform uniting patients and verified doctors, hospitals, diagnostic pathology labs, and home caregivers — delivered with transparent pricing, real-time care tracking, and institutional governance.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--gold btn--lg" href="/book-a-meeting">Book a Meeting</a>
+        <a class="btn btn--outline-inverse btn--lg" href="/investors">Investor Relations</a>
+        <a class="btn btn--outline-inverse btn--lg" href="/business">Explore Platform</a>
+      </div>
+    </div>
+
+    <aside class="hero__panel" aria-label="Platform snapshot">
+      <div class="hero__panel-title">Institutional Profile</div>
+      <ul class="hero__facts">
+        <li>
+          <strong>Dual Booking Architecture</strong>
+          <span>Direct Provider Booking &amp; Reverse Bidding Marketplace</span>
+        </li>
+        <li>
+          <strong>City-Based Local Hubs</strong>
+          <span>Active in Patna &amp; Samastipur; designed for pan-India scale</span>
+        </li>
+        <li>
+          <strong>4 Verified Partner Verticals</strong>
+          <span>Doctors, Hospitals &amp; Clinics, Diagnostic Labs, Home Caregivers</span>
+        </li>
+        <li>
+          <strong>Listing Status</strong>
+          <span><%= siteConfig.listingStatus %></span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>

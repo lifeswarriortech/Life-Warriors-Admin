@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Life Warriors Limited — Design Tokens
+   Understated, corporate, institutional IR palette (WCAG AA checked)
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-navy: #0B1F3A;
+  --color-navy-deep: #071528;
+  --color-navy-light: #153158;
+  --color-navy-tint: #EBF0F6;
+
+  --color-gold: #B8923A;
+  --color-gold-hover: #A47F2D;
+  --color-gold-soft: #F7F1E1;
+  --color-gold-border: #D9C082;
+
+  /* Neutrals */
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9FAFB;
+  --color-border: #D8E0EA;
+  --color-border-strong: #B7C3D4;
+
+  /* Typography Colors */
+  --color-text: #1F2937;
+  --color-text-muted: #526071; /* Slightly darker than #6B7280 for AA on #F5F7FA */
+  --color-text-secondary: #6B7280; /* AA on #FFFFFF */
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: #C9D4E3;
+
+  /* Financial Semantic Colors (financial figures only) */
+  --color-positive: #15803D;
+  --color-positive-bg: #ECFDF3;
+  --color-negative: #B91C1C;
+  --color-negative-bg: #FEF2F2;
+  --color-info-bg: #EFF6FF;
+  --color-info: #1D4ED8;
+  --color-warning-bg: #FFFBEB;
+  --color-warning: #92400E;
+  --color-warning-border: #FCD34D;
+
+  /* Typography Families */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: clamp(2rem, 4vw, 2.75rem);
+  --text-5xl: clamp(2.25rem, 4.8vw, 3.25rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 840px;
+  --header-height: 76px;
+
+  /* Radii & Shadows (subtle, institutional) */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-sm: 0 2px 6px rgba(11, 31, 58, 0.07);
+  --shadow-md: 0 8px 20px rgba(11, 31, 58, 0.09);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal: 500;
+}

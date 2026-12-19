@@ -1,0 +1,30 @@
+<aside class="admin-sidebar" aria-label="Administration navigation">
+  <a class="admin-sidebar__brand" href="<%= currentUser.role === 'founder' ? '/admin/appointments' : '/admin' %>">
+    <img src="/img/brand-mark.svg" alt="" width="34" height="34" />
+    <div>
+      <div style="font-family: var(--font-serif); font-weight: 700; font-size: 1rem;">Life Warriors</div>
+      <div style="font-size: 0.6875rem; color: var(--color-gold-border); text-transform: uppercase; letter-spacing: 0.06em;">
+        <%= roleLabels[currentUser.role] || currentUser.role %> Portal
+      </div>
+    </div>
+  </a>
+
+  <ul class="admin-nav">
+    <% if (currentUser.role === 'ceo' || currentUser.role === 'manager') { %>
+      <li><a class="<%= adminSection === 'dashboard' ? 'is-active' : '' %>" href="/admin">Dashboard</a></li>
+    <% } %>
+    <li><a class="<%= adminSection === 'appointments' ? 'is-active' : '' %>" href="/admin/appointments">Appointments<%= currentUser.role === 'founder' ? ' (View Only)' : '' %></a></li>
+
+    <% if (currentUser.role === 'ceo') { %>
+      <li><a class="<%= adminSection === 'members' ? 'is-active' : '' %>" href="/admin/members">Members &amp; Availability</a></li>
+      <li><a class="<%= adminSection === 'documents' ? 'is-active' : '' %>" href="/admin/documents">Documents &amp; Archive</a></li>
+      <li><a class="<%= adminSection === 'content' ? 'is-active' : '' %>" href="/admin/content">News, Metrics &amp; Inquiries</a></li>
+      <li><a class="<%= adminSection === 'config' ? 'is-active' : '' %>" href="/admin/site-config">Statutory Config</a></li>
+      <li><a class="<%= adminSection === 'audit' ? 'is-active' : '' %>" href="/admin/audit-log">Audit Log</a></li>
+    <% } %>
+  </ul>
+
+  <div style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.12);">
+    <a href="/" target="_blank" rel="noopener noreferrer" class="text-xs" style="color: var(--color-gold-border);">View Public Website ↗</a>
+  </div>
+</aside>

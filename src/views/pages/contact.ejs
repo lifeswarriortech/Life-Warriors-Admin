@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact &amp; Statutory Details</span>
+        <h1>Corporate, Investor &amp; Partner Contacts</h1>
+        <p class="page-hero__lead">
+          Reach our registered office, Investor Relations desk, Company Secretary &amp; Compliance Officer, or provider onboarding support.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Contact' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--2" style="gap: var(--space-8); align-items: start;">
+          <div class="grid" style="gap: var(--space-5);">
+            <article class="card">
+              <h3>Registered &amp; Corporate Office</h3>
+              <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
+                <strong><%= brand.legalName %></strong><br />
+                <%= siteConfig.registeredOffice %>
+              </p>
+              <p class="text-xs tabular-nums text-secondary" style="margin: 0;">
+                CIN: <%= siteConfig.cin %><br />
+                ISIN: <%= siteConfig.isin %>
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Investor Relations Contact</h3>
+              <p class="text-sm text-muted" style="margin: 0;">
+                <strong><%= siteConfig.irContact.name %></strong> — <%= siteConfig.irContact.designation %><br />
+                Email: <a href="mailto:<%= siteConfig.irContact.email %>"><%= siteConfig.irContact.email %></a><br />
+                Phone: <span class="tabular-nums"><%= siteConfig.irContact.phone %></span>
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Company Secretary &amp; Compliance Officer</h3>
+              <p class="text-sm text-muted" style="margin: 0;">
+                <strong><%= siteConfig.complianceOfficer.name %></strong> — <%= siteConfig.complianceOfficer.designation %><br />
+                Email: <a href="mailto:<%= siteConfig.complianceOfficer.email %>"><%= siteConfig.complianceOfficer.email %></a><br />
+                Phone: <span class="tabular-nums"><%= siteConfig.complianceOfficer.phone %></span>
+              </p>
+            </article>
+
+            <article class="card card--flat">
+              <h3>Patient &amp; Healthcare Partner Support</h3>
+              <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
+                <strong>Patient Support:</strong>
+                <a href="mailto:support@lifeswarrior.in">support@lifeswarrior.in</a> /
+                <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a>
+              </p>
+              <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
+                <strong>Partner / Provider Support:</strong>
+                <a href="mailto:support@lifeswarrior.com">support@lifeswarrior.com</a> /
+                <a href="mailto:providers@lifeswarrior.in">providers@lifeswarrior.in</a>
+              </p>
+              <p class="text-sm text-muted tabular-nums" style="margin: 0;">
+                <strong>Partner Helpline:</strong> <a href="tel:+919835012345"><%= brand.support.partnerHelpline %></a><br />
+                <span class="text-xs"><%= brand.support.supportHours %></span>
+              </p>
+            </article>
+          </div>
+
+          <article class="card">
+            <h2 style="font-size: var(--text-2xl);">Send an Inquiry or Grievance</h2>
+            <p class="text-sm text-muted">For meeting requests with leadership, please use <a href="/book-a-meeting">Book a Meeting</a>.</p>
+
+            <form action="/contact" method="post" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-type">Inquiry Type <span class="form-required">*</span></label>
+                  <select id="inquiry-type" name="type" class="form-control" required>
+                    <option value="general" <%= formData?.type === 'general' ? 'selected' : '' %>>General Corporate Inquiry</option>
+                    <option value="grievance" <%= formData?.type === 'grievance' ? 'selected' : '' %>>Investor Grievance Redressal</option>
+                    <option value="partner" <%= formData?.type === 'partner' ? 'selected' : '' %>>Healthcare Partner / Provider Onboarding</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-name">Full Name <span class="form-required">*</span></label>
+                  <input id="inquiry-name" name="name" type="text" class="form-control" required maxlength="120" value="<%= formData?.name || '' %>" />
+                  <% if (fieldErrors?.name) { %><span class="form-error"><%= fieldErrors.name %></span><% } %>
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="form-group">
+                    <label class="form-label" for="inquiry-email">Email <span class="form-required">*</span></label>
+                    <input id="inquiry-email" name="email" type="email" class="form-control" required maxlength="180" value="<%= formData?.email || '' %>" />
+                    <% if (fieldErrors?.email) { %><span class="form-error"><%= fieldErrors.email %></span><% } %>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="inquiry-phone">Phone</label>
+                    <input id="inquiry-phone" name="phone" type="tel" class="form-control" maxlength="30" value="<%= formData?.phone || '' %>" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-org">Organisation</label>
+                  <input id="inquiry-org" name="organisation" type="text" class="form-control" maxlength="160" value="<%= formData?.organisation || '' %>" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-subject">Subject <span class="form-required">*</span></label>
+                  <input id="inquiry-subject" name="subject" type="text" class="form-control" required maxlength="200" value="<%= formData?.subject || '' %>" />
+                  <% if (fieldErrors?.subject) { %><span class="form-error"><%= fieldErrors.subject %></span><% } %>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-message">Message <span class="form-required">*</span></label>
+                  <textarea id="inquiry-message" name="message" rows="4" class="form-control" required maxlength="2000"><%= formData?.message || '' %></textarea>
+                  <% if (fieldErrors?.message) { %><span class="form-error"><%= fieldErrors.message %></span><% } %>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn--gold">Submit Inquiry</button>
+                </div>
+              </div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

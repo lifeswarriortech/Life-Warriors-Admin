@@ -1,0 +1,59 @@
+<% if (!documents || documents.length === 0) { %>
+  <div class="empty-state">
+    <p style="margin: 0;">No documents have been published in this category yet.</p>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="data-table" data-sortable-table>
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" class="sort-btn" data-sort-col="0" data-sort-type="text">Title</button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort-col="1" data-sort-type="text">FY / Period</button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort-col="2" data-sort-type="date">Published</button></th>
+          <th scope="col" class="text-right">Version</th>
+          <th scope="col" class="text-right">Document</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% documents.forEach(function (doc) { %>
+          <tr>
+            <td data-sort-value="<%= doc.title %>">
+              <strong style="color: var(--color-navy);"><%= doc.title %></strong>
+              <% if (doc.subCategory) { %>
+                <div class="text-xs text-secondary"><%= doc.subCategory %></div>
+              <% } %>
+              <% if (doc.description) { %>
+                <div class="text-xs text-muted" style="margin-top: 2px;"><%= doc.description %></div>
+              <% } %>
+              <% if (doc.isArchived) { %>
+                <span class="badge badge--navy" style="margin-top: 4px;">Archived</span>
+              <% } %>
+            </td>
+            <td class="tabular-nums" data-sort-value="<%= doc.financialYear || '' %>">
+              <%= doc.financialYear || '—' %>
+              <% if (doc.quarter) { %>
+                <div class="text-xs text-secondary"><%= doc.quarter %></div>
+              <% } %>
+            </td>
+            <td class="tabular-nums" data-sort-value="<%= doc.publishedDate ? new Date(doc.publishedDate).toISOString() : '' %>">
+              <%= doc.publishedDate ? formatDate(doc.publishedDate) : '—' %>
+            </td>
+            <td class="text-right tabular-nums">v<%= doc.version || 1 %></td>
+            <td class="text-right">
+              <% if (doc.fileUrl) { %>
+                <a class="btn btn--outline btn--sm" href="<%= doc.fileUrl %>" target="_blank" rel="noopener noreferrer">
+                  PDF &darr;
+                  <% if (doc.fileSizeBytes) { %>
+                    <span class="text-xs text-secondary">(<%= (doc.fileSizeBytes / (1024 * 1024)).toFixed(1) %> MB)</span>
+                  <% } %>
+                </a>
+              <% } else { %>
+                <span class="badge badge--upcoming">Pending Upload</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

@@ -1,0 +1,16 @@
+<% if (typeof flash !== 'undefined' && flash && flash.length > 0) { %>
+<div class="container">
+  <div class="flash-stack" aria-live="polite">
+    <% flash.forEach(function (item) { %>
+      <%
+        const type = item.type === 'error' ? 'error' : item.type === 'warning' ? 'warning' : item.type === 'info' ? 'info' : 'success';
+        const role = type === 'error' ? 'alert' : 'status';
+      %>
+      <div class="alert alert--<%= type %>" role="<%= role %>">
+        <span><%= item.message %></span>
+        <button type="button" class="alert__close" aria-label="Dismiss message" data-dismiss-alert>&times;</button>
+      </div>
+    <% }); %>
+  </div>
+</div>
+<% } %>

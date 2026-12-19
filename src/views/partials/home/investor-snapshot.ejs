@@ -1,0 +1,55 @@
+<section class="section">
+  <div class="container">
+    <div class="section__header section__header--split">
+      <div>
+        <span class="eyebrow">Investor Relations</span>
+        <h2 style="margin-bottom: 0;">Investor Snapshot</h2>
+      </div>
+      <span class="last-updated tabular-nums">Last updated: <%= formatDate(siteConfig.financialsLastUpdated) %></span>
+    </div>
+
+    <div class="snapshot-grid">
+      <div class="quote-box">
+        <div class="text-xs text-muted" style="text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;">
+          Equity &amp; Listing Status
+        </div>
+        <div class="quote-box__price tabular-nums" style="margin: var(--space-2) 0;">
+          <%= siteConfig.stockSnapshot.priceLabel %>
+        </div>
+        <p class="text-sm text-muted" style="margin-bottom: var(--space-4);">
+          <%= siteConfig.stockSnapshot.exchangeNote %> &middot; <%= siteConfig.stockSnapshot.asOnLabel %>
+        </p>
+
+        <div class="grid grid--2" style="gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+          <div>
+            <div class="text-xs text-secondary">Latest Financial Results</div>
+            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.latestResultsLabel %></div>
+          </div>
+          <div>
+            <div class="text-xs text-secondary">Next AGM Date</div>
+            <div class="text-sm tabular-nums" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.nextAgmDateLabel %></div>
+          </div>
+          <div>
+            <div class="text-xs text-secondary">CIN</div>
+            <div class="text-xs tabular-nums" style="color: var(--color-navy);"><%= siteConfig.cin %></div>
+          </div>
+          <div>
+            <div class="text-xs text-secondary">ISIN</div>
+            <div class="text-xs tabular-nums" style="color: var(--color-navy);"><%= siteConfig.isin %></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ul class="quick-links">
+          <li><a href="/investors/financials">Financial Results &amp; Annual Reports <span>&rarr;</span></a></li>
+          <li><a href="/investors/stock-shareholding">Stock Information &amp; Shareholding Pattern <span>&rarr;</span></a></li>
+          <li><a href="/investors/governance">Corporate Governance &amp; Policies (Reg 46) <span>&rarr;</span></a></li>
+          <li><a href="/investors/notices">AGM / EGM Notices &amp; Disclosures <span>&rarr;</span></a></li>
+          <li><a href="/investors/faqs-grievance">Investor FAQs &amp; Grievance Redressal <span>&rarr;</span></a></li>
+          <li><a href="/investors/archive">Permanent Historical Archive <span>&rarr;</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

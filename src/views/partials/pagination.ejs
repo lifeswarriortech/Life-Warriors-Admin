@@ -1,0 +1,19 @@
+<% if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) { %>
+<nav class="pagination" aria-label="Pagination">
+  <% const base = pagination.baseUrl || currentPath; %>
+  <% const sep = base.includes('?') ? '&' : '?'; %>
+  <% if (pagination.page > 1) { %>
+    <a class="pagination__link" href="<%= `${base}${sep}page=${pagination.page - 1}` %>" aria-label="Previous page">&larr; Prev</a>
+  <% } %>
+  <% for (let p = 1; p <= pagination.totalPages; p += 1) { %>
+    <a
+      class="pagination__link tabular-nums <%= p === pagination.page ? 'is-active' : '' %>"
+      href="<%= `${base}${sep}page=${p}` %>"
+      <%= p === pagination.page ? 'aria-current="page"' : '' %>
+    ><%= p %></a>
+  <% } %>
+  <% if (pagination.page < pagination.totalPages) { %>
+    <a class="pagination__link" href="<%= `${base}${sep}page=${pagination.page + 1}` %>" aria-label="Next page">Next &rarr;</a>
+  <% } %>
+</nav>
+<% } %>

@@ -1,0 +1,72 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__meta">
+      <span><%= siteConfig.listingStatus %></span>
+      <span class="tabular-nums">Partner Helpline: <a href="tel:+919835012345"><%= brand.support.partnerHelpline %></a></span>
+    </div>
+    <div class="topbar__meta">
+      <a href="/investors/financials">Financial Results</a>
+      <a href="/investors/archive">Regulatory Archive</a>
+      <a href="/admin/login">Admin Portal</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="<%= brand.legalName %> home">
+      <img src="/img/brand-mark.svg" alt="" width="38" height="38" />
+      <span class="brand__text">
+        <span class="brand__name"><%= brand.legalName %></span>
+        <span class="brand__sub"><%= brand.tagline %></span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link <%= currentPath === '/' ? 'is-active' : '' %>" href="/">Home</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/about') ? 'is-active' : '' %>" href="/about">About</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/business') ? 'is-active' : '' %>" href="/business">Business</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/investors') ? 'is-active' : '' %>" href="/investors">Investors</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/sustainability') ? 'is-active' : '' %>" href="/sustainability">ESG</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/media') ? 'is-active' : '' %>" href="/media">Media</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/careers') ? 'is-active' : '' %>" href="/careers">Careers</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/contact') ? 'is-active' : '' %>" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--gold site-header__cta" href="/book-a-meeting">Book a Meeting</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden data-mobile-nav>
+    <ul class="mobile-nav__list">
+      <li><a class="mobile-nav__link <%= currentPath === '/' ? 'is-active' : '' %>" href="/">Home</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/about') ? 'is-active' : '' %>" href="/about">About Us</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/business') ? 'is-active' : '' %>" href="/business">Business &amp; Healthcare Platform</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/investors') ? 'is-active' : '' %>" href="/investors">Investors (Reg 46)</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/sustainability') ? 'is-active' : '' %>" href="/sustainability">Sustainability (ESG)</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/media') ? 'is-active' : '' %>" href="/media">Media &amp; Press</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/careers') ? 'is-active' : '' %>" href="/careers">Careers</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/contact') ? 'is-active' : '' %>" href="/contact">Contact &amp; Grievances</a></li>
+    </ul>
+    <a class="btn btn--gold" style="width: 100%;" href="/book-a-meeting">Book a Meeting</a>
+  </nav>
+</header>

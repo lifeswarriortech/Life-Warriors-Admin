@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/booking.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Corporate &amp; IR Scheduling</span>
+        <h1>Book a Meeting</h1>
+        <p class="page-hero__lead">
+          Schedule an in-person, video, or phone meeting with <%= brand.legalName %> leadership, Company Secretary, or Investor Relations team.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Book a Meeting' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container booking-shell">
+        <% if (step === 'confirmation') { %>
+          <%- include('../partials/booking/confirmation') %>
+        <% } else { %>
+          <%- include('../partials/booking/stepper', { step }) %>
+          <% if (step === 1) { %>
+            <%- include('../partials/booking/step-purpose') %>
+          <% } else if (step === 2) { %>
+            <%- include('../partials/booking/step-member') %>
+          <% } else if (step === 3) { %>
+            <%- include('../partials/booking/step-slot') %>
+          <% } else if (step === 4) { %>
+            <%- include('../partials/booking/step-details') %>
+          <% } else if (step === 5) { %>
+            <%- include('../partials/booking/step-confirm') %>
+          <% } %>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/booking.js" defer></script>
+  <% if (typeof captcha !== 'undefined' && captcha && captcha.mode === 'turnstile') { %>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <% } %>
+</body>
+</html>

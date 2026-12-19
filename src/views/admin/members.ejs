@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: var(--space-4);">
+          <% if (currentUser.role === 'ceo') { %>
+            <a class="btn btn--gold btn--sm" href="/admin/members/new">+ Add Member</a>
+          <% } %>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name &amp; Designation</th>
+                <th>Category</th>
+                <th>Bookable</th>
+                <th>Approval</th>
+                <th>Status</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% members.forEach(function (m) { %>
+                <tr>
+                  <td><strong><%= m.name %></strong><div class="text-xs text-muted"><%= m.designation %></div></td>
+                  <td class="text-xs"><%= m.category %></td>
+                  <td><span class="badge <%= m.isBookable ? 'badge--active' : 'badge--navy' %>"><%= m.isBookable ? 'Yes' : 'No' %></span></td>
+                  <td class="text-xs"><%= m.approvalPolicy %></td>
+                  <td><span class="badge <%= m.isActive ? 'badge--active' : 'badge--danger' %>"><%= m.isActive ? 'Active' : 'Inactive' %></span></td>
+                  <td class="text-right" style="white-space: nowrap;">
+                    <a class="btn btn--outline btn--sm" href="/admin/members/<%= m._id %>/availability">Availability</a>
+                    <a class="btn btn--outline btn--sm" href="/admin/members/<%= m._id %>/edit">Edit</a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

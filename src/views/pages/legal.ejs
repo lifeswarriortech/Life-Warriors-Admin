@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Legal &amp; Policies</span>
+        <h1>Legal Notices &amp; Disclaimers</h1>
+        <p class="page-hero__lead">
+          Privacy Policy, Terms of Use, Forward-Looking Statements, and Healthcare Platform Disclaimers for <%= brand.legalName %>.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Legal' }] }) %>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="alert alert--warning" role="note" style="margin-bottom: var(--space-8);">
+          <span><strong>Legal Counsel Review Note:</strong> Draft baseline policy copy. Have your Company Secretary and legal advisor finalize all clauses for Digital Personal Data Protection (DPDP) Act 2023 and applicable SEBI regulations prior to public launch.</span>
+        </div>
+
+        <article id="privacy" class="card" style="margin-bottom: var(--space-6);">
+          <h2>1. Privacy Policy</h2>
+          <p class="text-sm text-muted">
+            When you submit an appointment request, contact inquiry, or investor grievance through this corporate website, <%= brand.legalName %> collects only the information necessary to verify, schedule, respond to, and maintain statutory records of your interaction (name, organisation, designation, email, phone, investor category, and optional message).
+          </p>
+          <p class="text-sm text-muted" style="margin-bottom: 0;">
+            We do not sell personal data or deploy third-party advertising trackers on this portal. Server sessions use strictly necessary HTTP-only cookies for security and CSRF protection. To request correction or review of your corporate contact record, email <a href="mailto:support@lifeswarrior.com">support@lifeswarrior.com</a>.
+          </p>
+        </article>
+
+        <article id="terms" class="card" style="margin-bottom: var(--space-6);">
+          <h2>2. Terms of Use</h2>
+          <p class="text-sm text-muted">
+            Access to this website is provided for general corporate, partner, and investor-relations information. Nothing herein constitutes an offer to sell, or a solicitation of an offer to buy, securities of <%= brand.legalName %> in any jurisdiction.
+          </p>
+          <p class="text-sm text-muted" style="margin-bottom: 0;">
+            Meeting requests booked through this portal are subject to verification, availability, and — for executive office roles — manual approval. <%= brand.legalName %> reserves the right to reschedule or decline any meeting request.
+          </p>
+        </article>
+
+        <article id="forward-looking" class="card" style="margin-bottom: var(--space-6);">
+          <h2>3. Forward-Looking Statements &amp; UPSI Disclaimer</h2>
+          <p class="text-sm text-muted">
+            Certain statements on this website — including expansion plans beyond Patna and Samastipur, preview features such as MediScan AI, digital wallet/online payments, and planned healthcare verticals — are forward-looking and involve operational, regulatory, and market risks. Actual results may differ materially.
+          </p>
+          <p class="text-sm text-muted" style="margin-bottom: 0;">
+            <strong>UPSI Policy:</strong> Unpublished price-sensitive information (UPSI) will not be shared in meetings scheduled through this portal. Discussions are strictly limited to publicly available information.
+          </p>
+        </article>
+
+        <article id="medical-disclaimer" class="card">
+          <h2>4. Healthcare Platform Disclaimer</h2>
+          <p class="text-sm text-muted" style="margin-bottom: 0;">
+            This corporate and investor-relations website does not provide medical advice, diagnosis, or emergency treatment. Clinical consultations, diagnostic tests, and home caregiving services are provided solely by independent, verified healthcare providers onboarded on the Life Warriors platform. Preview tools such as MediScan AI are informational aids only and do not replace evaluation by a registered medical practitioner.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

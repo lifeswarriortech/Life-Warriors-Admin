@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Media &amp; Press</span>
+        <h1>Press Releases, News &amp; Presentations</h1>
+        <p class="page-hero__lead">
+          Official corporate communications, platform announcements, and investor presentations from <%= brand.legalName %>.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Media' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8);" aria-label="Filter by category">
+          <a class="btn btn--sm <%= !selectedCategory ? 'btn--navy' : 'btn--outline' %>" href="/media">All Updates</a>
+          <a class="btn btn--sm <%= selectedCategory === 'press_release' ? 'btn--navy' : 'btn--outline' %>" href="/media?category=press_release">Press Releases</a>
+          <a class="btn btn--sm <%= selectedCategory === 'news' ? 'btn--navy' : 'btn--outline' %>" href="/media?category=news">News</a>
+          <a class="btn btn--sm <%= selectedCategory === 'announcement' ? 'btn--navy' : 'btn--outline' %>" href="/media?category=announcement">Announcements</a>
+          <a class="btn btn--sm <%= selectedCategory === 'presentation' ? 'btn--navy' : 'btn--outline' %>" href="/media?category=presentation">Presentations</a>
+        </div>
+
+        <% if (!items || items.length === 0) { %>
+          <div class="empty-state">No media items match this filter yet.</div>
+        <% } else { %>
+          <div class="grid" style="gap: var(--space-5);">
+            <% items.forEach(function (item) { %>
+              <article id="<%= item.slug %>" class="card">
+                <div class="card__meta tabular-nums">
+                  <span class="badge badge--navy"><%= item.category.replace('_', ' ') %></span>
+                  &nbsp;&middot;&nbsp; <%= formatDate(item.publishedDate) %>
+                  &nbsp;&middot;&nbsp; <%= item.sourceLabel %>
+                </div>
+                <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-2);"><%= item.title %></h2>
+                <p class="text-sm" style="color: var(--color-text); margin-bottom: var(--space-3);"><%= item.summary %></p>
+                <% if (item.body) { %>
+                  <p class="text-sm text-muted" style="margin-bottom: var(--space-4);"><%= item.body %></p>
+                <% } %>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                  <% if (item.pdfUrl) { %>
+                    <a class="btn btn--outline btn--sm" href="<%= item.pdfUrl %>" target="_blank" rel="noopener noreferrer">Download PDF &darr;</a>
+                  <% } %>
+                  <% if (item.externalUrl) { %>
+                    <a class="btn btn--outline btn--sm" href="<%= item.externalUrl %>" target="_blank" rel="noopener noreferrer">External Link ↗</a>
+                  <% } %>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <div id="presentations" class="card card--flat" style="margin-top: var(--space-10);">
+          <h3>Media &amp; Press Inquiries</h3>
+          <p class="text-sm text-muted" style="margin: 0;">
+            Journalists and editors may reach our Corporate Communications desk at <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a> or schedule a briefing via <a href="/book-a-meeting?purpose=media">Book a Meeting</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

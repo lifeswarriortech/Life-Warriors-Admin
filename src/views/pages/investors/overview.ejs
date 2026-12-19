@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../../partials/head', { extraCss: ['/css/investors.css'] }) %>
+<body>
+  <%- include('../../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Investor Relations</span>
+        <h1>SEBI LODR Regulation 46 Disclosures</h1>
+        <p class="page-hero__lead">
+          Centralized repository for financial statements, annual reports, governance policies, shareholding patterns, statutory notices, and shareholder grievance redressal.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors' }] }) %>
+    <%- include('../../partials/flash') %>
+
+    <section class="section">
+      <div class="container ir-layout">
+        <%- include('../../partials/investors/subnav', { activeTab: 'overview' }) %>
+
+        <div>
+          <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.financialsLastUpdated }) %>
+
+          <div class="grid grid--2" style="margin-bottom: var(--space-8);">
+            <article class="card">
+              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Latest Results</div>
+              <h3 style="margin: var(--space-2) 0;"><%= siteConfig.latestResultsLabel %></h3>
+              <a class="text-sm" href="/investors/financials">Go to Financial Results &rarr;</a>
+            </article>
+            <article class="card">
+              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Upcoming Annual General Meeting</div>
+              <h3 class="tabular-nums" style="margin: var(--space-2) 0;"><%= siteConfig.nextAgmDateLabel %></h3>
+              <p class="text-xs text-muted" style="margin: 0;"><%= siteConfig.nextAgmVenue %></p>
+            </article>
+          </div>
+
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Regulation 46(2) Disclosure Directory</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Disclosure Item</th>
+                  <th scope="col">Reference</th>
+                  <th scope="col" class="text-right">Section</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Details of business &amp; operational verticals</td>
+                  <td class="text-xs text-muted">Reg 46(2)(a)</td>
+                  <td class="text-right"><a href="/business">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Terms &amp; conditions of Independent Directors</td>
+                  <td class="text-xs text-muted">Reg 46(2)(b)</td>
+                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Composition of various Board committees</td>
+                  <td class="text-xs text-muted">Reg 46(2)(c)</td>
+                  <td class="text-right"><a href="/investors/governance#committees">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Code of Conduct &amp; Whistle Blower / Vigil Mechanism</td>
+                  <td class="text-xs text-muted">Reg 46(2)(d)-(e)</td>
+                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Related Party Transactions &amp; Material Subsidiaries Policies</td>
+                  <td class="text-xs text-muted">Reg 46(2)(g)-(h)</td>
+                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Grievance Redressal, Compliance Officer &amp; RTA Details</td>
+                  <td class="text-xs text-muted">Reg 46(2)(j)-(k)</td>
+                  <td class="text-right"><a href="/investors/faqs-grievance">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Financial Results &amp; Annual Reports</td>
+                  <td class="text-xs text-muted">Reg 46(2)(l)</td>
+                  <td class="text-right"><a href="/investors/financials">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Shareholding Pattern &amp; Stock Information</td>
+                  <td class="text-xs text-muted">Reg 46(2)(m)</td>
+                  <td class="text-right"><a href="/investors/stock-shareholding">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>AGM / EGM Notices, Voting Results &amp; Material Disclosures</td>
+                  <td class="text-xs text-muted">Reg 46(2)(n)-(o)</td>
+                  <td class="text-right"><a href="/investors/notices">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>BRSR / Sustainability Disclosures</td>
+                  <td class="text-xs text-muted">Reg 34(2)(f)</td>
+                  <td class="text-right"><a href="/sustainability">View &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td>Archival Repository (minimum 5 years)</td>
+                  <td class="text-xs text-muted">Reg 46(3)</td>
+                  <td class="text-right"><a href="/investors/archive">View &rarr;</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

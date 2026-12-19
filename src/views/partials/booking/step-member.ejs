@@ -1,0 +1,39 @@
+<div class="card">
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Step 2: Choose Who to Meet</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-6);">
+    Meetings with the <strong>Investor Relations</strong> and <strong>Company Secretary</strong> teams auto-confirm. Executive Office meetings (Chairman, CEO, CFO) require manual approval.
+  </p>
+
+  <form action="/book-a-meeting/step-2" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="choice-grid">
+      <label class="choice-card">
+        <input type="radio" name="memberSelection" value="any" <%= wizard.memberSelection === 'any' ? 'checked' : '' %> />
+        <span>
+          <strong style="color: var(--color-navy); display: block;">Any Available Member</strong>
+          <span class="text-xs text-muted">Shows combined availability across IR and leadership; fastest confirmation.</span>
+        </span>
+      </label>
+
+      <% bookableMembers.forEach(function (m) { %>
+        <label class="choice-card">
+          <input type="radio" name="memberSelection" value="<%= m.slug %>" <%= wizard.memberSelection === m.slug ? 'checked' : '' %> />
+          <span style="flex: 1;">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); justify-content: space-between;">
+              <strong style="color: var(--color-navy);"><%= m.name %></strong>
+              <span class="badge <%= m.approvalPolicy === 'auto' ? 'badge--active' : 'badge--upcoming' %>">
+                <%= m.approvalPolicy === 'auto' ? 'Auto-Confirm' : 'Manual Approval' %>
+              </span>
+            </span>
+            <span class="text-xs text-muted" style="display: block;"><%= m.designation %> &middot; <%= m.defaultDurationMinutes %> min</span>
+          </span>
+        </label>
+      <% }); %>
+    </div>
+
+    <div class="booking-actions">
+      <a class="btn btn--outline" href="/book-a-meeting?step=1">&larr; Back</a>
+      <button type="submit" class="btn btn--gold">Continue to Date &amp; Time &rarr;</button>
+    </div>
+  </form>
+</div>

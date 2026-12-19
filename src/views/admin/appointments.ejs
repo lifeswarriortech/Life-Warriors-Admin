@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5);">
+          <a class="btn btn--sm <%= !selectedStatus ? 'btn--navy' : 'btn--outline' %>" href="/admin/appointments">All</a>
+          <% statuses.forEach(function (st) { %>
+            <a class="btn btn--sm <%= selectedStatus === st ? 'btn--navy' : 'btn--outline' %>" href="/admin/appointments?status=<%= encodeURIComponent(st) %>"><%= st %></a>
+          <% }); %>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Visitor</th>
+                <th>Host</th>
+                <th>Mode</th>
+                <th>Date / Time (IST)</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!appointments.length) { %>
+                <tr><td colspan="7" class="text-center text-muted">No appointments found for this filter.</td></tr>
+              <% } else { %>
+                <% appointments.forEach(function (a) { %>
+                  <tr>
+                    <td class="tabular-nums"><strong><%= a.referenceId %></strong></td>
+                    <td><%= a.visitor.name %><div class="text-xs text-muted"><%= a.visitor.organisation %> &middot; <%= a.visitor.investorType %></div></td>
+                    <td class="text-sm"><%= a.memberId ? a.memberId.name : '—' %></td>
+                    <td class="text-xs"><%= a.mode.replace('_', ' ') %></td>
+                    <td class="text-xs tabular-nums"><%= formatDateTime(a.startUtc, 'Asia/Kolkata') %></td>
+                    <td>
+                      <span class="badge <%= a.status === 'Approved' || a.status === 'Completed' ? 'badge--active' : a.status === 'Declined' ? 'badge--danger' : 'badge--upcoming' %>"><%= a.status %></span>
+                    </td>
+                    <td class="text-right"><a class="btn btn--outline btn--sm" href="/admin/appointments/<%= a._id %>"><%= currentUser.role === 'founder' ? 'View' : 'Manage' %> &rarr;</a></td>
+                  </tr>
+                <% }); %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

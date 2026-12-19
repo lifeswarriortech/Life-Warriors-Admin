@@ -1,0 +1,31 @@
+<% if (!rows || rows.length === 0) { %>
+  <div class="empty-state">Shareholding pattern records have not been uploaded yet.</div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="data-table" data-sortable-table>
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" class="sort-btn" data-sort-col="0" data-sort-type="text">Category</button></th>
+          <th scope="col">Sub-Category</th>
+          <th scope="col" class="text-right">Shareholders</th>
+          <th scope="col" class="text-right">Equity Shares</th>
+          <th scope="col" class="text-right"><button type="button" class="sort-btn" data-sort-col="4" data-sort-type="number">% Holding</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(function (row) { %>
+          <% const isTotal = row.category.toLowerCase() === 'total'; %>
+          <tr style="<%= isTotal ? 'background: var(--color-navy-tint); font-weight: 700;' : '' %>">
+            <td data-sort-value="<%= row.category %>"><%= row.category %></td>
+            <td><%= row.subCategory || '—' %></td>
+            <td class="text-right tabular-nums"><%= row.shareholdersCount %></td>
+            <td class="text-right tabular-nums"><%= row.sharesHeld %></td>
+            <td class="text-right tabular-nums" data-sort-value="<%= row.percentage !== null && row.percentage !== undefined ? row.percentage : -1 %>">
+              <%= row.percentage !== null && row.percentage !== undefined ? row.percentage.toFixed(2) + '%' : row.percentageLabel %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

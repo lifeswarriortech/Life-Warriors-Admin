@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Careers</span>
+        <h1>Build Dependable Healthcare Infrastructure</h1>
+        <p class="page-hero__lead">
+          Join engineers, operations leads, compliance specialists, and clinical partners building transparent care delivery across India.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Careers' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Open Positions</span>
+          <h2>Current Opportunities</h2>
+        </div>
+
+        <% if (!jobs || jobs.length === 0) { %>
+          <div class="empty-state">There are no active openings at this moment. You may send a general profile to <a href="mailto:contact@lifeswarrior.com">contact@lifeswarrior.com</a>.</div>
+        <% } else { %>
+          <div class="grid" style="gap: var(--space-5);">
+            <% jobs.forEach(function (job) { %>
+              <article class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-2);">
+                  <div>
+                    <span class="badge badge--navy"><%= job.department %></span>
+                    <span class="badge badge--upcoming"><%= job.employmentType %></span>
+                  </div>
+                  <span class="text-xs text-secondary tabular-nums">Posted <%= formatDate(job.postedDate) %></span>
+                </div>
+                <h3 style="margin-bottom: var(--space-2);"><%= job.title %></h3>
+                <div class="text-xs text-muted" style="margin-bottom: var(--space-3);">
+                  <strong>Location:</strong> <%= job.location %>
+                  <% if (job.experienceRange) { %> &nbsp;|&nbsp; <strong>Experience:</strong> <%= job.experienceRange %><% } %>
+                </div>
+                <p class="text-sm text-muted"><%= job.summary %></p>
+                <% if (job.requirements && job.requirements.length > 0) { %>
+                  <ul class="text-sm text-muted">
+                    <% job.requirements.forEach(function (req) { %>
+                      <li><%= req %></li>
+                    <% }); %>
+                  </ul>
+                <% } %>
+                <a class="btn btn--outline btn--sm" href="mailto:<%= job.applyEmail %>?subject=<%= encodeURIComponent('Application: ' + job.title) %>">
+                  Apply via Email &rarr;
+                </a>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

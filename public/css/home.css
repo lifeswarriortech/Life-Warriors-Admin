@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Home & Corporate Page Styles
+   ========================================================================== */
+
+.hero {
+  background-color: var(--color-navy);
+  color: var(--color-text-inverse);
+  padding: var(--space-16) 0 var(--space-16);
+  border-bottom: 4px solid var(--color-gold);
+  position: relative;
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero { padding: var(--space-20) 0; }
+  .hero__grid { grid-template-columns: 1.45fr 1fr; }
+}
+
+.hero__headline {
+  font-size: var(--text-5xl);
+  color: var(--color-text-inverse);
+  line-height: 1.15;
+  margin-bottom: var(--space-5);
+}
+
+.hero__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-inverse-muted);
+  max-width: 600px;
+  margin-bottom: var(--space-8);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.hero__panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.hero__panel-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-border);
+  margin-bottom: var(--space-4);
+}
+
+.hero__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hero__facts li {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero__facts li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.hero__facts strong {
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+}
+
+.hero__facts span {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-xs);
+}
+
+/* Metrics Strip */
+.metrics-strip {
+  margin-top: -1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.metrics-strip__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .metrics-strip__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .metrics-strip__grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Mode Comparison Cards */
+.mode-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.mode-card--gold {
+  border-left-color: var(--color-gold);
+}
+
+.mode-card h3 {
+  margin-bottom: var(--space-2);
+}
+
+/* Tracking Pipeline Strip */
+.tracking-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.tracking-steps li {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  background: var(--color-navy-tint);
+  color: var(--color-navy);
+  border-radius: 2px;
+}
+
+/* Investor Snapshot */
+.snapshot-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .snapshot-grid { grid-template-columns: 1.2fr 1fr; }
+}
+
+.quote-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.quote-box__price {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.quick-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.quick-links a:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
+}
+
+/* Chairman Message */
+.chairman-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+}
+
+.chairman-box blockquote {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+  color: var(--color-navy);
+}
+
+/* News Card */
+.news-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.news-card h3 {
+  font-size: var(--text-lg);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.news-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+/* Closing CTA Band */
+.cta-band {
+  background: var(--color-navy);
+  color: var(--color-text-inverse);
+  padding: var(--space-14, 3.5rem) 0;
+  border-top: 3px solid var(--color-gold);
+}
+
+.cta-band__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (min-width: 840px) {
+  .cta-band__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.cta-band h2 {
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-2);
+}
+
+.cta-band p {
+  color: var(--color-text-inverse-muted);
+  margin: 0;
+  max-width: 600px;
+}
+
+/* Roadmap Pill Grid */
+.roadmap-list {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.roadmap-item {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+}

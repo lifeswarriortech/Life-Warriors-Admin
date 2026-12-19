@@ -1,0 +1,15 @@
+<header class="admin-topbar">
+  <div>
+    <h1 style="font-size: var(--text-xl); margin: 0;"><%= pageTitle %></h1>
+  </div>
+  <div style="display: flex; align-items: center; gap: var(--space-4);">
+    <div class="text-xs text-muted">
+      <strong style="color: var(--color-navy);"><%= currentUser.email %></strong><br />
+      <span class="badge badge--navy"><%= roleLabels[currentUser.role] || currentUser.role %></span>
+    </div>
+    <form action="/admin/logout" method="post" style="margin: 0;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button type="submit" class="btn btn--outline btn--sm">Sign Out</button>
+    </form>
+  </div>
+</header>

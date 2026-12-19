@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">Pending Approvals</div>
+            <div class="stat-card__num tabular-nums"><%= stats.pendingApprovals %></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Upcoming Confirmed</div>
+            <div class="stat-card__num tabular-nums"><%= stats.upcomingApproved %></div>
+          </div>
+          <% if (currentUser.role === 'ceo') { %>
+            <div class="stat-card">
+              <div class="stat-card__label">Active Documents</div>
+              <div class="stat-card__num tabular-nums"><%= stats.activeDocs %></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Archived Filings</div>
+              <div class="stat-card__num tabular-nums"><%= stats.archivedDocs %></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">New Inquiries</div>
+              <div class="stat-card__num tabular-nums"><%= stats.newInquiries %></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Bookable Members</div>
+              <div class="stat-card__num tabular-nums"><%= stats.bookableMembers %></div>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="grid <%= currentUser.role === 'ceo' ? 'grid--2' : '' %>" style="gap: var(--space-6); align-items: start;">
+          <section class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+              <h2 style="font-size: var(--text-lg); margin: 0;">Pending Meeting Approvals</h2>
+              <a class="text-xs" href="/admin/appointments?status=Requested">View all &rarr;</a>
+            </div>
+            <% if (!pendingList.length) { %>
+              <p class="text-sm text-muted" style="margin: 0;">No meeting requests awaiting approval.</p>
+            <% } else { %>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Ref</th><th>Visitor</th><th>Host</th><th>When (IST)</th></tr>
+                  </thead>
+                  <tbody>
+                    <% pendingList.forEach(function (a) { %>
+                      <tr>
+                        <td class="tabular-nums"><a href="/admin/appointments/<%= a._id %>"><strong><%= a.referenceId %></strong></a></td>
+                        <td><%= a.visitor.name %><div class="text-xs text-muted"><%= a.visitor.organisation %></div></td>
+                        <td class="text-xs"><%= a.memberId ? a.memberId.name : '—' %></td>
+                        <td class="text-xs tabular-nums"><%= formatDateTime(a.startUtc, 'Asia/Kolkata') %></td>
+                      </tr>
+                    <% }); %>
+                  </tbody>
+                </table>
+              </div>
+            <% } %>
+          </section>
+
+          <% if (currentUser.role === 'ceo') { %>
+            <section class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+                <h2 style="font-size: var(--text-lg); margin: 0;">Recent Audit Activity</h2>
+                <a class="text-xs" href="/admin/audit-log">Full log &rarr;</a>
+              </div>
+              <% if (!recentAudit.length) { %>
+                <p class="text-sm text-muted" style="margin: 0;">No audit events recorded yet.</p>
+              <% } else { %>
+                <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3);">
+                  <% recentAudit.forEach(function (ev) { %>
+                    <li style="border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2);">
+                      <div class="text-xs"><span class="badge badge--navy"><%= ev.action %></span> &middot; <span class="tabular-nums text-muted"><%= formatDateTime(ev.createdAt, 'Asia/Kolkata') %></span></div>
+                      <div class="text-sm" style="margin-top: 2px;"><%= ev.summary %></div>
+                      <div class="text-xs text-secondary"><%= ev.actorEmail %></div>
+                    </li>
+                  <% }); %>
+                </ul>
+              <% } %>
+            </section>
+          <% } %>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

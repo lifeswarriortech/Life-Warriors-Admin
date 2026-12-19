@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Sustainability &amp; ESG</span>
+        <h1>Responsible Healthcare Growth</h1>
+        <p class="page-hero__lead">
+          Environmental stewardship, equitable Tier-2/3 healthcare access, and transparent corporate governance anchored in BRSR-aligned disclosures.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Sustainability (ESG)' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__header section__header--split">
+          <h2>ESG Framework &amp; Key Indicators</h2>
+          <span class="last-updated tabular-nums">Last updated: <%= formatDate(siteConfig.esgLastUpdated) %></span>
+        </div>
+
+        <div class="grid grid--3" style="margin-bottom: var(--space-8);">
+          <% esgMetrics.forEach(function (metric) { %>
+            <%- include('../partials/metric-card', { metric }) %>
+          <% }); %>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="eyebrow">Environmental</span>
+            <h3>Paperless Care Continuity</h3>
+            <p class="text-sm text-muted">Digital prescriptions, verified lab PDFs, and the centralized Medical Records Vault minimize thermal/paper printing and cut unnecessary duplicate visits to labs and clinics.</p>
+          </article>
+          <article class="card">
+            <span class="eyebrow">Social</span>
+            <h3>Accessible Local Care</h3>
+            <p class="text-sm text-muted">By launching in Patna and Samastipur with transparent Reverse Bidding price discovery and doctor-authored health education, we strengthen care access for non-metro families.</p>
+          </article>
+          <article class="card">
+            <span class="eyebrow">Governance</span>
+            <h3>Verification &amp; Ethics</h3>
+            <p class="text-sm text-muted">Provider credential checks (licences, degrees, NABL/tax IDs), append-only regulatory audit logs, Whistle Blower vigil mechanism, and strict UPSI protocols govern platform operations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Disclosures</span>
+          <h2>BRSR &amp; ESG Reports</h2>
+          <p class="text-sm text-muted" style="margin: 0;">Structured for Business Responsibility and Sustainability Reporting (BRSR) readiness. Mandatory applicability depends on listing status and market-cap thresholds.</p>
+        </div>
+        <%- include('../partials/document-table', { documents: brsrDocs }) %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tables.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <a class="text-sm" href="/admin/members">&larr; Back to Members</a>
+        <% const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']; %>
+
+        <div class="grid grid--2" style="gap: var(--space-6); margin-top: var(--space-4); align-items: start;">
+          <section class="card">
+            <h2 style="font-size: var(--text-lg);">Configured Rules (IST)</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Type</th><th>Day / Date</th><th>Window</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                  <% if (!rules.length) { %>
+                    <tr><td colspan="5" class="text-center text-muted">No rules configured yet.</td></tr>
+                  <% } else { %>
+                    <% rules.forEach(function (r) { %>
+                      <tr>
+                        <td class="text-xs"><%= r.ruleType %></td>
+                        <td class="text-sm tabular-nums"><%= r.ruleType === 'weekly' ? dayNames[r.dayOfWeek] : r.specificDate %></td>
+                        <td class="text-xs tabular-nums"><%= r.isAvailable ? `${r.startTime}–${r.endTime}` : 'Blocked / Unavailable' %></td>
+                        <td><span class="badge <%= r.isActive ? 'badge--active' : 'badge--danger' %>"><%= r.isActive ? 'Active' : 'Off' %></span></td>
+                        <td class="text-right">
+                          <form action="/admin/members/<%= member._id %>/availability/<%= r._id %>/toggle" method="post" style="margin:0;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                            <button type="submit" class="btn btn--outline btn--sm"><%= r.isActive ? 'Disable' : 'Enable' %></button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 style="font-size: var(--text-lg);">Add Weekly Rule or Date Blackout</h2>
+            <form action="/admin/members/<%= member._id %>/availability" method="post">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <div class="form-grid" style="gap: var(--space-4);">
+                <div class="form-group">
+                  <label class="form-label" for="rule-type-select">Rule Type</label>
+                  <select id="rule-type-select" name="ruleType" class="form-control">
+                    <option value="weekly">Weekly Recurring</option>
+                    <option value="date_override">Specific Date Override / Blackout</option>
+                  </select>
+                </div>
+
+                <div class="form-group" data-weekly-group>
+                  <label class="form-label" for="rule-dow">Day of Week</label>
+                  <select id="rule-dow" name="dayOfWeek" class="form-control">
+                    <% dayNames.forEach(function (dn, idx) { %>
+                      <option value="<%= idx %>" <%= idx >= 1 && idx <= 5 ? '' : '' %>><%= dn %></option>
+                    <% }); %>
+                  </select>
+                </div>
+
+                <div class="form-group" data-date-group hidden>
+                  <label class="form-label" for="rule-date">Specific Date</label>
+                  <input id="rule-date" name="specificDate" type="date" class="form-control tabular-nums" />
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="form-group">
+                    <label class="form-label" for="rule-start">Start Time (IST)</label>
+                    <input id="rule-start" name="startTime" type="time" class="form-control" value="10:00" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rule-end">End Time (IST)</label>
+                    <input id="rule-end" name="endTime" type="time" class="form-control" value="17:00" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" name="isAvailable" value="true" checked />
+                  <span>Available for bookings (uncheck to block this date/day)</span>
+                </label>
+
+                <div class="form-group">
+                  <label class="form-label" for="rule-note">Note</label>
+                  <input id="rule-note" name="note" type="text" class="form-control" placeholder="e.g. Board meeting blackout" />
+                </div>
+
+                <button type="submit" class="btn btn--gold">Add Rule</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

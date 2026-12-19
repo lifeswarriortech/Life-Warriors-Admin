@@ -1,0 +1,12 @@
+<%
+  const labels = ['Purpose', 'Member', 'Date & Time', 'Details', 'Confirm'];
+%>
+<ol class="stepper" aria-label="Booking steps">
+  <% labels.forEach(function (label, idx) { %>
+    <% const num = idx + 1; %>
+    <li class="stepper__item <%= step === num ? 'is-active' : step > num ? 'is-done' : '' %>" <%= step === num ? 'aria-current="step"' : '' %>>
+      <span class="stepper__num tabular-nums"><%= step > num ? '✓' : num %></span>
+      <span><%= label %></span>
+    </li>
+  <% }); %>
+</ol>

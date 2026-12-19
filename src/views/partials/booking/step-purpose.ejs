@@ -1,0 +1,23 @@
+<div class="card">
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Step 1: Select Meeting Purpose</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-6);">Tell us the primary topic so we can route your request appropriately.</p>
+
+  <form action="/book-a-meeting/step-1" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="choice-grid choice-grid--2">
+      <% purposes.forEach(function (p) { %>
+        <label class="choice-card">
+          <input type="radio" name="purpose" value="<%= p.value %>" required <%= wizard.purpose === p.value ? 'checked' : '' %> />
+          <span>
+            <strong style="color: var(--color-navy); display: block; font-size: var(--text-sm);"><%= p.label %></strong>
+          </span>
+        </label>
+      <% }); %>
+    </div>
+
+    <div class="booking-actions">
+      <a class="btn btn--outline" href="/">Cancel</a>
+      <button type="submit" class="btn btn--gold">Continue to Member Selection &rarr;</button>
+    </div>
+  </form>
+</div>

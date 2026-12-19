@@ -1,0 +1,64 @@
+<div class="card">
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Step 3: Date, Time &amp; Meeting Mode</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-5);">
+    Showing open slots only. A mandatory 15-minute buffer is automatically reserved between consecutive meetings.
+  </p>
+
+  <form action="/book-a-meeting/step-3" method="post" data-slot-form>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" data-member-selection value="<%= wizard.memberSelection %>" />
+
+    <div class="form-grid form-grid--2" style="margin-bottom: var(--space-5);">
+      <div class="form-group">
+        <label class="form-label" for="meeting-date">Select Date <span class="form-required">*</span></label>
+        <input id="meeting-date" name="dateYmd" type="date" class="form-control tabular-nums" required min="<%= minDateYmd %>" max="<%= maxDateYmd %>" value="<%= wizard.dateYmd %>" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="meeting-tz">Your Time Zone <span class="form-required">*</span></label>
+        <select id="meeting-tz" name="visitorTimezone" class="form-control">
+          <% timezones.forEach(function (tz) { %>
+            <option value="<%= tz.value %>" <%= wizard.visitorTimezone === tz.value ? 'selected' : '' %>><%= tz.label %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-5);">
+      <span class="form-label">Available Time Slots <span class="form-required">*</span></span>
+      <span class="form-hint" data-slot-status>
+        <% if (availableSlots.length > 0) { %>
+          <%= availableSlots.length %> slot(s) available (includes 15-minute buffer between meetings).
+        <% } else { %>
+          No open slots on this date. Please select another weekday.
+        <% } %>
+      </span>
+      <div class="slot-grid" data-slot-grid>
+        <% availableSlots.forEach(function (slot) { %>
+          <label class="slot-option tabular-nums">
+            <input type="radio" name="startUtcIso" value="<%= slot.startUtc %>" required <%= wizard.startUtcIso === slot.startUtc ? 'checked' : '' %> />
+            <strong><%= slot.label %></strong>
+            <span class="slot-option__sub"><%= wizard.visitorTimezone === 'Asia/Kolkata' ? slot.durationMinutes + ' min' : slot.istLabel %></span>
+          </label>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <span class="form-label">Meeting Mode <span class="form-required">*</span></span>
+      <div class="choice-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+        <% modes.forEach(function (m) { %>
+          <label class="choice-card">
+            <input type="radio" name="mode" value="<%= m.value %>" required <%= wizard.mode === m.value ? 'checked' : '' %> />
+            <strong style="font-size: var(--text-sm); color: var(--color-navy);"><%= m.label %></strong>
+          </label>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="booking-actions">
+      <a class="btn btn--outline" href="/book-a-meeting?step=2">&larr; Back</a>
+      <button type="submit" class="btn btn--gold">Continue to Your Details &rarr;</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <a class="text-sm" href="/admin/members">&larr; Back to Members</a>
+        <div class="card" style="margin-top: var(--space-4); max-width: 780px;">
+          <form action="<%= member ? '/admin/members/' + member._id : '/admin/members' %>" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="m-name">Full Name *</label>
+                <input id="m-name" name="name" type="text" class="form-control" required value="<%= member?.name || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-slug">URL Slug</label>
+                <input id="m-slug" name="slug" type="text" class="form-control" value="<%= member?.slug || '' %>" placeholder="auto-generated if blank" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-designation">Designation *</label>
+                <input id="m-designation" name="designation" type="text" class="form-control" required value="<%= member?.designation || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-email">Email *</label>
+                <input id="m-email" name="email" type="email" class="form-control" required value="<%= member?.email || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-category">Category</label>
+                <select id="m-category" name="category" class="form-control">
+                  <% categories.forEach(function (c) { %>
+                    <option value="<%= c %>" <%= member?.category === c ? 'selected' : '' %>><%= (typeof categoryLabels !== 'undefined' && categoryLabels[c]) ? categoryLabels[c] : c %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-policy">Booking Approval Policy</label>
+                <select id="m-policy" name="approvalPolicy" class="form-control">
+                  <% approvalPolicies.forEach(function (p) { %>
+                    <option value="<%= p %>" <%= member?.approvalPolicy === p ? 'selected' : '' %>><%= p %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-din">DIN (if Director)</label>
+                <input id="m-din" name="din" type="text" class="form-control" value="<%= member?.din || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-holding">Shareholding % (if Shareholder)</label>
+                <input id="m-holding" name="shareholdingLabel" type="text" class="form-control tabular-nums" value="<%= member?.shareholdingLabel || '' %>" placeholder="e.g. 12.50%" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-sort">Sort Order</label>
+                <input id="m-sort" name="sortOrder" type="number" class="form-control tabular-nums" value="<%= member?.sortOrder ?? 100 %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-dur">Default Duration (min)</label>
+                <input id="m-dur" name="defaultDurationMinutes" type="number" min="15" max="120" class="form-control tabular-nums" value="<%= member?.defaultDurationMinutes ?? 30 %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-buf">Buffer After Meeting (min)</label>
+                <input id="m-buf" name="bufferMinutes" type="number" min="15" max="60" class="form-control tabular-nums" value="<%= member?.bufferMinutes ?? 15 %>" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: var(--space-4);">
+              <label class="form-label" for="m-committees">Board Committees (comma-separated)</label>
+              <input id="m-committees" name="committees" type="text" class="form-control" value="<%= (member?.committees || []).join(', ') %>" />
+            </div>
+
+            <div class="form-group" style="margin-top: var(--space-4);">
+              <label class="form-label" for="m-shortbio">Short Bio (card summary)</label>
+              <textarea id="m-shortbio" name="shortBio" rows="2" class="form-control"><%= member?.shortBio || '' %></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: var(--space-4);">
+              <label class="form-label" for="m-photo">Portrait Photo (JPEG/PNG/WebP &rarr; Cloudinary)</label>
+              <input id="m-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-5); margin: var(--space-5) 0;">
+              <label class="checkbox-row"><input type="checkbox" name="isBookable" <%= member?.isBookable ? 'checked' : '' %> /><span>Bookable online</span></label>
+              <label class="checkbox-row"><input type="checkbox" name="isActive" <%= !member || member.isActive ? 'checked' : '' %> /><span>Active / Visible</span></label>
+              <label class="checkbox-row"><input type="checkbox" name="isPlaceholder" <%= member?.isPlaceholder ? 'checked' : '' %> /><span>Placeholder profile</span></label>
+            </div>
+
+            <button type="submit" class="btn btn--gold">Save Member</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

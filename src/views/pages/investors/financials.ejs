@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../../partials/head', { extraCss: ['/css/investors.css'] }) %>
+<body>
+  <%- include('../../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Investor Relations</span>
+        <h1>Financial Results &amp; Annual Reports</h1>
+        <p class="page-hero__lead">Audited annual statements, quarterly financial results, and investor presentations with sortable version history.</p>
+      </div>
+    </section>
+
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors', href: '/investors' }, { label: 'Financials' }] }) %>
+
+    <section class="section">
+      <div class="container ir-layout">
+        <%- include('../../partials/investors/subnav', { activeTab: 'financials' }) %>
+
+        <div>
+          <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.financialsLastUpdated }) %>
+
+          <form class="filter-bar" method="get" action="/investors/financials">
+            <div class="form-group" style="min-width: 180px;">
+              <label class="form-label" for="fy-filter">Financial Year</label>
+              <select id="fy-filter" name="fy" class="form-control">
+                <option value="">All Years</option>
+                <% years.forEach(function (yr) { %>
+                  <option value="<%= yr %>" <%= selectedFy === yr ? 'selected' : '' %>><%= yr %></option>
+                <% }); %>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--navy btn--sm">Apply Filter</button>
+            <% if (selectedFy) { %>
+              <a class="btn btn--outline btn--sm" href="/investors/financials">Reset</a>
+            <% } %>
+          </form>
+
+          <h2 style="font-size: var(--text-2xl);">Financial Results</h2>
+          <div style="margin-bottom: var(--space-10);">
+            <%- include('../../partials/document-table', { documents: resultsDocs }) %>
+          </div>
+
+          <h2 style="font-size: var(--text-2xl);">Annual Reports</h2>
+          <div style="margin-bottom: var(--space-10);">
+            <%- include('../../partials/document-table', { documents: annualReports }) %>
+          </div>
+
+          <h2 style="font-size: var(--text-2xl);">Investor Presentations</h2>
+          <%- include('../../partials/document-table', { documents: presentations }) %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tables.js" defer></script>
+</body>
+</html>

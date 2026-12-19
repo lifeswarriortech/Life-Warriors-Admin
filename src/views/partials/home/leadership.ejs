@@ -1,0 +1,29 @@
+<section class="section">
+  <div class="container">
+    <div class="section__header section__header--split">
+      <div>
+        <span class="eyebrow">Company Members</span>
+        <h2 style="margin-bottom: 0;">Board of Directors &amp; Shareholders</h2>
+      </div>
+      <a class="btn btn--outline" href="/about#directors">View All 7 Members &rarr;</a>
+    </div>
+
+    <div style="margin-bottom: var(--space-10);">
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-4);">Board of Directors (<%= directors.length %>)</h3>
+      <div class="grid grid--3">
+        <% directors.forEach(function (member) { %>
+          <%- include('../leadership-card', { member, showCommittees: false }) %>
+        <% }); %>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-4);">Shareholders (<%= shareholders.length %>)</h3>
+      <div class="grid grid--4">
+        <% shareholders.forEach(function (member) { %>
+          <%- include('../leadership-card', { member, showCommittees: false }) %>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>

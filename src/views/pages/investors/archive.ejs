@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../../partials/head', { extraCss: ['/css/investors.css'] }) %>
+<body>
+  <%- include('../../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Investor Relations</span>
+        <h1>Permanent Historical Archive</h1>
+        <p class="page-hero__lead">Superseded and historical regulatory filings preserved permanently for auditability in accordance with SEBI (LODR) Regulation 46(3).</p>
+      </div>
+    </section>
+
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors', href: '/investors' }, { label: 'Archive' }] }) %>
+
+    <section class="section">
+      <div class="container ir-layout">
+        <%- include('../../partials/investors/subnav', { activeTab: 'archive' }) %>
+
+        <div>
+          <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.governanceLastUpdated }) %>
+
+          <form class="filter-bar" method="get" action="/investors/archive">
+            <div class="form-group" style="min-width: 220px;">
+              <label class="form-label" for="cat-filter">Document Category</label>
+              <select id="cat-filter" name="category" class="form-control">
+                <option value="">All Categories</option>
+                <% categories.forEach(function (c) { %>
+                  <option value="<%= c.value %>" <%= selectedCategory === c.value ? 'selected' : '' %>><%= c.label %></option>
+                <% }); %>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--navy btn--sm">Filter Archive</button>
+            <% if (selectedCategory) { %>
+              <a class="btn btn--outline btn--sm" href="/investors/archive">Reset</a>
+            <% } %>
+          </form>
+
+          <%- include('../../partials/document-table', { documents: archivedDocs }) %>
+          <%- include('../../partials/pagination', { pagination }) %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tables.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<div class="card" style="border-top: 4px solid var(--color-gold);">
+  <span class="badge <%= appointment.status === 'Approved' ? 'badge--active' : 'badge--upcoming' %>" style="margin-bottom: var(--space-3);">
+    <%= appointment.status %>
+  </span>
+  <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-2);">
+    <%= appointment.status === 'Approved' ? 'Your Meeting Is Confirmed' : 'Meeting Request Submitted' %>
+  </h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-6);">
+    Reference ID: <strong class="tabular-nums" style="color: var(--color-navy); font-size: var(--text-base);"><%= appointment.referenceId %></strong>
+    &mdash; A confirmation email has been sent to <strong><%= appointment.visitor.email %></strong>.
+  </p>
+
+  <dl class="summary-dl" style="margin-bottom: var(--space-6);">
+    <div><dt>Host</dt><dd><%= member ? member.name + ' (' + member.designation + ')' : 'Assigned Representative' %></dd></div>
+    <div><dt>Purpose</dt><dd><%= purposeLabel %></dd></div>
+    <div><dt>Mode</dt><dd><%= modeLabel %></dd></div>
+    <div><dt>Date &amp; Time</dt><dd class="tabular-nums"><%= localTime %> (<%= appointment.visitorTimezone %>)<div class="text-xs text-muted"><%= istTime %> IST</div></dd></div>
+    <div><dt>Automated Reminders</dt><dd>Email reminders will be dispatched 24 hours and 1 hour before confirmed meetings.</dd></div>
+  </dl>
+
+  <div class="upsi-box" role="note">
+    <strong>UPSI Policy:</strong> <%= upsiText %>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+    <% if (appointment.status === 'Approved' || appointment.status === 'Rescheduled') { %>
+      <a class="btn btn--gold" href="/book-a-meeting/confirmation/<%= encodeURIComponent(appointment.referenceId) %>/invite.ics">
+        Download Calendar Invite (.ics) &darr;
+      </a>
+    <% } %>
+    <a class="btn btn--outline" href="/">Return Home</a>
+    <a class="btn btn--outline" href="/investors">Visit Investor Relations</a>
+  </div>
+</div>

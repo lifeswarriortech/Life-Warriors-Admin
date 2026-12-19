@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../../partials/head', { extraCss: ['/css/investors.css'] }) %>
+<body>
+  <%- include('../../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Investor Relations</span>
+        <h1>Corporate Governance &amp; Policies</h1>
+        <p class="page-hero__lead">Board composition, committee memberships, statutory codes, and policies adopted under SEBI (LODR) and Companies Act, 2013.</p>
+      </div>
+    </section>
+
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors', href: '/investors' }, { label: 'Governance & Policies' }] }) %>
+
+    <section class="section">
+      <div class="container ir-layout">
+        <%- include('../../partials/investors/subnav', { activeTab: 'governance' }) %>
+
+        <div>
+          <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.governanceLastUpdated }) %>
+
+          <section id="committees" style="margin-bottom: var(--space-10);">
+            <h2 style="font-size: var(--text-2xl);">Board of Directors &amp; Committee Composition (<%= boardMembers.length %>)</h2>
+            <div class="grid grid--3">
+              <% boardMembers.forEach(function (member) { %>
+                <%- include('../../partials/leadership-card', { member, showCommittees: true }) %>
+              <% }); %>
+            </div>
+          </section>
+
+          <section id="shareholders" style="margin-bottom: var(--space-10);">
+            <h2 style="font-size: var(--text-2xl);">Shareholders (<%= shareholders.length %>)</h2>
+            <div class="grid grid--2">
+              <% shareholders.forEach(function (member) { %>
+                <%- include('../../partials/leadership-card', { member, showCommittees: false }) %>
+              <% }); %>
+            </div>
+          </section>
+
+          <section id="policies" style="margin-bottom: var(--space-10);">
+            <h2 style="font-size: var(--text-2xl);">Statutory Policies &amp; Codes</h2>
+            <p class="text-sm text-muted">Includes Code of Conduct, Whistle Blower / Vigil Mechanism, Related Party Transactions, Independent Director Terms, Material Subsidiaries, and Fair Disclosure of UPSI.</p>
+            <%- include('../../partials/document-table', { documents: policies }) %>
+          </section>
+
+          <section id="reports">
+            <h2 style="font-size: var(--text-2xl);">Corporate Governance Reports</h2>
+            <%- include('../../partials/document-table', { documents: governanceReports }) %>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tables.js" defer></script>
+</body>
+</html>

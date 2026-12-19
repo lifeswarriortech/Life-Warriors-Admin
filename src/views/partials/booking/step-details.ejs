@@ -1,0 +1,65 @@
+<div class="card">
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Step 4: Visitor Details</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-6);">All fields marked * are required for identity verification and calendar invitation delivery.</p>
+
+  <form action="/book-a-meeting/step-4" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="form-grid form-grid--2">
+      <div class="form-group">
+        <label class="form-label" for="visitor-name">Full Name <span class="form-required">*</span></label>
+        <input id="visitor-name" name="name" type="text" class="form-control" required maxlength="120" value="<%= wizard.visitor?.name || '' %>" aria-invalid="<%= fieldErrors?.name ? 'true' : 'false' %>" />
+        <% if (fieldErrors?.name) { %><span class="form-error"><%= fieldErrors.name %></span><% } %>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="visitor-org">Organisation <span class="form-required">*</span></label>
+        <input id="visitor-org" name="organisation" type="text" class="form-control" required maxlength="160" value="<%= wizard.visitor?.organisation || '' %>" aria-invalid="<%= fieldErrors?.organisation ? 'true' : 'false' %>" />
+        <% if (fieldErrors?.organisation) { %><span class="form-error"><%= fieldErrors.organisation %></span><% } %>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="visitor-designation">Designation <span class="form-required">*</span></label>
+        <input id="visitor-designation" name="designation" type="text" class="form-control" required maxlength="120" value="<%= wizard.visitor?.designation || '' %>" aria-invalid="<%= fieldErrors?.designation ? 'true' : 'false' %>" />
+        <% if (fieldErrors?.designation) { %><span class="form-error"><%= fieldErrors.designation %></span><% } %>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="visitor-investor-type">Visitor / Investor Type <span class="form-required">*</span></label>
+        <select id="visitor-investor-type" name="investorType" class="form-control" required aria-invalid="<%= fieldErrors?.investorType ? 'true' : 'false' %>">
+          <option value="">Select category...</option>
+          <% investorTypes.forEach(function (t) { %>
+            <option value="<%= t %>" <%= wizard.visitor?.investorType === t ? 'selected' : '' %>><%= t %></option>
+          <% }); %>
+        </select>
+        <% if (fieldErrors?.investorType) { %><span class="form-error"><%= fieldErrors.investorType %></span><% } %>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="visitor-email">Official Email <span class="form-required">*</span></label>
+        <input id="visitor-email" name="email" type="email" class="form-control" required maxlength="180" value="<%= wizard.visitor?.email || '' %>" aria-invalid="<%= fieldErrors?.email ? 'true' : 'false' %>" />
+        <% if (fieldErrors?.email) { %><span class="form-error"><%= fieldErrors.email %></span><% } %>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="visitor-phone">Phone Number <span class="form-required">*</span></label>
+        <input id="visitor-phone" name="phone" type="tel" class="form-control tabular-nums" required maxlength="30" placeholder="+91 XXXXX XXXXX" value="<%= wizard.visitor?.phone || '' %>" aria-invalid="<%= fieldErrors?.phone ? 'true' : 'false' %>" />
+        <% if (fieldErrors?.phone) { %><span class="form-error"><%= fieldErrors.phone %></span><% } %>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: var(--space-5);">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <label class="form-label" for="visitor-message">Optional Agenda / Message</label>
+        <span class="text-xs text-secondary tabular-nums" data-char-count>0 / <%= maxMessageLength %></span>
+      </div>
+      <textarea id="visitor-message" name="message" rows="4" class="form-control" maxlength="<%= maxMessageLength %>" placeholder="Share high-level agenda points (do not include confidential or price-sensitive data)."><%= wizard.visitor?.message || '' %></textarea>
+      <% if (fieldErrors?.message) { %><span class="form-error"><%= fieldErrors.message %></span><% } %>
+    </div>
+
+    <div class="booking-actions">
+      <a class="btn btn--outline" href="/book-a-meeting?step=3">&larr; Back</a>
+      <button type="submit" class="btn btn--gold">Review &amp; Confirm &rarr;</button>
+    </div>
+  </form>
+</div>

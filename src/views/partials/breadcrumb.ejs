@@ -1,0 +1,16 @@
+<% if (typeof breadcrumbs !== 'undefined' && Array.isArray(breadcrumbs) && breadcrumbs.length > 0) { %>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <% breadcrumbs.forEach(function (crumb, idx) { %>
+        <% if (idx === breadcrumbs.length - 1 || !crumb.href) { %>
+          <li aria-current="page"><%= crumb.label %></li>
+        <% } else { %>
+          <li><a href="<%= crumb.href %>"><%= crumb.label %></a></li>
+        <% } %>
+      <% }); %>
+    </ol>
+  </div>
+</nav>
+<% } %>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Business &amp; Operations</span>
+        <h1>Integrated Healthcare Platform &amp; Verticals</h1>
+        <p class="page-hero__lead">
+          Connecting patients, families, and four verified healthcare provider categories through Direct Booking and Reverse Bidding Marketplace infrastructure.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Business' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <!-- Two Booking Modes -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Core Differentiator</span>
+          <h2>Two Booking Modes Built Around Patient Choice</h2>
+        </div>
+        <div class="grid grid--2">
+          <article class="mode-card">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-3);">Mode 01</span>
+            <h3>Direct Booking</h3>
+            <p class="text-sm text-muted">Ideal when a patient already knows which Doctor, Hospital, Diagnostic Lab, or Caregiver they want to consult or engage.</p>
+            <ul class="text-sm text-muted" style="margin-bottom: 0;">
+              <li>Transparent fees, qualifications, timings, and verified ratings upfront.</li>
+              <li>Instant appointment or diagnostic slot booking across clinic and hospital OPD duties.</li>
+              <li>Real-time status tracking from request through completion.</li>
+            </ul>
+          </article>
+          <article class="mode-card mode-card--gold">
+            <span class="badge badge--upcoming" style="margin-bottom: var(--space-3);">Mode 02</span>
+            <h3>Reverse Bidding Marketplace</h3>
+            <p class="text-sm text-muted">Available for <strong>Diagnostic Lab Tests</strong> and <strong>Home Caregivers &amp; Nursing</strong> — one request, multiple verified local quotes.</p>
+            <ul class="text-sm text-muted" style="margin-bottom: 0;">
+              <li>Post a test list, doctor prescription image, or care requirement once.</li>
+              <li>Nearby verified city providers submit price quotes, available slots, and report turnaround times.</li>
+              <li>Side-by-side comparison and one-click acceptance of the best offer.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Services -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Currently Active Services</span>
+          <h2>Six Live Patient &amp; Family Healthcare Verticals</h2>
+        </div>
+        <div class="grid grid--2">
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>1. Doctor Consultations (Clinic &amp; Hospital OPD)</h3>
+            <p class="text-sm text-muted">Search verified specialists and general physicians by specialty, department, fees, qualification, and experience across both personal clinics and hospital OPD shifts.</p>
+            <ul class="tracking-steps">
+              <li>Request Sent</li><li>Confirmed</li><li>OPD Check-In</li><li>Consultation</li><li>Prescription Issued</li><li>Completed</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>2. Diagnostic Lab Tests &amp; Home Sample Collection</h3>
+            <p class="text-sm text-muted">Covers Blood Tests, Urine &amp; Kidney Panels, Imaging/X-Ray, Cardiac &amp; Lipid Tests, Hormone &amp; Thyroid Panels, Allergy Tests, and Genetic/Molecular Tests. Doorstep collection or lab visit, with fasting instructions, sample type, NABL status, and stamped digital PDF report downloads.</p>
+            <ul class="tracking-steps">
+              <li>Requested</li><li>Slot Confirmed</li><li>Sample Collected</li><li>Lab Testing</li><li>Report Ready</li><li>Completed</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>3. Home Caregivers &amp; Nursing Assistance</h3>
+            <p class="text-sm text-muted">Trained, verified personnel for Elderly Care, Post-Surgery Recovery, Bedridden/Critical &amp; ICU Care, Mother/Infant/Baby Care, Physiotherapy &amp; Mobility Support, and Palliative Care. Flexible 8-hour, 12-hour, and 24/7 live-in shifts with hourly, per-visit, daily, weekly, or monthly rates.</p>
+            <ul class="tracking-steps">
+              <li>Requested</li><li>Confirmed</li><li>On the Way</li><li>Care In Progress</li><li>Vitals &amp; Notes Logged</li><li>Completed</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>4. Partner Hospitals &amp; Clinics Directory</h3>
+            <p class="text-sm text-muted" style="margin: 0;">Verified directory of multispecialty hospitals, specialty centers, clinics, and nursing homes showcasing bed capacity, facility type, distance, and on-duty doctor rosters for direct OPD appointment requests.</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>5. Doctor-Authored Health Articles</h3>
+            <p class="text-sm text-muted" style="margin: 0;">Reliable symptom guides, preventive checkup checklists, and care guidance authored by qualified doctors, with category search, filters, and bookmarking.</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+            <h3>6. Medical Records Vault, Health Profile &amp; Reviews</h3>
+            <p class="text-sm text-muted" style="margin: 0;">Organized vault for prescriptions, lab reports, and discharge summaries; personal profile storing GPS-linked addresses, blood group, allergies, and chronic conditions (BP, diabetes); instant quote/booking alerts; and genuine post-service reviews.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Solutions Table -->
+    <section id="partners" class="section">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Provider Ecosystem</span>
+          <h2>Solutions for Four Healthcare Partner Categories</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Partner Category</th>
+                <th scope="col">Core Capabilities &amp; Platform Benefits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: var(--color-navy);">Diagnostic Pathology Labs</strong></td>
+                <td>Direct bookings plus local broadcast quote bidding, 1–50 km service radius control, NABL badge highlight, test catalog &amp; package pricing management, doorstep phlebotomist dispatch, and digital PDF report upload.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--color-navy);">Hospitals &amp; Specialty Clinics</strong></td>
+                <td>Hospital profile and bed-availability showcase, multi-doctor weekly OPD schedule management, direct appointment confirmation, and digital patient coordination.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--color-navy);">Doctors</strong></td>
+                <td>Verified profile, consultation fee and personal clinic management, OPD timing control, hospital duty invitation acceptance, and Health Article publishing.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--color-navy);">Home Caregivers &amp; Nurses</strong></td>
+                <td>Qualifications, experience, and shift availability showcase; direct care bookings plus broadcast quote submission; flexible hourly, daily, shift-wise, and monthly pricing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid--3" style="margin-top: var(--space-6);">
+          <div class="card card--flat">
+            <h4>Verification &amp; Compliance Gate</h4>
+            <p class="text-sm text-muted" style="margin: 0;">Mobile OTP plus manual verification of registration licences, medical degrees, NABL/establishment certificates, and government/tax IDs prior to activation.</p>
+          </div>
+          <div class="card card--flat">
+            <h4>Analytics &amp; Bank Settlements</h4>
+            <p class="text-sm text-muted" style="margin: 0;">Weekly, monthly, quarterly, and annual revenue/performance tracking paired with verified bank account and UPI payout setup.</p>
+          </div>
+          <div class="card card--flat">
+            <h4>Operational &amp; Session Security</h4>
+            <p class="text-sm text-muted" style="margin: 0;">Real-time order notifications, step-by-step status updates, secure digital record sharing, and multi-device active login session control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section section--surface">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Phased Product Roadmap</span>
+          <h2>Preview &amp; Upcoming Healthcare Verticals</h2>
+          <p class="text-sm text-muted" style="max-width: 720px; margin: 0;">
+            The services below are in preview or phased rollout planning and are subject to licensing, partner readiness, and regulatory approvals. Currently, bookings operate on <strong>Pay at Visit / Booking Confirmed</strong>.
+          </p>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <span class="badge badge--upcoming" style="margin-bottom: var(--space-2);">Web Preview</span>
+            <h4 style="margin-bottom: 4px;">MediScan AI</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Upload medical reports and prescriptions for readable breakdowns (web preview active; mobile app coming soon).</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--upcoming" style="margin-bottom: var(--space-2);">Coming Soon</span>
+            <h4 style="margin-bottom: 4px;">In-App Wallet &amp; Online Payments</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Instant digital checkout and wallet flows complementing active &ldquo;Pay at Visit&rdquo; settlement.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Online Medicine Delivery</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Fulfillment through licensed retail and hub pharmacies.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Emergency Ambulance Support</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Rapid local dispatch coordination with verified fleet operators.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Clinical Home Nursing Visits</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Scheduled injections, IV drips, and post-procedure wound dressing.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Mental Wellness &amp; Therapy</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Qualified counseling and structured therapy sessions.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Physiotherapy Programs</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Dedicated recovery and mobility care plans.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Vertical</span>
+            <h4 style="margin-bottom: 4px;">Dental, Vaccination &amp; Nutrition</h4>
+            <p class="text-xs text-muted" style="margin: 0;">Dental clinics, adult/child immunizations, clinical diet plans, and blood bank coordination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card card--flat">
+          <h3>Operations, Coverage &amp; Subsidiaries</h3>
+          <p class="text-sm text-muted" style="margin: 0;">
+            <strong>Active City Hubs:</strong> Patna &amp; Samastipur (Bihar), structured for progressive city-by-city expansion across India. &nbsp;|&nbsp;
+            <strong>Subsidiaries:</strong> [Placeholder — No material subsidiaries disclosed as of date; update upon incorporation of any subsidiary entity under SEBI LODR Reg 16(1)(c).]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <%- include('../partials/home/cta-band') %>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

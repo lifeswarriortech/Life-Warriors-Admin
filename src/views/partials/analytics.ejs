@@ -1,0 +1,4 @@
+<%# Privacy-respecting analytics hook (cookie-free Plausible / Umami style). Active only when configured via env. %>
+<% if (typeof analytics !== 'undefined' && analytics && analytics.scriptUrl && analytics.domain) { %>
+  <script defer data-domain="<%= analytics.domain %>" src="<%= analytics.scriptUrl %>"></script>
+<% } %>

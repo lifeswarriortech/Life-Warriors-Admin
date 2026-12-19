@@ -1,0 +1,17 @@
+<article class="metric-card">
+  <div class="metric-card__label"><%= metric.label %></div>
+  <div class="metric-card__value tabular-nums">
+    <%= metric.value %>
+    <% if (metric.unit) { %>
+      <span class="metric-card__unit"><%= metric.unit %></span>
+    <% } %>
+  </div>
+  <div class="metric-card__sub tabular-nums">
+    <span><%= metric.asOnDate %></span>
+    <% if (metric.changeText) { %>
+      <span class="<%= metric.trend === 'positive' ? 'text-positive' : metric.trend === 'negative' ? 'text-negative' : 'text-secondary' %>">
+        <%= metric.changeText %>
+      </span>
+    <% } %>
+  </div>
+</article>

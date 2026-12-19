@@ -1,0 +1,46 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %></title>
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Official corporate and investor relations portal of Life Warriors Limited — an integrated digital healthcare platform connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers.' %>" />
+  <meta name="robots" content="<%= typeof robotsContent !== 'undefined' && robotsContent ? robotsContent : 'index, follow' %>" />
+  <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
+
+  <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+  <link rel="canonical" href="<%= canonicalUrl %>" />
+  <% } %>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
+  <meta property="og:site_name" content="<%= brand.legalName %>" />
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : brand.legalName %>" />
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Integrated healthcare infrastructure platform — Care Today • Brighter Tomorrows.' %>" />
+  <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+  <meta property="og:url" content="<%= canonicalUrl %>" />
+  <% } %>
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/img/brand-mark.svg" type="image/svg+xml" />
+
+  <!-- Webfonts: Playfair Display (headings) + Inter (body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Plain Modular CSS -->
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css?v=2" />
+  <% if (typeof extraCss !== 'undefined' && Array.isArray(extraCss)) { %>
+    <% extraCss.forEach(function (href) { %>
+  <link rel="stylesheet" href="<%= href %>" />
+    <% }); %>
+  <% } %>
+
+  <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
+  <script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script>
+  <% } %>
+
+  <%- include('analytics') %>
+</head>

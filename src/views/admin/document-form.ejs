@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <a class="text-sm" href="/admin/documents">&larr; Back to Documents</a>
+
+        <div class="card" style="margin-top: var(--space-4); max-width: 720px;">
+          <% if (supersedeDoc) { %>
+            <div class="alert alert--info" role="note" style="margin-bottom: var(--space-5);">
+              <span>Uploading a new version of <strong><%= supersedeDoc.title %></strong> (v<%= supersedeDoc.version %>). The prior record will automatically move to the permanent archive.</span>
+            </div>
+          <% } %>
+
+          <form action="/admin/documents" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <% if (supersedeDoc) { %>
+              <input type="hidden" name="supersedeId" value="<%= supersedeDoc._id %>" />
+            <% } %>
+
+            <div class="form-grid" style="gap: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="d-title">Document Title *</label>
+                <input id="d-title" name="title" type="text" class="form-control" required maxlength="220" value="<%= supersedeDoc?.title || '' %>" />
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label" for="d-cat">SEBI / IR Category *</label>
+                  <select id="d-cat" name="category" class="form-control" required>
+                    <% categories.forEach(function (c) { %>
+                      <option value="<%= c.value %>" <%= supersedeDoc?.category === c.value ? 'selected' : '' %>><%= c.label %></option>
+                    <% }); %>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="d-sub">Sub-Category</label>
+                  <input id="d-sub" name="subCategory" type="text" class="form-control" value="<%= supersedeDoc?.subCategory || '' %>" placeholder="e.g. Audited Standalone" />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label" for="d-fy">Financial Year</label>
+                  <input id="d-fy" name="financialYear" type="text" class="form-control" value="<%= supersedeDoc?.financialYear || 'FY 2026-27' %>" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="d-q">Quarter / Period</label>
+                  <select id="d-q" name="quarter" class="form-control">
+                    <option value="">None</option>
+                    <option value="Q1">Q1</option>
+                    <option value="Q2">Q2</option>
+                    <option value="Q3">Q3</option>
+                    <option value="Q4">Q4</option>
+                    <option value="FY">FY (Full Year)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="d-date">Published Date</label>
+                <input id="d-date" name="publishedDate" type="date" class="form-control tabular-nums" value="<%= new Date().toISOString().slice(0, 10) %>" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="d-desc">Description</label>
+                <textarea id="d-desc" name="description" rows="2" class="form-control" maxlength="600"><%= supersedeDoc?.description || '' %></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="d-file">PDF File (max 25 MB, verified %PDF- signature)</label>
+                <input id="d-file" name="pdfFile" type="file" accept="application/pdf" class="form-control" />
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--gold">Upload &amp; Record Audit Entry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

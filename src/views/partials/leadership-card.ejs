@@ -1,0 +1,79 @@
+<%
+  const designationLower = (member.designation || '').toLowerCase();
+  let tier = 'shareholder';
+  let tagLabel = 'Shareholder';
+  let footerLabel = 'Shareholder';
+
+  if (member.category === 'board' && designationLower.includes('founder')) {
+    tier = 'founder';
+    tagLabel = 'Founder & Director';
+    footerLabel = 'Board of Directors';
+  } else if (member.category === 'board' || member.category === 'executive') {
+    tier = 'director';
+    tagLabel = 'Director';
+    footerLabel = 'Board of Directors';
+  } else if (member.category === 'shareholder' && (designationLower.includes('ceo') || designationLower.includes('cfo') || designationLower.includes('cto'))) {
+    tier = 'executive';
+    tagLabel = designationLower.includes('ceo') ? 'CEO & CFO' : 'CTO';
+    footerLabel = 'Shareholder';
+  } else if (member.category === 'shareholder') {
+    tier = 'shareholder';
+    tagLabel = 'Shareholder';
+    footerLabel = 'Shareholder';
+  }
+
+  const initials = (member.name || 'LW')
+    .replace(/[\[\]]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(function (part) { return part[0].toUpperCase(); })
+    .join('');
+
+  const meetLabel = member.name && !member.name.startsWith('[')
+    ? member.name
+    : member.designation.split('(')[0].trim();
+%>
+<article class="leader-card leader-card--<%= tier %>">
+  <div class="leader-card__media">
+    <span class="leader-card__tag leader-card__tag--<%= tier %>"><%= tagLabel %></span>
+    <% if (member.photoUrl) { %>
+      <img src="<%= member.photoUrl %>" alt="<%= member.name %> — <%= member.designation %>" loading="lazy" />
+    <% } else { %>
+      <span class="leader-card__monogram" aria-hidden="true"><%= initials || 'LW' %></span>
+    <% } %>
+  </div>
+  <div class="leader-card__body">
+    <div class="leader-card__role"><%= member.designation %></div>
+    <h3 class="leader-card__name"><%= member.name %></h3>
+
+    <% if (member.din || member.shareholdingLabel) { %>
+      <div class="leader-card__meta tabular-nums">
+        <% if (member.din) { %>
+          <span class="leader-card__meta-pill">DIN: <%= member.din %></span>
+        <% } %>
+        <% if (member.shareholdingLabel) { %>
+          <span class="leader-card__meta-pill">Holding: <%= member.shareholdingLabel %></span>
+        <% } %>
+      </div>
+    <% } %>
+
+    <p class="leader-card__bio"><%= member.shortBio || member.bio %></p>
+
+    <% if (member.committees && member.committees.length > 0 && typeof showCommittees !== 'undefined' && showCommittees) { %>
+      <div class="text-xs text-muted" style="margin-top: var(--space-3);">
+        <strong>Committees:</strong> <%= member.committees.join(', ') %>
+      </div>
+    <% } %>
+
+    <div class="leader-card__footer">
+      <% if (member.isBookable) { %>
+        <a class="btn <%= tier === 'founder' ? 'btn--gold' : 'btn--outline' %> btn--sm" href="/book-a-meeting?member=<%= encodeURIComponent(member.slug) %>">
+          Meet <%= meetLabel %>
+        </a>
+      <% } else { %>
+        <span class="text-xs text-secondary"><%= footerLabel %></span>
+      <% } %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,32 @@
+<section class="section">
+  <div class="container">
+    <div class="section__header section__header--split">
+      <div>
+        <span class="eyebrow">Sustainability &amp; Governance</span>
+        <h2 style="margin-bottom: 0;">ESG Highlights</h2>
+      </div>
+      <a class="btn btn--outline" href="/sustainability">Explore ESG &amp; BRSR &rarr;</a>
+    </div>
+
+    <div class="grid grid--3">
+      <% esgMetrics.forEach(function (metric) { %>
+        <%- include('../metric-card', { metric }) %>
+      <% }); %>
+    </div>
+
+    <div class="grid grid--3" style="margin-top: var(--space-6);">
+      <div class="card card--flat">
+        <h4>Environmental</h4>
+        <p class="text-sm text-muted" style="margin: 0;">Paperless digital prescriptions, stamped lab PDFs, and consolidated medical vaults reduce repeated printouts and redundant patient travel.</p>
+      </div>
+      <div class="card card--flat">
+        <h4>Social</h4>
+        <p class="text-sm text-muted" style="margin: 0;">Expanding dependable healthcare access beyond metro cities — beginning with Patna and Samastipur — supported by doctor-authored preventive education.</p>
+      </div>
+      <div class="card card--flat">
+        <h4>Governance</h4>
+        <p class="text-sm text-muted" style="margin: 0;">Mandatory OTP + licence/NABL verification for providers, bank/UPI payout controls, immutable filing archives, and strict UPSI meeting safeguards.</p>
+      </div>
+    </div>
+  </div>
+</section>

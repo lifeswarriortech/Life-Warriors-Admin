@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css'], robotsContent: 'noindex, nofollow' }) %>
+<body class="admin-body">
+  <div class="admin-shell">
+    <%- include('../partials/admin/sidebar') %>
+    <div class="admin-main">
+      <%- include('../partials/admin/topbar') %>
+      <%- include('../partials/flash') %>
+
+      <main class="admin-content">
+        <div class="grid" style="gap: var(--space-8);">
+          <!-- News Publisher -->
+          <% if (currentUser.role === 'ceo') { %>
+            <section class="card">
+              <h2 style="font-size: var(--text-lg);">Publish Press Release / News / Presentation</h2>
+              <form action="/admin/content/news" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <div class="form-grid form-grid--2" style="margin-bottom: var(--space-3);">
+                  <div class="form-group">
+                    <label class="form-label" for="n-title">Headline *</label>
+                    <input id="n-title" name="title" type="text" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="n-cat">Category</label>
+                    <select id="n-cat" name="category" class="form-control">
+                      <% newsCategories.forEach(function (c) { %>
+                        <option value="<%= c %>"><%= c.replace('_', ' ') %></option>
+                      <% }); %>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: var(--space-3);">
+                  <label class="form-label" for="n-sum">Summary *</label>
+                  <textarea id="n-sum" name="summary" rows="2" class="form-control" required maxlength="400"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: var(--space-3);">
+                  <label class="form-label" for="n-body">Full Body</label>
+                  <textarea id="n-body" name="body" rows="3" class="form-control"></textarea>
+                </div>
+                <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+                  <div class="form-group">
+                    <label class="form-label" for="n-date">Publish Date</label>
+                    <input id="n-date" name="publishedDate" type="date" class="form-control" value="<%= new Date().toISOString().slice(0, 10) %>" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="n-pdf">Optional PDF Attachment</label>
+                    <input id="n-pdf" name="pdfFile" type="file" accept="application/pdf" class="form-control" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn--gold btn--sm">Publish Update</button>
+              </form>
+            </section>
+          <% } %>
+
+          <!-- Existing News -->
+          <section class="card">
+            <h2 style="font-size: var(--text-lg);">Published News &amp; Announcements</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Headline</th><th>Category</th><th>Date</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <% newsItems.forEach(function (n) { %>
+                    <tr>
+                      <td><strong><%= n.title %></strong></td>
+                      <td class="text-xs"><%= n.category %></td>
+                      <td class="text-xs tabular-nums"><%= formatDate(n.publishedDate) %></td>
+                      <td><span class="badge <%= n.isArchived ? 'badge--navy' : 'badge--active' %>"><%= n.isArchived ? 'Archived' : 'Live' %></span></td>
+                      <td class="text-right">
+                        <% if (!n.isArchived && currentUser.role === 'ceo') { %>
+                          <form action="/admin/content/news/<%= n._id %>/archive" method="post" style="margin:0;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                            <button type="submit" class="btn btn--outline btn--sm">Archive</button>
+                          </form>
+                        <% } %>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Key Metrics Editor -->
+          <section id="metrics" class="card">
+            <h2 style="font-size: var(--text-lg);">Home &amp; ESG Metrics Strip</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Label</th><th>Value</th><th>Change / Note</th><th>As On Date</th><th></th></tr></thead>
+                <tbody>
+                  <% metrics.forEach(function (m) { %>
+                    <tr>
+                      <form action="/admin/content/metrics/<%= m._id %>" method="post">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                        <td class="text-sm"><strong><%= m.label %></strong><div class="text-xs text-muted"><%= m.section %></div></td>
+                        <td><input name="value" type="text" class="form-control" value="<%= m.value %>" /></td>
+                        <td><input name="changeText" type="text" class="form-control" value="<%= m.changeText %>" /></td>
+                        <td><input name="asOnDate" type="text" class="form-control" value="<%= m.asOnDate %>" /></td>
+                        <td class="text-right">
+                          <% if (currentUser.role === 'ceo') { %>
+                            <button type="submit" class="btn btn--navy btn--sm">Save</button>
+                          <% } %>
+                        </td>
+                      </form>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Contact & Grievance Inquiries -->
+          <section id="inquiries" class="card">
+            <h2 style="font-size: var(--text-lg);">Recent Inquiries &amp; Grievances</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Ref</th><th>Type</th><th>From</th><th>Subject</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <% if (!inquiries.length) { %>
+                    <tr><td colspan="6" class="text-center text-muted">No inquiries received yet.</td></tr>
+                  <% } else { %>
+                    <% inquiries.forEach(function (inq) { %>
+                      <tr>
+                        <td class="tabular-nums text-xs"><strong><%= inq.referenceId %></strong></td>
+                        <td class="text-xs"><span class="badge badge--navy"><%= inq.type %></span></td>
+                        <td class="text-xs"><%= inq.name %><br /><%= inq.email %></td>
+                        <td class="text-xs"><strong><%= inq.subject %></strong><div class="text-muted"><%= inq.message %></div></td>
+                        <td><span class="badge <%= inq.status === 'Resolved' ? 'badge--active' : 'badge--upcoming' %>"><%= inq.status %></span></td>
+                        <td class="text-right">
+                          <form action="/admin/content/inquiries/<%= inq._id %>/status" method="post" style="display:flex;gap:4px;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                            <select name="status" class="form-control" style="padding:0.25rem;font-size:12px;">
+                              <option value="New" <%= inq.status === 'New' ? 'selected' : '' %>>New</option>
+                              <option value="In Review" <%= inq.status === 'In Review' ? 'selected' : '' %>>In Review</option>
+                              <option value="Resolved" <%= inq.status === 'Resolved' ? 'selected' : '' %>>Resolved</option>
+                            </select>
+                            <button type="submit" class="btn btn--outline btn--sm">Set</button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

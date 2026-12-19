@@ -1,0 +1,57 @@
+<div class="card">
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Step 5: Review &amp; Confirm</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-5);">Please verify the details below before submitting your booking.</p>
+
+  <dl class="summary-dl" style="margin-bottom: var(--space-6);">
+    <div><dt>Purpose</dt><dd><%= summary.purposeLabel %></dd></div>
+    <div><dt>Meeting With</dt><dd><%= summary.memberLabel %><div class="text-xs text-muted"><%= summary.approvalLabel %></div></dd></div>
+    <div><dt>Date &amp; Time</dt><dd class="tabular-nums"><%= summary.localTime %> (<%= wizard.visitorTimezone %>)<div class="text-xs text-muted"><%= summary.istTime %> IST</div></dd></div>
+    <div><dt>Mode</dt><dd><%= summary.modeLabel %></dd></div>
+    <div><dt>Visitor</dt><dd><%= wizard.visitor.name %> &middot; <%= wizard.visitor.designation %>, <%= wizard.visitor.organisation %><div class="text-xs text-muted"><%= wizard.visitor.email %> &middot; <%= wizard.visitor.phone %></div></dd></div>
+    <div><dt>Visitor Type</dt><dd><%= wizard.visitor.investorType %></dd></div>
+    <% if (wizard.visitor.message) { %>
+      <div><dt>Agenda / Message</dt><dd><%= wizard.visitor.message %></dd></div>
+    <% } %>
+  </dl>
+
+  <div class="upsi-box" role="note">
+    <strong>UPSI Disclaimer:</strong> <%= upsiText %>
+  </div>
+
+  <form action="/book-a-meeting/confirm" method="post" data-confirm-form>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="grid" style="gap: var(--space-3); margin-bottom: var(--space-5);">
+      <label class="checkbox-row">
+        <input type="checkbox" name="consentGiven" required />
+        <span>I consent to <%= brand.legalName %> processing my contact details to coordinate and record this meeting in accordance with the <a href="/legal#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="upsiAcknowledged" required />
+        <span>I acknowledge that <strong>Unpublished price-sensitive information will not be shared in meetings.</strong></span>
+      </label>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-5);">
+      <span class="form-label">Security Verification (CAPTCHA) <span class="form-required">*</span></span>
+      <% if (captcha && captcha.mode === 'turnstile') { %>
+        <div class="cf-turnstile" data-sitekey="<%= captcha.siteKey %>"></div>
+      <% } else if (captcha) { %>
+        <div class="captcha-box">
+          <img src="<%= captcha.svgDataUri %>" alt="Arithmetic verification challenge" width="160" height="44" />
+          <input type="hidden" name="captchaToken" value="<%= captcha.token %>" />
+          <div class="form-group" style="min-width: 140px;">
+            <label class="sr-only" for="captcha-answer">Enter verification answer</label>
+            <input id="captcha-answer" name="captchaAnswer" type="text" inputmode="numeric" class="form-control tabular-nums" placeholder="Enter sum" required autocomplete="off" />
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="booking-actions">
+      <a class="btn btn--outline" href="/book-a-meeting?step=4">&larr; Back</a>
+      <button type="submit" class="btn btn--gold btn--lg">Confirm Booking</button>
+    </div>
+  </form>
+</div>

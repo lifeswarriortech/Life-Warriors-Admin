@@ -1,0 +1,81 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__main">
+      <div>
+        <div class="brand" style="margin-bottom: var(--space-4);">
+          <img src="/img/brand-mark.svg" alt="" width="36" height="36" />
+          <span class="brand__text">
+            <span class="brand__name" style="color: #FFFFFF;"><%= brand.legalName %></span>
+            <span class="brand__sub" style="color: #D9C082;"><%= brand.tagline %></span>
+          </span>
+        </div>
+        <p style="max-width: 340px; margin-bottom: var(--space-3);">
+          An integrated healthcare platform connecting patients and verified doctors, hospitals, diagnostic labs, and home caregivers across city-based hubs — starting from Patna and Samastipur.
+        </p>
+        <p class="text-xs" style="margin: 0;">
+          <strong style="color: #FFFFFF;">Registered Office:</strong> <%= siteConfig.registeredOffice %>
+        </p>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul class="site-footer__list">
+          <li><a href="/about">About Us &amp; Board</a></li>
+          <li><a href="/business">Platform &amp; Verticals</a></li>
+          <li><a href="/sustainability">Sustainability (ESG)</a></li>
+          <li><a href="/media">Press Releases &amp; News</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/book-a-meeting">Book a Meeting</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Investor Relations</h4>
+        <ul class="site-footer__list">
+          <li><a href="/investors">IR Overview (Reg 46)</a></li>
+          <li><a href="/investors/financials">Financial Results &amp; Reports</a></li>
+          <li><a href="/investors/stock-shareholding">Shareholding Pattern</a></li>
+          <li><a href="/investors/governance">Corporate Governance &amp; Policies</a></li>
+          <li><a href="/investors/notices">AGM / EGM Notices</a></li>
+          <li><a href="/investors/faqs-grievance">Investor FAQs &amp; Grievance</a></li>
+          <li><a href="/investors/archive">Historical Archive</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contacts &amp; Regulatory Links</h4>
+        <ul class="site-footer__list">
+          <li>Patient Support: <a href="mailto:support@lifeswarrior.in">support@lifeswarrior.in</a></li>
+          <li>Partner Support: <a href="mailto:providers@lifeswarrior.in">providers@lifeswarrior.in</a></li>
+          <li>Investor / IR: <a href="mailto:<%= siteConfig.irContact.email %>"><%= siteConfig.irContact.email %></a></li>
+          <li class="tabular-nums">Helpline: <a href="tel:+919835012345"><%= brand.support.partnerHelpline %></a></li>
+          <li class="text-xs"><%= brand.support.supportHours %></li>
+        </ul>
+        <h4 style="margin-top: var(--space-5);">Statutory Portals</h4>
+        <ul class="site-footer__list">
+          <li><a href="<%= siteConfig.regulatoryLinks.scoresUrl %>" target="_blank" rel="noopener noreferrer">SEBI SCORES 2.0 ↗</a></li>
+          <li><a href="<%= siteConfig.regulatoryLinks.odrUrl %>" target="_blank" rel="noopener noreferrer">SMART ODR Portal ↗</a></li>
+          <li><a href="<%= siteConfig.regulatoryLinks.iepfUrl %>" target="_blank" rel="noopener noreferrer">IEPF Authority ↗</a></li>
+          <li><a href="<%= siteConfig.regulatoryLinks.mcaUrl %>" target="_blank" rel="noopener noreferrer">Ministry of Corporate Affairs ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__statutory tabular-nums">
+      <div><strong style="color: #FFFFFF;">CIN:</strong> <%= siteConfig.cin %></div>
+      <div><strong style="color: #FFFFFF;">ISIN:</strong> <%= siteConfig.isin %></div>
+      <div><strong style="color: #FFFFFF;">NSE:</strong> <%= siteConfig.nseSymbol %> &nbsp;|&nbsp; <strong style="color: #FFFFFF;">BSE:</strong> <%= siteConfig.bseCode %></div>
+      <div><strong style="color: #FFFFFF;">Status:</strong> <%= siteConfig.listingStatus %></div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div>&copy; <%= new Date().getFullYear() %> <%= brand.legalName %>. All rights reserved.</div>
+      <div class="site-footer__legal">
+        <a href="/legal#privacy">Privacy Policy</a>
+        <a href="/legal#terms">Terms of Use</a>
+        <a href="/legal#forward-looking">Forward-Looking Statements</a>
+        <a href="/legal#medical-disclaimer">Platform Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>

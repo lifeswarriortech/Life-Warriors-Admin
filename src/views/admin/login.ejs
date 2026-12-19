@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/admin.css?v=2'], robotsContent: 'noindex, nofollow' }) %>
+<body class="login-shell">
+  <div class="login-card">
+    <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5);">
+      <img src="/img/brand-mark.svg" alt="" width="40" height="40" />
+      <div>
+        <div style="font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--color-navy);"><%= brand.legalName %></div>
+        <div class="text-xs text-muted">Founder, CEO &amp; Manager Portal</div>
+      </div>
+    </div>
+
+    <% if (typeof flash !== 'undefined' && flash && flash.length > 0) { %>
+      <% flash.forEach(function (item) { %>
+        <div class="login-alert <%= item.type === 'error' ? 'login-alert--error' : 'login-alert--warning' %>" role="alert">
+          <span><%= item.message %></span>
+        </div>
+      <% }); %>
+    <% } %>
+
+    <% if (typeof lockedUntilMs !== 'undefined' && lockedUntilMs) { %>
+      <div class="login-alert login-alert--error" role="alert" data-lock-until="<%= lockedUntilMs %>">
+        <div>
+          <strong data-lock-message>Account temporarily locked.</strong>
+          <div class="text-xs" style="margin-top: 4px;">
+            Try again in <span class="login-timer tabular-nums" data-lock-countdown><%= remainingFormatted %></span>
+          </div>
+        </div>
+      </div>
+    <% } else if (typeof loginError !== 'undefined' && loginError) { %>
+      <div class="login-alert login-alert--error" role="alert">
+        <div>
+          <strong><%= loginError %></strong>
+          <% if (typeof attemptsRemaining === 'number' && attemptsRemaining > 0) { %>
+            <div class="login-attempts tabular-nums" aria-label="Remaining login attempts">
+              <% for (let i = 0; i < maxAttempts; i += 1) { %>
+                <span class="login-attempts__dot <%= i < (maxAttempts - attemptsRemaining) ? 'is-used' : '' %>"></span>
+              <% } %>
+              <span class="text-xs" style="margin-left: 6px;"><%= attemptsRemaining %> of <%= maxAttempts %> left</span>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="form-grid" style="gap: var(--space-4);">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Official Email</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            class="form-control"
+            required
+            autocomplete="username"
+            value="<%= typeof loginEmail !== 'undefined' ? loginEmail : '' %>"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" class="form-control" required autocomplete="current-password" />
+            <button type="button" class="password-toggle" data-toggle-password aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--gold" style="width: 100%;" data-login-submit <%= (typeof lockedUntilMs !== 'undefined' && lockedUntilMs) ? 'disabled' : '' %>>
+          Sign In
+        </button>
+      </div>
+    </form>
+
+    <p class="text-xs text-secondary text-center" style="margin: var(--space-4) 0 0;">
+      Security policy: <%= typeof maxAttempts !== 'undefined' ? maxAttempts : 5 %> failed attempts temporarily lock the account for 15 minutes.
+    </p>
+
+    <div class="text-center" style="margin-top: var(--space-4);">
+      <a class="text-xs text-muted" href="/">&larr; Back to public corporate website</a>
+    </div>
+  </div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>

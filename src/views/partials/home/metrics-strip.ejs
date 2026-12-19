@@ -1,0 +1,12 @@
+<section class="metrics-strip" aria-label="Key metrics">
+  <div class="container">
+    <div class="metrics-strip__grid">
+      <% homeMetrics.forEach(function (metric) { %>
+        <%- include('../metric-card', { metric }) %>
+      <% }); %>
+    </div>
+    <p class="text-xs text-muted" style="margin: var(--space-3) 0 0;">
+      Bracketed values indicate pre-audit placeholders awaiting publication. All financial figures display explicit &ldquo;as on&rdquo; reporting dates.
+    </p>
+  </div>
+</section>
