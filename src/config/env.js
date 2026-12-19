@@ -95,8 +95,14 @@ const envSchema = z.object({
 
 const parsed = envSchema.safeParse(process.env);
 
+const isServerless = Boolean(process.env.VERCEL);
+
 if (!parsed.success) {
-  console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
+  const details = JSON.stringify(parsed.error.flatten().fieldErrors);
+  console.error('Invalid environment configuration:', details);
+  if (isServerless) {
+    throw new Error(`Invalid environment configuration: ${details}`);
+  }
   process.exit(1);
 }
 
@@ -104,11 +110,15 @@ const raw = parsed.data;
 
 if (raw.NODE_ENV === 'production') {
   if (raw.SESSION_SECRET.startsWith('dev-only-')) {
-    console.error('FATAL: SESSION_SECRET must be explicitly set in production.');
+    const msg = 'SESSION_SECRET must be explicitly set in production Environment Variables.';
+    console.error('FATAL:', msg);
+    if (isServerless) throw new Error(msg);
     process.exit(1);
   }
   if (raw.CAPTCHA_HMAC_SECRET.startsWith('dev-only-')) {
-    console.error('FATAL: CAPTCHA_HMAC_SECRET must be explicitly set in production.');
+    const msg = 'CAPTCHA_HMAC_SECRET must be explicitly set in production Environment Variables.';
+    console.error('FATAL:', msg);
+    if (isServerless) throw new Error(msg);
     process.exit(1);
   }
 }

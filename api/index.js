@@ -1,16 +1,17 @@
 'use strict';
 
-const { connectDB } = require('../src/config/db');
-const { createApp } = require('../src/app');
-
 let appPromise = null;
 
 async function getApp() {
   if (!appPromise) {
-    appPromise = connectDB()
-      .then(() => createApp())
+    appPromise = Promise.resolve()
+      .then(async () => {
+        const { connectDB } = require('../src/config/db');
+        const { createApp } = require('../src/app');
+        await connectDB();
+        return createApp();
+      })
       .catch((err) => {
-        // Reset on failure so subsequent invocations can retry cleanly.
         appPromise = null;
         throw err;
       });
@@ -25,7 +26,13 @@ module.exports = async function handler(req, res) {
   } catch (err) {
     console.error('[vercel] Handler bootstrap error:', err);
     res.statusCode = 500;
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.end('Internal Server Error — database initialization failed.');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(
+      JSON.stringify({
+        error: 'Server initialization failed',
+        reason: err.message || 'Unknown error',
+        hint: 'Check Vercel Project -> Settings -> Environment Variables (MONGODB_URI, SESSION_SECRET, CAPTCHA_HMAC_SECRET, APP_URL, REMINDER_CRON_ENABLED=false) and Redeploy.',
+      })
+    );
   }
 };
