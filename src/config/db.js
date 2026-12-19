@@ -6,12 +6,17 @@ const env = require('./env');
 mongoose.set('strictQuery', true);
 
 let cachedSupportsTransactions = null;
+let listenersBound = false;
 
 async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   const options = {
     autoIndex: !env.isProd,
-    maxPoolSize: 20,
-    minPoolSize: 2,
+    maxPoolSize: env.isProd ? 10 : 20,
+    minPoolSize: 1,
     serverSelectionTimeoutMS: 10000,
     socketTimeoutMS: 45000,
   };
@@ -31,13 +36,16 @@ async function connectDB() {
     `[db] Connected to MongoDB (${conn.host}/${conn.name}) | transactions=${cachedSupportsTransactions}`
   );
 
-  conn.on('error', (err) => {
-    console.error('[db] MongoDB runtime error:', err.message);
-  });
+  if (!listenersBound) {
+    listenersBound = true;
+    conn.on('error', (err) => {
+      console.error('[db] MongoDB runtime error:', err.message);
+    });
 
-  conn.on('disconnected', () => {
-    console.warn('[db] MongoDB disconnected.');
-  });
+    conn.on('disconnected', () => {
+      console.warn('[db] MongoDB disconnected.');
+    });
+  }
 
   return conn;
 }
