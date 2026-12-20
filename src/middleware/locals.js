@@ -23,7 +23,7 @@ async function getSiteConfigCached() {
   // Safe structural fallback before seed is run.
   return {
     legalName: BRAND.legalName,
-    listingStatus: 'Public Limited Company (Unlisted)',
+    listingStatus: 'Public Limited Company (MCA Registration In Process)',
     cin: '',
     gstin: '',
     isin: '',
@@ -33,9 +33,9 @@ async function getSiteConfigCached() {
     supportEmail: BRAND.support.primaryEmail,
     supportPhone: BRAND.support.partnerHelpline,
     stockSnapshot: {
-      priceLabel: 'Unlisted',
+      priceLabel: 'In Process',
       currency: 'INR',
-      changeLabel: 'Pre-Listing Corporate Stage',
+      changeLabel: 'MCA Registration In Process',
       exchangeNote: 'Delayed market feed activates upon NSE/BSE listing.',
       asOnLabel: 'As on December 2026',
     },

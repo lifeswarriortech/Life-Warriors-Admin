@@ -5,40 +5,52 @@
 .hero {
   background-color: var(--color-navy);
   color: var(--color-text-inverse);
-  padding: var(--space-16) 0 var(--space-16);
+  padding: var(--space-10) 0 var(--space-12);
   border-bottom: 4px solid var(--color-gold);
   position: relative;
 }
 
 .hero__grid {
   display: grid;
-  gap: var(--space-10);
+  gap: var(--space-8);
   align-items: center;
+}
+
+.hero__grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
   .hero { padding: var(--space-20) 0; }
-  .hero__grid { grid-template-columns: 1.45fr 1fr; }
+  .hero__grid { grid-template-columns: 1.45fr 1fr; gap: var(--space-10); }
 }
 
 .hero__headline {
-  font-size: var(--text-5xl);
+  font-size: clamp(1.85rem, 6vw, 3.25rem);
   color: var(--color-text-inverse);
   line-height: 1.15;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .hero__lead {
-  font-size: var(--text-lg);
+  font-size: clamp(0.95rem, 2.5vw, 1.125rem);
   color: var(--color-text-inverse-muted);
   max-width: 600px;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .hero__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 520px) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
 }
 
 .hero__panel {
@@ -91,19 +103,29 @@
 
 /* Metrics Strip */
 .metrics-strip {
-  margin-top: -1.5rem;
+  margin-top: var(--space-6);
   position: relative;
   z-index: 2;
 }
 
+@media (min-width: 960px) {
+  .metrics-strip {
+    margin-top: -1.75rem;
+  }
+}
+
 .metrics-strip__grid {
   display: grid;
-  gap: var(--space-4);
-  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 380px) {
+  .metrics-strip__grid { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 640px) {
-  .metrics-strip__grid { grid-template-columns: repeat(2, 1fr); }
+  .metrics-strip__grid { gap: var(--space-4); grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 1024px) {
@@ -204,15 +226,19 @@
   border: 1px solid var(--color-border);
   border-left: 5px solid var(--color-gold);
   border-radius: var(--radius-md);
-  padding: var(--space-8);
+  padding: var(--space-5);
 }
 
 .chairman-box blockquote {
   margin: 0 0 var(--space-5);
   font-family: var(--font-serif);
-  font-size: var(--text-xl);
+  font-size: clamp(1.05rem, 2.8vw, 1.25rem);
   line-height: 1.5;
   color: var(--color-navy);
+}
+
+@media (min-width: 768px) {
+  .chairman-box { padding: var(--space-8); }
 }
 
 /* News Card */
@@ -274,7 +300,7 @@
 .roadmap-list {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
 
 .roadmap-item {

@@ -91,7 +91,7 @@ async function seedSiteConfig() {
   const defaults = {
     key: 'default',
     legalName: 'Life Warriors Limited',
-    listingStatus: 'Public Limited Company (Unlisted)',
+    listingStatus: 'Public Limited Company (MCA Registration In Process)',
     cin: '',
     gstin: '',
     isin: '',
@@ -102,9 +102,9 @@ async function seedSiteConfig() {
     supportEmail: verifiedEmail,
     supportPhone: verifiedPhone,
     stockSnapshot: {
-      priceLabel: 'Unlisted',
+      priceLabel: 'In Process',
       currency: 'INR',
-      changeLabel: 'Pre-Listing Corporate Stage',
+      changeLabel: 'MCA Registration In Process',
       trend: 'neutral',
       exchangeNote: 'Delayed market feed activates upon NSE/BSE listing.',
       asOnLabel: 'As on December 2026',
@@ -153,17 +153,27 @@ async function seedSiteConfig() {
     if (isPh(existing.corporateOffice)) existing.corporateOffice = verifiedAddress;
     if (!existing.supportEmail || isPh(existing.supportEmail)) existing.supportEmail = verifiedEmail;
     if (!existing.supportPhone || isPh(existing.supportPhone)) existing.supportPhone = verifiedPhone;
-    if (isPh(existing.listingStatus) || existing.listingStatus.includes('Pre-IPO')) {
-      existing.listingStatus = 'Public Limited Company (Unlisted)';
+    if (
+      isPh(existing.listingStatus) ||
+      existing.listingStatus.includes('Pre-IPO') ||
+      existing.listingStatus.includes('(Unlisted)') ||
+      existing.listingStatus === 'MCA-Registered Public Limited Company'
+    ) {
+      existing.listingStatus = 'Public Limited Company (MCA Registration In Process)';
     }
     if (isPh(existing.latestResultsLabel)) existing.latestResultsLabel = defaults.latestResultsLabel;
     if (isPh(existing.nextAgmDateLabel)) existing.nextAgmDateLabel = defaults.nextAgmDateLabel;
     if (isPh(existing.nextAgmVenue) || existing.nextAgmVenue.includes('Patna, Bihar')) {
       existing.nextAgmVenue = defaults.nextAgmVenue;
     }
-    if (existing.stockSnapshot && isPh(existing.stockSnapshot.priceLabel)) {
-      existing.stockSnapshot.priceLabel = 'Unlisted';
-      existing.stockSnapshot.changeLabel = 'Pre-Listing Corporate Stage';
+    if (
+      existing.stockSnapshot &&
+      (isPh(existing.stockSnapshot.priceLabel) ||
+        existing.stockSnapshot.priceLabel === 'Unlisted' ||
+        existing.stockSnapshot.priceLabel === 'MCA Registered')
+    ) {
+      existing.stockSnapshot.priceLabel = 'In Process';
+      existing.stockSnapshot.changeLabel = 'MCA Registration In Process';
     }
     if (existing.irContact) {
       if (isPh(existing.irContact.name)) existing.irContact.name = defaults.irContact.name;

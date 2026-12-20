@@ -17,8 +17,14 @@
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
+  text-align: center;
+  max-width: 100%;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (min-width: 640px) {
+  .btn { white-space: nowrap; }
 }
 
 .btn--sm {
@@ -89,8 +95,13 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-6);
+  padding: var(--space-4);
   box-shadow: var(--shadow-xs);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .card { padding: var(--space-6); }
 }
 
 .card--flat {
@@ -447,7 +458,9 @@
 /* ---------- Data & Financial Tables ---------- */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -461,10 +474,17 @@
 
 .data-table th,
 .data-table td {
-  padding: 0.85rem 1rem;
+  padding: 0.7rem 0.75rem;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
   vertical-align: top;
+}
+
+@media (min-width: 640px) {
+  .data-table th,
+  .data-table td {
+    padding: 0.85rem 1rem;
+  }
 }
 
 .data-table th {

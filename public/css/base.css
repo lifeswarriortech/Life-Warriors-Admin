@@ -12,6 +12,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -22,6 +23,16 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+main, section, article, aside, header, footer {
+  min-width: 0;
+}
+
+a, p, li, dd, td, th, h1, h2, h3, h4 {
+  overflow-wrap: anywhere;
 }
 
 h1, h2, h3, h4 {

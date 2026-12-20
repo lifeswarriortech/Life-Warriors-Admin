@@ -18,7 +18,7 @@ const BRAND = Object.freeze({
     addressCountry: 'IN',
   }),
   initialHubs: ['Patna', 'Samastipur'],
-  listingStatus: 'Not Yet Listed (Pre-IPO / Investor-Ready)',
+  listingStatus: 'Public Limited Company (MCA Registration In Process)',
   cin: '',
   gstin: '',
   isin: '',

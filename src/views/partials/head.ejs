@@ -42,13 +42,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Plain Modular CSS -->
-  <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/base.css" />
-  <link rel="stylesheet" href="/css/layout.css" />
-  <link rel="stylesheet" href="/css/components.css?v=2" />
+  <link rel="stylesheet" href="/css/tokens.css?v=3" />
+  <link rel="stylesheet" href="/css/base.css?v=3" />
+  <link rel="stylesheet" href="/css/layout.css?v=3" />
+  <link rel="stylesheet" href="/css/components.css?v=3" />
   <% if (typeof extraCss !== 'undefined' && Array.isArray(extraCss)) { %>
     <% extraCss.forEach(function (href) { %>
-  <link rel="stylesheet" href="<%= href %>" />
+  <link rel="stylesheet" href="<%= href.includes('?') ? href + '&v=3' : href + '?v=3' %>" />
     <% }); %>
   <% } %>
 
