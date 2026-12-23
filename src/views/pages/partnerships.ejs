@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Healthcare &amp; Strategic Ecosystem</span>
+        <h1>Partner With <%= brand.legalName %></h1>
+        <p class="page-hero__lead">
+          We collaborate with verified hospitals, specialty clinics, doctors, diagnostic pathology labs, trained home caregivers, technology providers, and strategic institutions to expand transparent local care.
+        </p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Partnerships' }] }) %>
+    <%- include('../partials/flash') %>
+
+    <section class="section" data-reveal>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Ecosystem Participants</span>
+          <h2>Partnership Programs by Category</h2>
+          <p class="text-sm text-muted max-w-lead mb-0">
+            Every healthcare provider goes through mobile OTP and document verification (medical degrees, registration licences, establishment/NABL certificates, and tax/payout IDs) before going live on the platform.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <article class="pillar-card card-lift">
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'hospital', size: 20 }) %></div>
+            <span class="pillar-card__index">Healthcare Facility</span>
+            <h3>Hospitals &amp; Specialty Clinics</h3>
+            <p>Showcase hospital profile, bed capacity, facility type, and on-duty doctor rosters. Manage weekly OPD schedules, confirm direct patient appointments, and streamline digital coordination.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--teal btn--sm" href="/contact?type=partner#contact-form">Onboard Hospital &rarr;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-card--navy card-lift">
+            <div class="icon-badge icon-badge--navy"><%- include('../partials/icon', { name: 'stethoscope', size: 20 }) %></div>
+            <span class="pillar-card__index">Clinical Professionals</span>
+            <h3>Doctors &amp; Specialists</h3>
+            <p>Maintain a verified profile with qualifications, consultation fees, personal clinic slots, and hospital OPD duties. Accept duty invitations and publish doctor-authored health articles.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--navy btn--sm" href="/contact?type=partner#contact-form">Join as a Doctor &rarr;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card card-lift">
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'flask', size: 20 }) %></div>
+            <span class="pillar-card__index">Diagnostics Network</span>
+            <h3>Diagnostic Pathology Labs</h3>
+            <p>Receive both direct test bookings and local Reverse Bidding quote requests within a configurable 1–50 km radius. Manage catalogs, NABL badge highlights, home collection, and digital PDF reports.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--teal btn--sm" href="/contact?type=partner#contact-form">Onboard Lab &rarr;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-card--navy card-lift">
+            <div class="icon-badge icon-badge--navy"><%- include('../partials/icon', { name: 'home-care', size: 20 }) %></div>
+            <span class="pillar-card__index">Home Care Network</span>
+            <h3>Caregivers &amp; Nursing Staff</h3>
+            <p>List verified qualifications, shift availability (8-hr, 12-hr, or 24/7 live-in), and flexible rates. Receive direct bookings and quote on nearby home-care requirements.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--navy btn--sm" href="/contact?type=partner#contact-form">Register Caregiver &rarr;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card card-lift">
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'building', size: 20 }) %></div>
+            <span class="pillar-card__index">Institutional Care</span>
+            <h3>Healthcare Institutions</h3>
+            <p>Collaborate on regional healthcare outreach, preventive screening initiatives, multi-location OPD coordination, and structured corporate wellness tie-ups.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--outline btn--sm" href="/book-a-meeting?purpose=partnership">Schedule Discussion &rarr;</a>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-card--navy card-lift">
+            <div class="icon-badge icon-badge--navy"><%- include('../partials/icon', { name: 'handshake', size: 20 }) %></div>
+            <span class="pillar-card__index">Platform &amp; Scale</span>
+            <h3>Technology &amp; Strategic Partners</h3>
+            <p>Explore integration opportunities across diagnostics logistics, clinical infrastructure, payment gateways, health-record interoperability, and expansion into new city hubs.</p>
+            <div class="partner-cta-row">
+              <a class="btn btn--outline btn--sm" href="/investors#investor-enquiry">Strategic Enquiry &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" data-reveal>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Provider Trust &amp; Operations</span>
+          <h2>How Onboarding Works</h2>
+        </div>
+        <div class="grid grid--4">
+          <div class="card">
+            <div class="pillar-card__index mb-2">Step 01</div>
+            <h3 class="heading-xl">Submit Details</h3>
+            <p class="text-sm text-muted mb-0">Share your category, city hub, facility or practitioner profile, and primary contact via our partner desk.</p>
+          </div>
+          <div class="card">
+            <div class="pillar-card__index mb-2">Step 02</div>
+            <h3 class="heading-xl">Document Verification</h3>
+            <p class="text-sm text-muted mb-0">Our onboarding desk reviews registration licences, degrees, NABL/establishment certificates, and tax/bank IDs.</p>
+          </div>
+          <div class="card">
+            <div class="pillar-card__index mb-2">Step 03</div>
+            <h3 class="heading-xl">Catalog &amp; Radius Setup</h3>
+            <p class="text-sm text-muted mb-0">Configure service offerings, fees, OPD schedules, shift timings, and local coverage radius (1–50 km where applicable).</p>
+          </div>
+          <div class="card">
+            <div class="pillar-card__index mb-2">Step 04</div>
+            <h3 class="heading-xl">Go Live &amp; Track</h3>
+            <p class="text-sm text-muted mb-0">Receive booking alerts, manage live status steps, track analytics, and maintain multi-device account security.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div>
+          <span class="eyebrow">Partner Desk</span>
+          <h2>Ready to Discuss a Partnership?</h2>
+          <p>Reach our partner onboarding team directly or call <span class="tabular-nums"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></span> (<%= brand.support.supportHours %>).</p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--teal btn--lg" href="/contact?type=partner#contact-form">Start Partner Inquiry</a>
+          <a class="btn btn--outline-inverse btn--lg" href="/book-a-meeting?purpose=partnership">Book a Meeting</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

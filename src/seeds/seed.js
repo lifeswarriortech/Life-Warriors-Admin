@@ -744,7 +744,7 @@ async function seedJobs() {
         'Strong familiarity with hospital/clinic coordination and quality checklists',
         'Fluency in Hindi and English',
       ],
-      applyEmail: 'contact@lifeswarrior.com',
+      applyEmail: 'lifewarriorsoffical@gmail.com',
       isActive: true,
     },
     {
@@ -759,7 +759,7 @@ async function seedJobs() {
         'Strong proficiency in Node.js, MongoDB, REST APIs, and security best practices',
         'Experience with healthcare or high-trust transactional marketplaces preferred',
       ],
-      applyEmail: 'contact@lifeswarrior.com',
+      applyEmail: 'lifewarriorsoffical@gmail.com',
       isActive: true,
     },
     {
@@ -774,7 +774,7 @@ async function seedJobs() {
         'High attention to detail and documentation audit experience',
         'Knowledge of healthcare licensing norms is an advantage',
       ],
-      applyEmail: 'providers@lifeswarrior.in',
+      applyEmail: 'lifewarriorsoffical@gmail.com',
       isActive: true,
     },
   ];
@@ -792,7 +792,7 @@ async function seedFaqs() {
       category: 'general',
       question: 'Is Life Warriors Limited currently listed on NSE or BSE?',
       answer:
-        'No. Life Warriors Limited is currently not yet listed. This Investor Relations section is structured in advance to align with SEBI (LODR) Regulation 46 disclosure standards for institutional transparency and future capital-market readiness.',
+        'No. Life Warriors Limited is a Public Limited Company with MCA registration currently in process and is not yet listed on NSE or BSE. This Investor Relations section is structured transparently for corporate governance and future capital-market readiness.',
       sortOrder: 1,
     },
     {
@@ -820,7 +820,7 @@ async function seedFaqs() {
       category: 'governance',
       question: 'How do I escalate an investor grievance or compliance inquiry?',
       answer:
-        'Please contact the Company Secretary & Compliance Officer at support@lifeswarrior.com or call +91 98350 12345 (Monday–Saturday, 9:00 AM – 7:00 PM IST), or submit the grievance form on the Contact / Grievance Redressal page.',
+        'Please contact the Company Secretary & Compliance Desk at lifewarriorsoffical@gmail.com or call +91 93419 14503 (Monday–Saturday, 9:00 AM – 7:00 PM IST), or submit the grievance form on the Contact / Grievance Redressal page.',
       sortOrder: 5,
     },
   ];

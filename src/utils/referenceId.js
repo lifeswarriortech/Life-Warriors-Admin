@@ -25,7 +25,7 @@ function generateReferenceId(prefix = 'LW') {
 }
 
 function generateIcsUid(referenceId) {
-  return `${referenceId.toLowerCase()}-${crypto.randomBytes(4).toString('hex')}@lifeswarrior.in`;
+  return `${referenceId.toLowerCase()}-${crypto.randomBytes(4).toString('hex')}@lifewarriorslimited.com`;
 }
 
 module.exports = {

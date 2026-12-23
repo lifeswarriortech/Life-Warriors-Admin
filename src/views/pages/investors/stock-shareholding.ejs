@@ -8,12 +8,12 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Investor Relations</span>
-        <h1>Stock Information &amp; Shareholding Pattern</h1>
-        <p class="page-hero__lead">Equity identifiers, exchange status, and quarterly shareholding distribution tables.</p>
+        <h1>Corporate Status &amp; Capital Structure</h1>
+        <p class="page-hero__lead">Current legal entity status, registration progress, and authorized shareholding disclosures published as approved by management.</p>
       </div>
     </section>
 
-    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors', href: '/investors' }, { label: 'Stock & Shareholding' }] }) %>
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors', href: '/investors' }, { label: 'Status & Capital Structure' }] }) %>
 
     <section class="section">
       <div class="container ir-layout">
@@ -24,22 +24,27 @@
 
           <div class="grid grid--2" style="margin-bottom: var(--space-8);">
             <article class="card">
-              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Indicative Quote Feed</div>
-              <div class="tabular-nums" style="font-family: var(--font-serif); font-size: var(--text-3xl); font-weight: 700; color: var(--color-navy); margin: var(--space-2) 0;">
-                <%= siteConfig.stockSnapshot.priceLabel %>
+              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Corporate &amp; Listing Status</div>
+              <div class="tabular-nums" style="font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; color: var(--color-navy); margin: var(--space-2) 0;">
+                <%= siteConfig.listingStatus %>
               </div>
-              <p class="text-xs text-muted" style="margin: 0;"><%= siteConfig.stockSnapshot.exchangeNote %></p>
+              <p class="text-xs text-muted" style="margin: 0;">Not currently listed on NSE or BSE. Market-quote feeds are activated only if and when the company lists publicly.</p>
             </article>
             <article class="card tabular-nums">
-              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Security Identifiers</div>
-              <div class="text-sm"><strong>ISIN:</strong> <%= siteConfig.isin %></div>
-              <div class="text-sm"><strong>CIN:</strong> <%= siteConfig.cin %></div>
-              <div class="text-sm"><strong>NSE Symbol:</strong> <%= siteConfig.nseSymbol %></div>
-              <div class="text-sm"><strong>BSE Scrip Code:</strong> <%= siteConfig.bseCode %></div>
+              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Corporate Identifiers</div>
+              <div class="text-sm"><strong>Legal Name:</strong> <%= brand.legalName %></div>
+              <div class="text-sm"><strong>CIN:</strong> <%= siteConfig.cin || 'In Process (pending MCA allotment)' %></div>
+              <% if (siteConfig.gstin) { %>
+                <div class="text-sm"><strong>GSTIN:</strong> <%= siteConfig.gstin %></div>
+              <% } %>
+              <% if (siteConfig.isin) { %>
+                <div class="text-sm"><strong>ISIN:</strong> <%= siteConfig.isin %></div>
+              <% } %>
+              <div class="text-sm"><strong>Exchange Listing:</strong> Not Listed</div>
             </article>
           </div>
 
-          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Shareholding Pattern</h2>
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Authorized Shareholding Disclosures</h2>
           <% if (periodLabel) { %>
             <p class="text-sm text-muted tabular-nums">Reporting Period: <strong><%= periodLabel %></strong></p>
           <% } %>
@@ -47,8 +52,14 @@
             <%- include('../../partials/investors/shareholding-table', { rows: shareholdingRows }) %>
           </div>
 
-          <h2 style="font-size: var(--text-2xl);">Filed Shareholding PDFs</h2>
+          <h2 style="font-size: var(--text-2xl);">Filed Capital Structure PDFs</h2>
           <%- include('../../partials/document-table', { documents: shareholdingDocs }) %>
+
+          <div class="card card--flat" style="margin-top: var(--space-8);">
+            <p class="text-sm text-muted" style="margin: 0;">
+              Institutional or strategic investors seeking authorized capital-structure documentation may submit a confidential request via our <a href="/investors#investor-enquiry">Investor Enquiry Form</a>.
+            </p>
+          </div>
         </div>
       </div>
     </section>

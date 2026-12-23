@@ -38,8 +38,18 @@ function buildHelmet() {
     hsts: env.ENABLE_HSTS
       ? { maxAge: 31536000, includeSubDomains: true, preload: true }
       : false,
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    crossOriginResourcePolicy: { policy: 'same-origin' },
     crossOriginEmbedderPolicy: false,
   });
+}
+
+function permissionsPolicy(req, res, next) {
+  res.setHeader(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()'
+  );
+  next();
 }
 
 function makeLimiter({ windowMs, max, message }) {
@@ -119,6 +129,7 @@ function sanitizeInput(req, res, next) {
 
 module.exports = {
   buildHelmet,
+  permissionsPolicy,
   globalLimiter,
   loginLimiter,
   bookingLimiter,

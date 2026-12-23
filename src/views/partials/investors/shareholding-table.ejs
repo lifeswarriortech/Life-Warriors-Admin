@@ -15,7 +15,7 @@
       <tbody>
         <% rows.forEach(function (row) { %>
           <% const isTotal = row.category.toLowerCase() === 'total'; %>
-          <tr style="<%= isTotal ? 'background: var(--color-navy-tint); font-weight: 700;' : '' %>">
+          <tr class="<%= isTotal ? 'row-total' : '' %>">
             <td data-sort-value="<%= row.category %>"><%= row.category %></td>
             <td><%= row.subCategory || '—' %></td>
             <td class="text-right tabular-nums"><%= row.shareholdersCount %></td>

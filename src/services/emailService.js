@@ -28,10 +28,10 @@ function wrapCorporateHtml(title, bodyHtml) {
   return `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;padding:24px;background:#F5F7FA;font-family:Inter,Arial,sans-serif;color:#1F2937;">
-  <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #D8E0EA;border-top:4px solid #B8923A;">
+  <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #D8E0EA;border-top:4px solid #0D6E6E;">
     <div style="background:#0B1F3A;padding:18px 24px;color:#FFFFFF;">
       <div style="font-family:Georgia,serif;font-size:20px;font-weight:700;">${escapeHtml(BRAND.legalName)}</div>
-      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#D9C082;margin-top:2px;">${escapeHtml(BRAND.tagline)}</div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#99D8D8;margin-top:2px;">${escapeHtml(BRAND.tagline)}</div>
     </div>
     <div style="padding:24px;">
       <h1 style="font-family:Georgia,serif;font-size:20px;color:#0B1F3A;margin:0 0 16px;">${escapeHtml(title)}</h1>
@@ -197,6 +197,88 @@ async function sendInquiryNotification(inquiry) {
   });
 }
 
+async function sendInvestorEnquiryNotifications(enquiry) {
+  const mgmtHtml = wrapCorporateHtml(
+    `New Investor Enquiry: ${enquiry.referenceId}`,
+    `<p>A new confidential investor or strategic partner enquiry has been submitted on <strong>${escapeHtml(BRAND.domain)}</strong>.</p>
+     <table style="width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;">
+       <tr><td style="padding:6px 0;color:#4B5563;width:36%;">Reference ID</td><td style="padding:6px 0;font-weight:700;color:#0B1F3A;">${escapeHtml(enquiry.referenceId)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Full Name</td><td style="padding:6px 0;">${escapeHtml(enquiry.fullName)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Organization</td><td style="padding:6px 0;">${escapeHtml(enquiry.organization)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Official Email</td><td style="padding:6px 0;">${escapeHtml(enquiry.email)}</td></tr>
+       ${enquiry.phone ? `<tr><td style="padding:6px 0;color:#4B5563;">Phone</td><td style="padding:6px 0;">${escapeHtml(enquiry.phone)}</td></tr>` : ''}
+       <tr><td style="padding:6px 0;color:#4B5563;">Category</td><td style="padding:6px 0;">${escapeHtml(enquiry.investorCategory)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Interest Area</td><td style="padding:6px 0;">${escapeHtml(enquiry.investmentInterest)}</td></tr>
+       ${enquiry.investmentRange ? `<tr><td style="padding:6px 0;color:#4B5563;">Proposed Range</td><td style="padding:6px 0;">${escapeHtml(enquiry.investmentRange)}</td></tr>` : ''}
+     </table>
+     <p><strong>Message:</strong><br/>${escapeHtml(enquiry.message)}</p>
+     <p style="margin-top:18px;"><a href="${env.appOrigin}/admin/content#investor-enquiries" style="color:#0D6E6E;font-weight:600;">Review in CEO Admin Portal &rarr;</a></p>`
+  );
+
+  const ackHtml = wrapCorporateHtml(
+    'Investor Enquiry Received',
+    `<p>Dear ${escapeHtml(enquiry.fullName)},</p>
+     <p>Thank you for contacting <strong>${escapeHtml(BRAND.legalName)}</strong>. We have securely logged your inquiry from <strong>${escapeHtml(enquiry.organization)}</strong>.</p>
+     <table style="width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;">
+       <tr><td style="padding:6px 0;color:#4B5563;width:36%;">Reference ID</td><td style="padding:6px 0;font-weight:700;color:#0B1F3A;">${escapeHtml(enquiry.referenceId)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Category</td><td style="padding:6px 0;">${escapeHtml(enquiry.investorCategory)}</td></tr>
+       <tr><td style="padding:6px 0;color:#4B5563;">Interest Area</td><td style="padding:6px 0;">${escapeHtml(enquiry.investmentInterest)}</td></tr>
+     </table>
+     <p>Our management and Investor Relations desk will review your submission and respond during business hours (${escapeHtml(BRAND.support.supportHours)}). To schedule a formal briefing slot directly, you may also visit <a href="${env.appOrigin}/book-a-meeting" style="color:#0D6E6E;">${env.appOrigin}/book-a-meeting</a>.</p>`
+  );
+
+  await Promise.all([
+    sendMailSafe({
+      to: env.IR_NOTIFICATION_EMAIL,
+      subject: `[Investor Enquiry ${enquiry.referenceId}] ${enquiry.investorCategory} — ${enquiry.organization}`,
+      html: mgmtHtml,
+      text: `Investor Enquiry ${enquiry.referenceId} from ${enquiry.fullName} (${enquiry.organization}, ${enquiry.email}) | ${enquiry.investorCategory} | ${enquiry.investmentInterest}: ${enquiry.message}`,
+    }),
+    sendMailSafe({
+      to: enquiry.email,
+      subject: `[${enquiry.referenceId}] Investor Enquiry Received — ${BRAND.legalName}`,
+      html: ackHtml,
+      text: `Dear ${enquiry.fullName}, thank you for contacting ${BRAND.legalName}. Your reference ID is ${enquiry.referenceId}. Our management team will respond shortly.`,
+    }),
+  ]);
+}
+
+async function sendJobApplicationNotifications(application) {
+  const mgmtHtml = wrapCorporateHtml(
+    `New Job Application: ${application.referenceId}`,
+    `<p><strong>Role:</strong> ${escapeHtml(application.jobTitle)}</p>
+     <p><strong>Candidate:</strong> ${escapeHtml(application.fullName)} (${escapeHtml(application.email)})</p>
+     ${application.phone ? `<p><strong>Phone:</strong> ${escapeHtml(application.phone)}</p>` : ''}
+     ${application.location ? `<p><strong>Location:</strong> ${escapeHtml(application.location)}</p>` : ''}
+     ${application.experience ? `<p><strong>Experience:</strong> ${escapeHtml(application.experience)}</p>` : ''}
+     ${application.portfolioOrLinkedIn ? `<p><strong>Profile / Portfolio:</strong> ${escapeHtml(application.portfolioOrLinkedIn)}</p>` : ''}
+     ${application.resumeUrl ? `<p><strong>Resume PDF:</strong> <a href="${escapeHtml(application.resumeUrl)}">Download Resume</a></p>` : ''}
+     <p><strong>Cover Note:</strong><br/>${escapeHtml(application.coverNote)}</p>`
+  );
+
+  const ackHtml = wrapCorporateHtml(
+    'Application Received',
+    `<p>Dear ${escapeHtml(application.fullName)},</p>
+     <p>Thank you for applying for <strong>${escapeHtml(application.jobTitle)}</strong> at <strong>${escapeHtml(BRAND.legalName)}</strong>. Your application reference ID is <strong>${escapeHtml(application.referenceId)}</strong>.</p>
+     <p>Our hiring team will review your profile and reach out if your experience aligns with our current openings.</p>`
+  );
+
+  await Promise.all([
+    sendMailSafe({
+      to: env.IR_NOTIFICATION_EMAIL,
+      subject: `[Careers ${application.referenceId}] ${application.jobTitle} — ${application.fullName}`,
+      html: mgmtHtml,
+      text: `Job Application ${application.referenceId} for ${application.jobTitle} from ${application.fullName} (${application.email}).`,
+    }),
+    sendMailSafe({
+      to: application.email,
+      subject: `[${application.referenceId}] Application Received — ${BRAND.legalName}`,
+      html: ackHtml,
+      text: `Dear ${application.fullName}, we received your application (${application.referenceId}) for ${application.jobTitle}.`,
+    }),
+  ]);
+}
+
 module.exports = {
   sendBookingSubmittedEmail,
   sendBookingConfirmedWithIcs,
@@ -204,4 +286,6 @@ module.exports = {
   sendHostAndIrNotification,
   sendReminderEmail,
   sendInquiryNotification,
+  sendInvestorEnquiryNotifications,
+  sendJobApplicationNotifications,
 };

@@ -1,45 +1,41 @@
 # Security, SEO & Production Deployment Checklist
-## Life Warriors Limited — Corporate & Investor Relations Website
-
-Use this checklist before promoting the application from staging to production.
+## Life Warriors Limited — Corporate & Investor Relations Website (`https://lifewarriorslimited.com`)
 
 ---
 
-## 1. Setup & Quick Start (Local / Staging)
-```bash
-cp .env.example .env
-# Edit .env with your MongoDB URI, strong secrets, Cloudinary, SMTP, and Turnstile keys
-npm install
-npm run check:syntax
-npm run seed
-npm start
-```
+## 1. Vercel Production Configuration (Critical Post-Deploy Steps)
+- [ ] **Canonical Domain Strategy:** In *Vercel Project → Settings → Domains*, set **`lifewarriorslimited.com`** (non-`www` apex) as the **Primary** domain and redirect `www.lifewarriorslimited.com` → `https://lifewarriorslimited.com` (308 permanent redirect).
+- [ ] **Fix `APP_URL` Environment Variable:** Set `APP_URL=https://lifewarriorslimited.com` (no trailing slash, **never** `localhost`). Note: code includes a safety fallback, but Vercel env must still match.
+- [ ] **Set Production Runtime Variables:**
+  - `NODE_ENV=production`
+  - `TRUST_PROXY=1`
+  - `FORCE_SECURE_COOKIES=true`
+  - `ENABLE_HSTS=true`
+  - `REMINDER_CRON_ENABLED=false` (Vercel serverless — use an external scheduler if reminders are required)
+  - `MONGODB_URI` (Atlas TLS connection string with least-privilege DB user and explicit DB name, e.g. `/life_warriors_corp`)
+  - `SESSION_SECRET` (48+ byte CSPRNG hex — rotate immediately if previously exposed)
+  - `CAPTCHA_HMAC_SECRET` (48+ byte CSPRNG hex — rotate immediately)
+- [ ] **Enable Email Notifications (SMTP):** Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `IR_NOTIFICATION_EMAIL`, `COMPANY_SECRETARY_EMAIL`.
+- [ ] **Enable Cloudinary Uploads:** Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` for member portraits, regulatory PDFs, and candidate resumes.
+- [ ] **Enable Cloudflare Turnstile:** Set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (works automatically alongside the built-in honeypot + signed fill-time + MongoDB rolling anti-spam guard).
+- [ ] **Meta Business Verification (Optional):** Set `META_DOMAIN_VERIFICATION_TOKEN`, `META_APP_ID`, `META_APP_SECRET`, and official `FACEBOOK_URL`, `INSTAGRAM_URL`, `LINKEDIN_URL`.
 
-## 2. Security Hardening
-- [ ] **Environment Secrets:** Replace `SESSION_SECRET` and `CAPTCHA_HMAC_SECRET` with 48+ byte CSPRNG hex values. Confirm `.env` is never committed.
-- [ ] **Default Admin Passwords:** Rotate seeded passwords for `super_admin`, `ir_manager`, and `company_secretary` immediately after first sign-in. Create individual named accounts (never share logins).
-- [ ] **HTTPS & HSTS:** Terminate TLS at Nginx / Cloudflare / load balancer, set `TRUST_PROXY=1`, `FORCE_SECURE_COOKIES=true`, and `ENABLE_HSTS=true`.
-- [ ] **Database Isolation:** Use MongoDB Atlas (or replica-set MongoDB) with TLS, IP allowlisting, least-privilege DB user, and **enabled Point-in-Time Recovery (PITR) backups**.
-- [ ] **Rate Limiting & Bot Protection:** Configure `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (Cloudflare Turnstile) for live booking protection. Confirm `/admin/login` and `/book-a-meeting/confirm` rate limits work behind `TRUST_PROXY`.
-- [ ] **CSRF & Sanitisation:** Verify form submissions without `_csrf` return `403`. Confirm MongoDB operator keys (`$ne`, `$gt`) are stripped by `sanitizeInput`.
-- [ ] **File Uploads:** Confirm `CLOUDINARY_*` keys use a dedicated folder with **backup/versioning enabled** and no auto-deletion policies (SEBI Reg 46(3) archival).
-- [ ] **Audit Log Export:** Schedule periodic immutable exports of the `auditlogs` collection to cold/write-once object storage (e.g., S3 Object Lock / GCS Retention Policy).
-- [ ] **Dependency Audit:** Run `npm audit --production` in CI prior to every release.
+## 2. Search Engine & Analytics Integration
+- [ ] **Google Search Console:** Add `https://lifewarriorslimited.com` → copy verification token into `GOOGLE_SITE_VERIFICATION` env var → redeploy → submit `https://lifewarriorslimited.com/sitemap.xml`.
+- [ ] **Bing Webmaster Tools:** Import from Search Console or set `BING_SITE_VERIFICATION` env var.
+- [ ] **Privacy-Respecting Analytics:** Optionally set `ANALYTICS_PROVIDER`, `ANALYTICS_DOMAIN`, `ANALYTICS_SCRIPT_URL` (e.g. Plausible / Umami / GA4 with consent).
+- [ ] **Verify Live SEO:** Confirm canonical tags, `og:url`, `og:image`, `/robots.txt`, and `/sitemap.xml` all use `https://lifewarriorslimited.com` (zero `localhost`).
 
-## 3. Email, `.ics` & Reminders
-- [ ] Configure SPF, DKIM, and DMARC DNS records for `lifeswarrior.in` / `lifeswarrior.com`.
-- [ ] Verify SMTP delivery (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) for confirmation emails, `.ics` attachments, host/IR alerts, and decline cancellations.
-- [ ] Test the `node-cron` reminder worker (`REMINDER_CRON_ENABLED=true`) with a test booking 24h and 1h out.
+## 3. Security Hardening Checklist
+- [ ] Confirm **Default Admin Passwords** for `founder`, `ceo`, and `manager` are rotated immediately after first login (and rotate MongoDB Atlas DB user credentials if ever shown in screenshots).
+- [ ] Confirm `POST /contact`, `POST /data-deletion-request`, `POST /api/investor-enquiries`, and `POST /careers/apply` reject missing CSRF (`403`), fast bot submits (`400`), honeypot fills (dropped), known spam domains (`400`), and duplicate/high-rate IP bursts (`409` / `429`).
+- [ ] Confirm `/admin/content#investor-enquiries` is strictly restricted to the **CEO** role (`Founder` and `Manager` receive `403`).
+- [ ] Enable MongoDB Atlas **Point-in-Time Recovery (PITR) backups**.
+- [ ] Run `npm audit --omit=dev` periodically.
 
-## 4. SEO & Performance (< 2.5s Target)
-- [ ] Set `APP_URL=https://www.lifeswarrior.in` (no trailing slash) so canonical URLs, `sitemap.xml`, `robots.txt`, and JSON-LD point to production.
-- [ ] Submit `/sitemap.xml` in Google Search Console & Bing Webmaster Tools.
-- [ ] Confirm `/admin`, `/book-a-meeting/confirmation/*`, and error pages emit `noindex, nofollow`.
-- [ ] Run Lighthouse on `/` and `/investors/financials` (mobile 4G profile) — confirm LCP `< 2.5s`, WCAG AA contrast, and zero layout shift.
-- [ ] Optionally set `ANALYTICS_PROVIDER`, `ANALYTICS_DOMAIN`, and `ANALYTICS_SCRIPT_URL` for cookie-free analytics (Plausible / Umami).
-
-## 5. Legal & Company Secretary Pre-Launch Sign-Off
-- [ ] Replace all `[placeholder]` values across `SiteConfig`, `Member`, `Metric`, `Shareholding`, and `Document` records.
-- [ ] Confirm exact legal entity suffix (`Private Limited` vs `Limited`), CIN, ISIN, registered office, RTA details, and AGM notice data.
-- [ ] Legal review of Privacy Policy (DPDP Act 2023), Terms of Use, Forward-Looking Statements, Healthcare Platform Disclaimer (including MediScan AI preview notice), and UPSI wording.
-- [ ] Confirm BRSR applicability and archive retention durations (minimum 5 years under SEBI LODR Reg 46(3); 8 years for statutory financial records under Companies Act, 2013).
+## 4. Legal & Management Confirmation Before Public Claims
+- [ ] Verify exact official email spelling: `lifewarriorsoffical@gmail.com` (`offical` vs `official`) or migrate to domain email `@lifewarriorslimited.com` with SPF/DKIM/DMARC.
+- [ ] Update `CIN`, `GSTIN`, `ISIN` (if/when allotted) inside `/admin/site-config`.
+- [ ] Upload real portraits and DINs (where applicable) for the 7 company members via `/admin/members`.
+- [ ] Upload verified financial statements, policies, or investor deck PDFs via `/admin/documents` once approved by management/auditors.
+- [ ] Review Privacy Policy (DPDP Act 2023), Terms of Service, Data Deletion Policy, Refund Policy, and Healthcare Platform Disclaimer with legal counsel / Company Secretary.

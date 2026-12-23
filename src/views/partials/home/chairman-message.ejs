@@ -1,14 +1,14 @@
 <section class="section section--surface">
   <div class="container container--narrow">
-    <div class="chairman-box">
-      <span class="eyebrow">Chairman&rsquo;s Message</span>
+    <div class="chairman-box" style="border-left-color: var(--color-teal);">
+      <span class="eyebrow">Founder&rsquo;s Message</span>
       <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);"><%= siteConfig.chairmanMessage.heading %></h2>
       <blockquote>
         &ldquo;<%= siteConfig.chairmanMessage.quote %>&rdquo;
       </blockquote>
       <div class="text-sm">
-        <strong style="color: var(--color-navy);"><%= siteConfig.chairmanMessage.authorName %></strong><br />
-        <span class="text-muted"><%= siteConfig.chairmanMessage.authorTitle %>, <%= brand.legalName %> &middot; <%= siteConfig.chairmanMessage.asOnDate %></span>
+        <strong style="color: var(--color-navy);"><%= (directors && directors[0]) ? directors[0].name : siteConfig.chairmanMessage.authorName %></strong><br />
+        <span class="text-muted"><%= (directors && directors[0]) ? directors[0].designation : siteConfig.chairmanMessage.authorTitle %>, <%= brand.legalName %> &middot; <%= siteConfig.chairmanMessage.asOnDate %></span>
       </div>
     </div>
   </div>

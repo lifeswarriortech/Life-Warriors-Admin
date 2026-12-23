@@ -45,7 +45,7 @@ const jobOpeningSchema = new mongoose.Schema(
     },
     applyEmail: {
       type: String,
-      default: 'contact@lifeswarrior.com',
+      default: 'lifewarriorsoffical@gmail.com',
       trim: true,
       lowercase: true,
     },

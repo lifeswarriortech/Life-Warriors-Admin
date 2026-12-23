@@ -6,7 +6,7 @@ const { DOCUMENT_CATEGORIES } = require('../config/constants');
 const categoryValues = DOCUMENT_CATEGORIES.map((c) => c.value);
 
 /**
- * Regulatory & Investor Document store (SEBI LODR Reg 46).
+ * Corporate & Investor Document store (structured for future SEBI LODR Reg 46 readiness).
  * Documents are NEVER hard-deleted; superseded filings are marked isArchived: true
  * and remain linked through previousVersionId for auditability.
  */

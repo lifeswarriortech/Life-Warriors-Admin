@@ -109,6 +109,103 @@
             </div>
           </section>
 
+          <!-- Investor & Strategic Partner Enquiries (CEO Only — Confidential) -->
+          <section id="investor-enquiries" class="card">
+            <h2 style="font-size: var(--text-lg);">Confidential Investor &amp; Strategic Partner Enquiries</h2>
+            <p class="text-xs text-muted" style="margin-top:-0.5rem;margin-bottom:var(--space-4);">Visible strictly to CEO role. Never exposed on public pages.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Ref</th><th>Investor / Organization</th><th>Category &amp; Interest</th><th>Message</th><th>Status</th><th>Update</th></tr></thead>
+                <tbody>
+                  <% if (!investorEnquiries || !investorEnquiries.length) { %>
+                    <tr><td colspan="6" class="text-center text-muted">No investor enquiries submitted yet.</td></tr>
+                  <% } else { %>
+                    <% investorEnquiries.forEach(function (inv) { %>
+                      <tr>
+                        <td class="tabular-nums text-xs">
+                          <strong><%= inv.referenceId %></strong>
+                          <div class="text-muted"><%= formatDateTime(inv.createdAt, 'Asia/Kolkata') %></div>
+                        </td>
+                        <td class="text-xs">
+                          <strong><%= inv.fullName %></strong><br />
+                          <%= inv.organization %><br />
+                          <a href="mailto:<%= inv.email %>"><%= inv.email %></a>
+                          <% if (inv.phone) { %><br /><%= inv.phone %><% } %>
+                        </td>
+                        <td class="text-xs">
+                          <span class="badge badge--navy"><%= inv.investorCategory %></span>
+                          <div style="margin-top:4px;"><%= inv.investmentInterest %></div>
+                          <% if (inv.investmentRange) { %><div class="text-muted">Range: <%= inv.investmentRange %></div><% } %>
+                        </td>
+                        <td class="text-xs" style="max-width:260px;"><%= inv.message %></td>
+                        <td><span class="badge <%= inv.status === 'Closed' ? 'badge--navy' : (inv.status === 'Scheduled' ? 'badge--active' : 'badge--upcoming') %>"><%= inv.status %></span></td>
+                        <td class="text-right">
+                          <form action="/admin/content/investor-enquiries/<%= inv._id %>/status" method="post" style="display:grid;gap:4px;min-width:140px;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                            <select name="status" class="form-control" style="padding:0.25rem;font-size:12px;">
+                              <% investorEnquiryStatuses.forEach(function (st) { %>
+                                <option value="<%= st %>" <%= inv.status === st ? 'selected' : '' %>><%= st %></option>
+                              <% }); %>
+                            </select>
+                            <input name="internalNotes" type="text" class="form-control" style="padding:0.25rem;font-size:12px;" placeholder="Internal note..." value="<%= inv.internalNotes || '' %>" />
+                            <button type="submit" class="btn btn--outline btn--sm">Save</button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Job Applications (CEO Only) -->
+          <section id="applications" class="card">
+            <h2 style="font-size: var(--text-lg);">Careers — Candidate Applications</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Ref</th><th>Role</th><th>Candidate</th><th>Details &amp; Note</th><th>Status</th><th>Update</th></tr></thead>
+                <tbody>
+                  <% if (!jobApplications || !jobApplications.length) { %>
+                    <tr><td colspan="6" class="text-center text-muted">No job applications submitted yet.</td></tr>
+                  <% } else { %>
+                    <% jobApplications.forEach(function (app) { %>
+                      <tr>
+                        <td class="tabular-nums text-xs"><strong><%= app.referenceId %></strong><div class="text-muted"><%= formatDate(app.createdAt) %></div></td>
+                        <td class="text-xs"><strong><%= app.jobTitle %></strong></td>
+                        <td class="text-xs">
+                          <strong><%= app.fullName %></strong><br />
+                          <a href="mailto:<%= app.email %>"><%= app.email %></a>
+                          <% if (app.phone) { %><br /><%= app.phone %><% } %>
+                          <% if (app.location) { %><br /><span class="text-muted"><%= app.location %></span><% } %>
+                        </td>
+                        <td class="text-xs" style="max-width:260px;">
+                          <% if (app.experience) { %><div><strong>Exp:</strong> <%= app.experience %></div><% } %>
+                          <% if (app.portfolioOrLinkedIn) { %><div><a href="<%= app.portfolioOrLinkedIn %>" target="_blank" rel="noopener noreferrer">Profile / Portfolio &rarr;</a></div><% } %>
+                          <% if (app.resumeUrl) { %><div><a href="<%= app.resumeUrl %>" target="_blank" rel="noopener noreferrer">Download Resume PDF &rarr;</a></div><% } %>
+                          <div class="text-muted" style="margin-top:4px;"><%= app.coverNote %></div>
+                        </td>
+                        <td><span class="badge <%= app.status === 'Shortlisted' ? 'badge--active' : (app.status === 'Closed' ? 'badge--navy' : 'badge--upcoming') %>"><%= app.status %></span></td>
+                        <td class="text-right">
+                          <form action="/admin/content/applications/<%= app._id %>/status" method="post" style="display:flex;gap:4px;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                            <select name="status" class="form-control" style="padding:0.25rem;font-size:12px;">
+                              <option value="New" <%= app.status === 'New' ? 'selected' : '' %>>New</option>
+                              <option value="Shortlisted" <%= app.status === 'Shortlisted' ? 'selected' : '' %>>Shortlisted</option>
+                              <option value="Interviewing" <%= app.status === 'Interviewing' ? 'selected' : '' %>>Interviewing</option>
+                              <option value="Closed" <%= app.status === 'Closed' ? 'selected' : '' %>>Closed</option>
+                            </select>
+                            <button type="submit" class="btn btn--outline btn--sm">Set</button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           <!-- Contact & Grievance Inquiries -->
           <section id="inquiries" class="card">
             <h2 style="font-size: var(--text-lg);">Recent Inquiries &amp; Grievances</h2>

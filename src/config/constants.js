@@ -147,8 +147,44 @@ const UPLOAD_LIMITS = Object.freeze({
   imageMaxBytes: 5 * 1024 * 1024, // 5 MB for portraits / thumbnails
 });
 
+const INVESTOR_ENQUIRY_CATEGORIES = Object.freeze([
+  'Individual Investor',
+  'Venture Capital',
+  'Private Equity',
+  'Institutional Investor',
+  'Strategic Investor',
+  'Corporate Partner',
+  'Other',
+]);
+
+const INVESTOR_INTEREST_AREAS = Object.freeze([
+  'Equity Investment / Seed & Growth Round',
+  'Strategic Corporate Investment',
+  'Healthcare Ecosystem Partnership',
+  'Hospital / Diagnostic Network Expansion',
+  'Technology & AI Initiatives',
+  'General Investor Briefing',
+]);
+
+const INVESTMENT_RANGES = Object.freeze([
+  'Under ₹25 Lakhs',
+  '₹25 Lakhs – ₹1 Crore',
+  '₹1 Crore – ₹5 Crore',
+  '₹5 Crore – ₹25 Crore',
+  'Above ₹25 Crore',
+  'Prefer to discuss privately',
+]);
+
+const INVESTOR_ENQUIRY_STATUSES = Object.freeze([
+  'New',
+  'Reviewed',
+  'In Discussion',
+  'Scheduled',
+  'Closed',
+]);
+
 const UPSI_DISCLAIMER_TEXT =
-  'Unpublished price-sensitive information (UPSI) will not be shared in meetings. All discussions are strictly limited to information already in the public domain, in accordance with SEBI (Prohibition of Insider Trading) Regulations, 2015.';
+  'Discussions are strictly limited to publicly available corporate information and authorized management briefings. Confidential or unpublished price-sensitive information is not disclosed via open website inquiries.';
 
 module.exports = {
   BRAND,
@@ -161,6 +197,10 @@ module.exports = {
   APPOINTMENT_STATUSES,
   MEETING_MODES,
   INVESTOR_TYPES,
+  INVESTOR_ENQUIRY_CATEGORIES,
+  INVESTOR_INTEREST_AREAS,
+  INVESTMENT_RANGES,
+  INVESTOR_ENQUIRY_STATUSES,
   BOOKING_RULES,
   DOCUMENT_CATEGORIES,
   NEWS_CATEGORIES,

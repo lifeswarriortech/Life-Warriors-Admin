@@ -1,0 +1,34 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild minified CSS bundles
+        run: npm run build:assets
+
+      - name: Verify JS syntax, requires & EJS templates
+        run: npm run check:syntax
+
+      - name: Run offline unit & regression suite
+        run: npm test
+
+      - name: Security dependency audit (advisory — major upgrades tracked)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true

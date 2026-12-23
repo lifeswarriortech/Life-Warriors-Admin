@@ -30,7 +30,7 @@
           <p class="text-sm text-muted">Use the verified form below. You will receive a unique tracking reference ID immediately upon submission.</p>
 
           <form action="/data-deletion-request" method="post" style="margin-bottom: var(--space-6);">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <%- include('../partials/anti-spam-fields') %>
             <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
               <div class="form-group">
                 <label class="form-label" for="del-name">Full Name <span class="form-required">*</span></label>

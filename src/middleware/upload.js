@@ -66,8 +66,20 @@ function verifyImageBuffer(req, res, next) {
   return next();
 }
 
+const resumeUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!ALLOWED_UPLOAD_MIME.pdf.includes(file.mimetype)) {
+      return cb(new Error('Only PDF resumes (.pdf, max 5 MB) are accepted.'));
+    }
+    return cb(null, true);
+  },
+});
+
 module.exports = {
   pdfUpload,
+  resumeUpload,
   imageUpload,
   verifyPdfBuffer,
   verifyImageBuffer,

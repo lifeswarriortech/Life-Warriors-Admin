@@ -23,9 +23,15 @@ function globalErrorHandler(err, req, res, next) {
   }
 
   if (statusCode >= 500) {
-    console.error('[error]', req.method, req.originalUrl, err);
+    console.error('[error]', JSON.stringify({
+      requestId: req.id || '',
+      method: req.method,
+      url: req.originalUrl,
+      statusCode,
+      message: err.message,
+    }));
     if (env.isProd) {
-      message = 'An internal server error occurred. Please try again later.';
+      message = `An internal server error occurred (Ref: ${req.id || 'N/A'}). Please try again later.`;
     }
   }
 

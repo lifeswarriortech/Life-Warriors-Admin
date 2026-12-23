@@ -3,10 +3,15 @@
 const mongoose = require('mongoose');
 const { buildSitemapXml, buildRobotsTxt } = require('../services/seoService');
 
-function sitemapXml(req, res) {
-  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(buildSitemapXml());
+async function sitemapXml(req, res) {
+  try {
+    const xml = await buildSitemapXml();
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(xml);
+  } catch {
+    res.status(500).setHeader('Content-Type', 'text/plain; charset=utf-8').send('Unable to generate sitemap.');
+  }
 }
 
 function robotsTxt(req, res) {

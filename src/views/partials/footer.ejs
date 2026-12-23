@@ -2,41 +2,43 @@
   <div class="container">
     <div class="site-footer__main">
       <div>
-        <div class="brand" style="margin-bottom: var(--space-4);">
-          <img src="/img/logo-mark.png" alt="" width="44" height="44" style="border-radius: 6px; background: #FCFBF8; padding: 2px;" />
+        <div class="brand footer-brand">
+          <img class="brand__logo brand__logo--footer" src="/img/logo-mark.png" alt="" width="44" height="44" decoding="async" />
           <span class="brand__text">
-            <span class="brand__name" style="color: #FFFFFF;"><%= brand.legalName %></span>
-            <span class="brand__sub" style="color: #D9C082;"><%= brand.tagline %></span>
+            <span class="brand__name brand__name--inverse"><%= brand.legalName %></span>
+            <span class="brand__sub brand__sub--accent"><%= brand.tagline %></span>
           </span>
         </div>
-        <p style="max-width: 340px; margin-bottom: var(--space-3);">
-          An integrated healthcare platform connecting patients and verified doctors, hospitals, diagnostic labs, and home caregivers across city-based hubs — starting from Samastipur and Patna, Bihar.
+        <p class="footer-desc">
+          An integrated healthcare technology company connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers across city-based hubs — starting from Samastipur and Patna, Bihar.
         </p>
-        <p class="text-xs" style="margin: 0;">
-          <strong style="color: #FFFFFF;">Registered Office:</strong> <%= siteConfig.registeredOffice %>
+        <p class="text-xs mb-0">
+          <strong class="text-white">Registered Office:</strong> <%= siteConfig.registeredOffice %>
         </p>
       </div>
 
       <div>
         <h4>Company</h4>
         <ul class="site-footer__list">
-          <li><a href="/about">About Us &amp; Board</a></li>
-          <li><a href="/business">Platform &amp; Verticals</a></li>
-          <li><a href="/sustainability">Sustainability (ESG)</a></li>
-          <li><a href="/media">Press Releases &amp; News</a></li>
+          <li><a href="/about">About Us &amp; Leadership</a></li>
+          <li><a href="/business">Our Business &amp; Platform</a></li>
+          <li><a href="/partnerships">Healthcare Partnerships</a></li>
+          <li><a href="/investors">Investor Relations</a></li>
+          <li><a href="/sustainability">Governance &amp; ESG</a></li>
+          <li><a href="/media">Media &amp; Announcements</a></li>
           <li><a href="/careers">Careers</a></li>
-          <li><a href="/book-a-meeting">Book a Meeting</a></li>
         </ul>
       </div>
 
       <div>
-        <h4>Compliance &amp; Policies</h4>
+        <h4>Investor &amp; Legal</h4>
         <ul class="site-footer__list">
+          <li><a href="/investors#investor-enquiry">Investor Enquiry Form</a></li>
+          <li><a href="/book-a-meeting">Book a Management Meeting</a></li>
           <li><a href="/privacy-policy">Privacy Policy</a></li>
           <li><a href="/terms-of-service">Terms of Service</a></li>
           <li><a href="/data-deletion">User Data Deletion</a></li>
           <li><a href="/refund-policy">Cancellation &amp; Refund Policy</a></li>
-          <li><a href="/investors">Corporate &amp; IR Disclosures</a></li>
           <li><a href="/investors/faqs-grievance">FAQs &amp; Grievance Redressal</a></li>
         </ul>
       </div>
@@ -49,25 +51,25 @@
           <li class="tabular-nums">Phone: <a href="tel:<%= brand.support.partnerHelplineTel %>"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a></li>
           <li class="text-xs"><%= brand.support.supportHours %></li>
         </ul>
-        <p class="text-xs" style="margin-top: var(--space-4); margin-bottom: 0; color: #C9D4E3;">
-          <strong style="color: #FFFFFF;">Emergency Notice:</strong> For medical emergencies, call <strong style="color: #D9C082;">108 / 112</strong> or visit the nearest hospital.
+        <p class="text-xs footer-emergency">
+          <strong class="text-white">Emergency Notice:</strong> For medical emergencies, call <strong class="text-teal-light">108 / 112</strong> or visit the nearest hospital.
         </p>
       </div>
     </div>
 
     <div class="site-footer__statutory tabular-nums">
-      <div><strong style="color: #FFFFFF;">Legal Entity:</strong> <%= brand.legalName %></div>
+      <div><strong class="text-white">Legal Entity:</strong> <%= brand.legalName %></div>
       <% if (siteConfig.cin) { %>
-        <div><strong style="color: #FFFFFF;">CIN:</strong> <%= siteConfig.cin %></div>
+        <div><strong class="text-white">CIN:</strong> <%= siteConfig.cin %></div>
       <% } %>
       <% if (siteConfig.gstin) { %>
-        <div><strong style="color: #FFFFFF;">GSTIN:</strong> <%= siteConfig.gstin %></div>
+        <div><strong class="text-white">GSTIN:</strong> <%= siteConfig.gstin %></div>
       <% } %>
       <% if (siteConfig.isin) { %>
-        <div><strong style="color: #FFFFFF;">ISIN:</strong> <%= siteConfig.isin %></div>
+        <div><strong class="text-white">ISIN:</strong> <%= siteConfig.isin %></div>
       <% } %>
-      <div><strong style="color: #FFFFFF;">Website:</strong> <a href="<%= brand.websiteUrl %>"><%= brand.domain %></a></div>
-      <div><strong style="color: #FFFFFF;">Company Type:</strong> <%= siteConfig.listingStatus %></div>
+      <div><strong class="text-white">Website:</strong> <a href="<%= brand.websiteUrl %>"><%= brand.domain %></a></div>
+      <div><strong class="text-white">Status:</strong> <%= siteConfig.listingStatus %></div>
     </div>
 
     <div class="site-footer__bottom">

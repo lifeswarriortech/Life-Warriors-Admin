@@ -22,12 +22,12 @@
 
         <div class="grid grid--2" style="gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
           <div>
-            <div class="text-xs text-secondary">Latest Financial Results</div>
-            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.latestResultsLabel %></div>
+            <div class="text-xs text-secondary">Corporate Status</div>
+            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.listingStatus %></div>
           </div>
           <div>
-            <div class="text-xs text-secondary">Next AGM Date</div>
-            <div class="text-sm tabular-nums" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.nextAgmDateLabel %></div>
+            <div class="text-xs text-secondary">Investor Desk</div>
+            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><a href="/investors#investor-enquiry">Direct Enquiry &rarr;</a></div>
           </div>
           <% if (siteConfig.cin) { %>
             <div>
@@ -53,11 +53,11 @@
       <div>
         <ul class="quick-links">
           <li><a href="/investors/financials">Financial Results &amp; Annual Reports <span>&rarr;</span></a></li>
-          <li><a href="/investors/stock-shareholding">Stock Information &amp; Shareholding Pattern <span>&rarr;</span></a></li>
-          <li><a href="/investors/governance">Corporate Governance &amp; Policies (Reg 46) <span>&rarr;</span></a></li>
-          <li><a href="/investors/notices">AGM / EGM Notices &amp; Disclosures <span>&rarr;</span></a></li>
+          <li><a href="/investors/stock-shareholding">Corporate Status &amp; Capital Structure <span>&rarr;</span></a></li>
+          <li><a href="/investors/governance">Corporate Governance &amp; Policies <span>&rarr;</span></a></li>
+          <li><a href="/investors/notices">Corporate Notices &amp; Disclosures <span>&rarr;</span></a></li>
           <li><a href="/investors/faqs-grievance">Investor FAQs &amp; Grievance Redressal <span>&rarr;</span></a></li>
-          <li><a href="/investors/archive">Permanent Historical Archive <span>&rarr;</span></a></li>
+          <li><a href="/investors#investor-enquiry">Submit Confidential Investor Enquiry <span>&rarr;</span></a></li>
         </ul>
       </div>
     </div>

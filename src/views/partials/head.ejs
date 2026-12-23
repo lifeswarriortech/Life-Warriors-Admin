@@ -1,11 +1,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %></title>
-  <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Official corporate website of Life Warriors Limited — an integrated digital healthcare platform connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers.' %>" />
+  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — Healthcare Technology & Investor Relations` %></title>
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Official corporate website of Life Warriors Limited — an integrated healthcare technology platform connecting patients with verified doctors, hospitals, diagnostic labs, and home caregivers across India.' %>" />
   <meta name="robots" content="<%= typeof robotsContent !== 'undefined' && robotsContent ? robotsContent : 'index, follow' %>" />
   <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
+  <meta name="theme-color" content="#0B1F3A" />
 
+  <% if (typeof googleSiteVerification !== 'undefined' && googleSiteVerification) { %>
+  <meta name="google-site-verification" content="<%= googleSiteVerification %>" />
+  <% } %>
+  <% if (typeof bingSiteVerification !== 'undefined' && bingSiteVerification) { %>
+  <meta name="msvalidate.01" content="<%= bingSiteVerification %>" />
+  <% } %>
   <% if (typeof metaVerificationToken !== 'undefined' && metaVerificationToken) { %>
   <meta name="facebook-domain-verification" content="<%= metaVerificationToken %>" />
   <% } %>
@@ -15,13 +22,16 @@
 
   <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
   <link rel="canonical" href="<%= canonicalUrl %>" />
+  <link rel="alternate" hreflang="en-IN" href="<%= canonicalUrl %>" />
+  <link rel="alternate" hreflang="x-default" href="<%= canonicalUrl %>" />
   <% } %>
 
-  <!-- Open Graph (PNG required by Meta Sharing Debugger) -->
+  <!-- Open Graph & Twitter Cards -->
   <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
   <meta property="og:site_name" content="<%= brand.legalName %>" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %>" />
-  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Integrated healthcare infrastructure platform — Care Today • Brighter Tomorrows.' %>" />
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Integrated healthcare technology ecosystem — Care Today • Brighter Tomorrows.' %>" />
   <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
   <meta property="og:url" content="<%= canonicalUrl %>" />
   <% } %>
@@ -31,29 +41,35 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="<%= brand.legalName %> — <%= brand.tagline %>" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | ${brand.legalName}` : `${brand.legalName} — ${brand.tagline}` %>" />
+  <meta name="twitter:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Integrated healthcare technology ecosystem — Care Today • Brighter Tomorrows.' %>" />
   <meta name="twitter:image" content="<%= appOrigin %>/img/og-image.png" />
 
   <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" sizes="180x180" />
 
-  <!-- Webfonts: Playfair Display (headings) + Inter (body/UI) -->
+  <!-- Webfonts: Preconnect + non-blocking swap -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Plain Modular CSS -->
-  <link rel="stylesheet" href="/css/tokens.css?v=3" />
-  <link rel="stylesheet" href="/css/base.css?v=3" />
-  <link rel="stylesheet" href="/css/layout.css?v=3" />
-  <link rel="stylesheet" href="/css/components.css?v=3" />
+  <!-- Bundled & Minified Corporate CSS (4 core files -> 1 request) -->
+  <link rel="preload" href="/css/core.min.css?v=6" as="style" />
+  <link rel="stylesheet" href="/css/core.min.css?v=6" />
   <% if (typeof extraCss !== 'undefined' && Array.isArray(extraCss)) { %>
     <% extraCss.forEach(function (href) { %>
-  <link rel="stylesheet" href="<%= href.includes('?') ? href + '&v=3' : href + '?v=3' %>" />
+      <% const minHref = href.endsWith('.css') && !href.endsWith('.min.css') ? href.replace(/\.css$/, '.min.css') : href; %>
+  <link rel="stylesheet" href="<%= minHref.includes('?') ? minHref + '&v=6' : minHref + '?v=6' %>" />
     <% }); %>
   <% } %>
 
   <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
-  <script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script>
+    <% const schemaList = Array.isArray(jsonLd) ? jsonLd.filter(Boolean) : [jsonLd]; %>
+    <% schemaList.forEach(function (schema) { %>
+  <script type="application/ld+json"><%- JSON.stringify(schema).replace(/</g, '\\u003c') %></script>
+    <% }); %>
   <% } %>
 
   <%- include('analytics') %>

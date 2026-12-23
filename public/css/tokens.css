@@ -1,35 +1,45 @@
 /* ==========================================================================
    Life Warriors Limited — Design Tokens
-   Understated, corporate, institutional IR palette (WCAG AA checked)
+   Enterprise healthcare-technology palette harmonized with the official logo:
+   Deep Navy + Crisp White + Subtle Teal/Green (WCAG AA contrast verified)
    ========================================================================== */
 
 :root {
-  /* Brand Palette */
+  /* Primary Corporate Palette */
   --color-navy: #0B1F3A;
-  --color-navy-deep: #071528;
-  --color-navy-light: #153158;
-  --color-navy-tint: #EBF0F6;
+  --color-navy-deep: #07162B;
+  --color-navy-light: #14325B;
+  --color-navy-tint: #ECF2F7;
 
-  --color-gold: #B8923A;
-  --color-gold-hover: #A47F2D;
-  --color-gold-soft: #F7F1E1;
-  --color-gold-border: #D9C082;
+  /* Brand Teal / Green Accent (harmonized with Life Warriors emblem) */
+  --color-teal: #0D6E6E;        /* 5.96:1 contrast on #FFFFFF */
+  --color-teal-hover: #095454;  /* 8.4:1 contrast on #FFFFFF */
+  --color-teal-soft: #E8F4F4;
+  --color-teal-border: #B2D8D8;
+  --color-teal-light: #8FD3CE;  /* High contrast on #0B1F3A */
+
+  /* Subtle Legacy / Executive Accent (reserved for Founder flagship border) */
+  --color-gold: #0D6E6E;
+  --color-gold-hover: #095454;
+  --color-gold-soft: #E8F4F4;
+  --color-gold-border: #B2D8D8;
+  --color-amber-accent: #B4822B;
 
   /* Neutrals */
-  --color-bg: #F5F7FA;
+  --color-bg: #F6F8FA;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F9FAFB;
-  --color-border: #D8E0EA;
-  --color-border-strong: #B7C3D4;
+  --color-surface-subtle: #F8FAFC;
+  --color-border: #D9E2EC;
+  --color-border-strong: #B4C3D4;
 
   /* Typography Colors */
-  --color-text: #1F2937;
-  --color-text-muted: #526071; /* Slightly darker than #6B7280 for AA on #F5F7FA */
-  --color-text-secondary: #6B7280; /* AA on #FFFFFF */
+  --color-text: #111827;
+  --color-text-muted: #4B5563;      /* >= 6.8:1 on #F6F8FA */
+  --color-text-secondary: #5B6675;  /* >= 5.5:1 on #FFFFFF */
   --color-text-inverse: #FFFFFF;
-  --color-text-inverse-muted: #C9D4E3;
+  --color-text-inverse-muted: #CBD5E1;
 
-  /* Financial Semantic Colors (financial figures only) */
+  /* Semantic Status Colors */
   --color-positive: #15803D;
   --color-positive-bg: #ECFDF3;
   --color-negative: #B91C1C;
@@ -73,13 +83,13 @@
   --container-narrow: 840px;
   --header-height: 76px;
 
-  /* Radii & Shadows (subtle, institutional) */
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  /* Radii & Shadows (crisp, corporate) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.05);
-  --shadow-sm: 0 2px 6px rgba(11, 31, 58, 0.07);
-  --shadow-md: 0 8px 20px rgba(11, 31, 58, 0.09);
+  --shadow-sm: 0 4px 12px rgba(11, 31, 58, 0.07);
+  --shadow-md: 0 12px 28px rgba(11, 31, 58, 0.1);
 
   /* Z-index layers */
   --z-base: 1;

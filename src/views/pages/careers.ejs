@@ -7,10 +7,10 @@
   <main id="main-content">
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Careers</span>
+        <span class="eyebrow">Careers at <%= brand.legalName %></span>
         <h1>Build Dependable Healthcare Infrastructure</h1>
         <p class="page-hero__lead">
-          Join engineers, operations leads, compliance specialists, and clinical partners building transparent care delivery across India.
+          Join engineers, operations leads, verification specialists, and healthcare partners shaping transparent care delivery across India.
         </p>
       </div>
     </section>
@@ -20,21 +20,39 @@
 
     <section class="section">
       <div class="container">
+        <div class="grid grid--3" style="margin-bottom: var(--space-12);">
+          <div class="pillar-card">
+            <span class="pillar-card__index">Culture</span>
+            <h3>Accountable Execution</h3>
+            <p>We prioritize verifiable quality, clear documentation, and measurable outcomes for patients and partner providers.</p>
+          </div>
+          <div class="pillar-card pillar-card--navy">
+            <span class="pillar-card__index">Impact</span>
+            <h3>Local-First Healthcare</h3>
+            <p>Solve practical coordination challenges across regional hubs starting in Bihar, designed for pan-India expansion.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-card__index">Integrity</span>
+            <h3>Trust &amp; Data Respect</h3>
+            <p>We handle sensitive healthcare records and partner credentials with strict verification and privacy discipline.</p>
+          </div>
+        </div>
+
         <div class="section__header">
           <span class="eyebrow">Open Positions</span>
           <h2>Current Opportunities</h2>
         </div>
 
         <% if (!jobs || jobs.length === 0) { %>
-          <div class="empty-state">There are no active openings at this moment. You may send a general profile to <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a>.</div>
+          <div class="empty-state" style="margin-bottom: var(--space-10);">There are no listed openings right now. Submit a general profile below or write to <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a>.</div>
         <% } else { %>
-          <div class="grid" style="gap: var(--space-5);">
+          <div class="grid" style="gap: var(--space-5); margin-bottom: var(--space-12);">
             <% jobs.forEach(function (job) { %>
               <article class="card">
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-2);">
                   <div>
                     <span class="badge badge--navy"><%= job.department %></span>
-                    <span class="badge badge--upcoming"><%= job.employmentType %></span>
+                    <span class="badge badge--teal"><%= job.employmentType %></span>
                   </div>
                   <span class="text-xs text-secondary tabular-nums">Posted <%= formatDate(job.postedDate) %></span>
                 </div>
@@ -46,23 +64,108 @@
                 <p class="text-sm text-muted"><%= job.summary %></p>
                 <% if (job.requirements && job.requirements.length > 0) { %>
                   <ul class="text-sm text-muted">
-                    <% job.requirements.forEach(function (req) { %>
-                      <li><%= req %></li>
+                    <% job.requirements.forEach(function (reqItem) { %>
+                      <li><%= reqItem %></li>
                     <% }); %>
                   </ul>
                 <% } %>
-                <a class="btn btn--outline btn--sm" href="mailto:<%= job.applyEmail %>?subject=<%= encodeURIComponent('Application: ' + job.title) %>">
-                  Apply via Email &rarr;
-                </a>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                  <button
+                    type="button"
+                    class="btn btn--teal btn--sm"
+                    data-job-id="<%= job._id %>"
+                    data-apply-role="<%= job.title %>"
+                  >
+                    Apply Online &darr;
+                  </button>
+                  <a class="btn btn--outline btn--sm" href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>?subject=<%= encodeURIComponent('Application: ' + job.title) %>">
+                    Apply via Email
+                  </a>
+                </div>
               </article>
             <% }); %>
           </div>
         <% } %>
+
+        <!-- Online Job Application Form -->
+        <%
+          const fd = typeof formData !== 'undefined' && formData ? formData : {};
+          const fe = typeof fieldErrors !== 'undefined' && fieldErrors ? fieldErrors : {};
+        %>
+        <div class="enquiry-panel" id="apply">
+          <span class="eyebrow">Candidate Submission</span>
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Apply to Join Our Team</h2>
+          <p class="text-sm text-muted" style="margin-bottom: var(--space-5);">
+            Select a role above or submit a general application. Optional PDF resumes are accepted (max 5 MB).
+          </p>
+
+          <form action="/careers/apply" method="post" enctype="multipart/form-data" novalidate>
+            <%- include('../partials/anti-spam-fields') %>
+            <input id="apply-jobId" name="jobId" type="hidden" value="<%= fd.jobId || '' %>" />
+
+            <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="apply-jobTitle">Role / Position <span class="form-required">*</span></label>
+                <input id="apply-jobTitle" name="jobTitle" type="text" class="form-control" required maxlength="180" placeholder="e.g., Full-Stack Engineer or General Profile" value="<%= fd.jobTitle || '' %>" />
+                <% if (fe.jobTitle) { %><span class="form-error"><%= fe.jobTitle %></span><% } %>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apply-fullName">Full Name <span class="form-required">*</span></label>
+                <input id="apply-fullName" name="fullName" type="text" class="form-control" required maxlength="120" value="<%= fd.fullName || '' %>" />
+                <% if (fe.fullName) { %><span class="form-error"><%= fe.fullName %></span><% } %>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="apply-email">Email Address <span class="form-required">*</span></label>
+                <input id="apply-email" name="email" type="email" class="form-control" required maxlength="180" value="<%= fd.email || '' %>" />
+                <% if (fe.email) { %><span class="form-error"><%= fe.email %></span><% } %>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apply-phone">Phone Number</label>
+                <input id="apply-phone" name="phone" type="tel" class="form-control" maxlength="25" value="<%= fd.phone || '' %>" />
+                <% if (fe.phone) { %><span class="form-error"><%= fe.phone %></span><% } %>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="apply-location">Current City</label>
+                <input id="apply-location" name="location" type="text" class="form-control" maxlength="120" value="<%= fd.location || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apply-experience">Total Experience</label>
+                <input id="apply-experience" name="experience" type="text" class="form-control" maxlength="80" placeholder="e.g., 3 years" value="<%= fd.experience || '' %>" />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="apply-portfolio">LinkedIn / Portfolio URL (optional)</label>
+                <input id="apply-portfolio" name="portfolioOrLinkedIn" type="url" class="form-control" maxlength="300" placeholder="https://..." value="<%= fd.portfolioOrLinkedIn || '' %>" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apply-resume">Resume PDF (optional, max 5 MB)</label>
+                <input id="apply-resume" name="resume" type="file" accept="application/pdf" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: var(--space-5);">
+              <label class="form-label" for="apply-coverNote">Why do you want to join? <span class="form-required">*</span></label>
+              <textarea id="apply-coverNote" name="coverNote" rows="4" class="form-control" required maxlength="2500" placeholder="Summarize your relevant experience and interest in Life Warriors Limited…"><%= fd.coverNote || '' %></textarea>
+              <% if (fe.coverNote) { %><span class="form-error"><%= fe.coverNote %></span><% } %>
+            </div>
+
+            <button type="submit" class="btn btn--teal btn--lg">Submit Application</button>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <%- include('../partials/footer') %>
   <script src="/js/main.js" defer></script>
+  <script src="/js/forms.js" defer></script>
 </body>
 </html>

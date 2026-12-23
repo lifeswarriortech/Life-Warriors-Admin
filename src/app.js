@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const path = require('path');
 const express = require('express');
 const compression = require('compression');
@@ -9,7 +10,7 @@ const MongoStore = require('connect-mongo');
 const mongoose = require('mongoose');
 
 const env = require('./config/env');
-const { buildHelmet, globalLimiter, sanitizeInput } = require('./middleware/security');
+const { buildHelmet, permissionsPolicy, globalLimiter, sanitizeInput } = require('./middleware/security');
 const { attachCsrfToken } = require('./middleware/csrf');
 const { attachLocals } = require('./middleware/locals');
 const { notFoundHandler, globalErrorHandler } = require('./middleware/errorHandler');
@@ -28,8 +29,31 @@ function createApp() {
     app.set('trust proxy', env.TRUST_PROXY > 0 ? env.TRUST_PROXY : 1);
   }
 
-  // Silence default /favicon.ico 404s by serving our official PNG brand icon
-  app.get('/favicon.ico', (req, res) => res.redirect(302, '/img/favicon-32.png'));
+  // Request correlation ID for structured observability & incident tracing
+  app.use((req, res, next) => {
+    const incoming = req.headers['x-request-id'];
+    const reqId =
+      typeof incoming === 'string' && /^[a-zA-Z0-9_-]{8,64}$/.test(incoming)
+        ? incoming
+        : crypto.randomBytes(8).toString('hex');
+    req.id = reqId;
+    res.setHeader('X-Request-Id', reqId);
+    next();
+  });
+
+  // Canonical host enforcement (defense-in-depth behind Vercel redirect rules)
+  app.use((req, res, next) => {
+    if (env.isProd && req.hostname === 'www.lifewarriorslimited.com') {
+      return res.redirect(301, `https://lifewarriorslimited.com${req.originalUrl}`);
+    }
+    return next();
+  });
+
+  // Serve favicon directly with 200 OK (no extra 302 round-trip for browsers/crawlers)
+  app.get('/favicon.ico', (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    return res.sendFile(path.join(__dirname, '..', 'public', 'img', 'favicon-32.png'));
+  });
 
   // View engine: native EJS partials
   app.set('view engine', 'ejs');
@@ -39,13 +63,15 @@ function createApp() {
   app.use(compression());
   app.use(morgan(env.isProd ? 'combined' : 'dev'));
 
-  // Security headers (Helmet + CSP + optional HSTS)
+  // Security headers (Helmet + CSP + Permissions-Policy + optional HSTS)
   app.use(buildHelmet());
+  app.use(permissionsPolicy);
 
-  // Static assets with cache headers (no session overhead)
+  // Static assets with immutable caching for versioned bundles (no session overhead)
   app.use(
     express.static(path.join(__dirname, '..', 'public'), {
-      maxAge: env.isProd ? '7d' : 0,
+      maxAge: env.isProd ? '365d' : 0,
+      immutable: env.isProd,
       etag: true,
     })
   );

@@ -13,6 +13,8 @@ module.exports = {
   JobOpening: require('./JobOpening'),
   Faq: require('./Faq'),
   ContactInquiry: require('./ContactInquiry'),
+  InvestorEnquiry: require('./InvestorEnquiry'),
+  JobApplication: require('./JobApplication'),
   SiteConfig: require('./SiteConfig'),
   AuditLog: require('./AuditLog'),
 };

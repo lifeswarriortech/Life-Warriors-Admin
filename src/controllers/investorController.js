@@ -1,16 +1,35 @@
 'use strict';
 
 const { Document, Member, Shareholding, Faq } = require('../models');
-const { DOCUMENT_CATEGORIES } = require('../config/constants');
-const { buildAgmEventJsonLd } = require('../services/seoService');
+const {
+  DOCUMENT_CATEGORIES,
+  INVESTOR_ENQUIRY_CATEGORIES,
+  INVESTOR_INTEREST_AREAS,
+  INVESTMENT_RANGES,
+} = require('../config/constants');
+const { buildAgmEventJsonLd, buildBreadcrumbJsonLd, buildFaqPageJsonLd } = require('../services/seoService');
 
 async function renderOverview(req, res, next) {
   try {
+    const schemas = [
+      buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+      ]),
+      buildAgmEventJsonLd(res.locals.siteConfig),
+    ].filter(Boolean);
+
     res.render('pages/investors/overview', {
-      pageTitle: 'Investor Relations (SEBI Reg 46)',
-      metaDescription: 'Investor Relations disclosure index for Life Warriors Limited structured under SEBI (LODR) Regulation 46.',
+      pageTitle: 'Investor Relations & Corporate Overview',
+      metaDescription:
+        'Investment overview, healthcare market opportunity, business model, expansion roadmap, governance disclosures, and confidential investor enquiry portal for Life Warriors Limited.',
       canonicalUrl: `${res.locals.appOrigin}/investors`,
-      jsonLd: buildAgmEventJsonLd(res.locals.siteConfig),
+      jsonLd: schemas,
+      enquiryFormData: {},
+      enquiryFieldErrors: {},
+      investorCategories: INVESTOR_ENQUIRY_CATEGORIES,
+      investorInterests: INVESTOR_INTEREST_AREAS,
+      investmentRanges: INVESTMENT_RANGES,
     });
   } catch (err) {
     next(err);
@@ -35,9 +54,15 @@ async function renderFinancials(req, res, next) {
     ]);
 
     res.render('pages/investors/financials', {
-      pageTitle: 'Financial Results & Annual Reports',
-      metaDescription: 'Financial results, annual reports, and investor presentations for Life Warriors Limited.',
+      pageTitle: 'Corporate Documents & Presentations',
+      metaDescription:
+        'Official financial statements, annual reports, and investor presentations of Life Warriors Limited as released by management.',
       canonicalUrl: `${res.locals.appOrigin}/investors/financials`,
+      jsonLd: buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+        { label: 'Documents & Financials', href: '/investors/financials' },
+      ]),
       resultsDocs,
       annualReports,
       presentations,
@@ -53,14 +78,22 @@ async function renderStockShareholding(req, res, next) {
   try {
     const [shareholdingRows, shareholdingDocs] = await Promise.all([
       Shareholding.find({ isPlaceholder: { $ne: true } }).sort({ sortOrder: 1 }).lean(),
-      Document.find({ category: 'shareholding_pdf', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'shareholding_pdf', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
     ]);
     const periodLabel = shareholdingRows[0]?.periodLabel || '';
 
     res.render('pages/investors/stock-shareholding', {
-      pageTitle: 'Stock Information & Shareholding Pattern',
-      metaDescription: 'Security identifiers, listing status, and shareholding pattern disclosures of Life Warriors Limited.',
+      pageTitle: 'Corporate Status & Capital Structure',
+      metaDescription:
+        'Current corporate registration status, capital structure overview, and authorized shareholding disclosures of Life Warriors Limited.',
       canonicalUrl: `${res.locals.appOrigin}/investors/stock-shareholding`,
+      jsonLd: buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+        { label: 'Corporate Status & Equity', href: '/investors/stock-shareholding' },
+      ]),
       shareholdingRows,
       shareholdingDocs,
       periodLabel,
@@ -79,14 +112,24 @@ async function renderGovernance(req, res, next) {
       Member.find({ isActive: true, category: 'shareholder' })
         .sort({ sortOrder: 1 })
         .lean(),
-      Document.find({ category: 'policy', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'governance_report', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'policy', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
+      Document.find({ category: 'governance_report', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
     ]);
 
     res.render('pages/investors/governance', {
       pageTitle: 'Corporate Governance & Policies',
-      metaDescription: 'Board committees, corporate policies, codes of conduct, and governance reports of Life Warriors Limited.',
+      metaDescription:
+        'Board of Directors, shareholders, corporate policies, compliance framework, and governance documentation of Life Warriors Limited.',
       canonicalUrl: `${res.locals.appOrigin}/investors/governance`,
+      jsonLd: buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+        { label: 'Governance & Policies', href: '/investors/governance' },
+      ]),
       boardMembers,
       shareholders,
       policies,
@@ -100,16 +143,32 @@ async function renderGovernance(req, res, next) {
 async function renderNotices(req, res, next) {
   try {
     const [notices, votingResults, disclosures] = await Promise.all([
-      Document.find({ category: 'agm_egm_notice', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'voting_result', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
-      Document.find({ category: 'material_disclosure', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } }).sort({ publishedDate: -1 }).lean(),
+      Document.find({ category: 'agm_egm_notice', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
+      Document.find({ category: 'voting_result', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
+      Document.find({ category: 'material_disclosure', isArchived: false, isPlaceholder: { $ne: true }, fileUrl: { $ne: '' } })
+        .sort({ publishedDate: -1 })
+        .lean(),
     ]);
 
+    const schemas = [
+      buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+        { label: 'Notices & Disclosures', href: '/investors/notices' },
+      ]),
+      buildAgmEventJsonLd(res.locals.siteConfig),
+    ].filter(Boolean);
+
     res.render('pages/investors/notices', {
-      pageTitle: 'AGM / EGM Notices & Filings',
-      metaDescription: 'Shareholder meeting notices, voting results, and material disclosures for Life Warriors Limited.',
+      pageTitle: 'Corporate Notices & Disclosures',
+      metaDescription:
+        'Shareholder meeting notices, resolutions, and formal disclosures published by Life Warriors Limited.',
       canonicalUrl: `${res.locals.appOrigin}/investors/notices`,
-      jsonLd: buildAgmEventJsonLd(res.locals.siteConfig),
+      jsonLd: schemas,
       notices,
       votingResults,
       disclosures,
@@ -122,10 +181,21 @@ async function renderNotices(req, res, next) {
 async function renderFaqsGrievance(req, res, next) {
   try {
     const faqs = await Faq.find({ isActive: true }).sort({ sortOrder: 1 }).lean();
+    const schemas = [
+      buildBreadcrumbJsonLd([
+        { label: 'Home', href: '/' },
+        { label: 'Investor Relations', href: '/investors' },
+        { label: 'FAQs & Grievance', href: '/investors/faqs-grievance' },
+      ]),
+      buildFaqPageJsonLd(faqs),
+    ].filter(Boolean);
+
     res.render('pages/investors/faqs-grievance', {
       pageTitle: 'Investor FAQs & Grievance Redressal',
-      metaDescription: 'Frequently asked questions, Compliance Officer, RTA details, SCORES 2.0, and SMART ODR links.',
+      metaDescription:
+        'Frequently asked questions, Investor Relations desk, grievance escalation contacts, and regulatory reference links for Life Warriors Limited.',
       canonicalUrl: `${res.locals.appOrigin}/investors/faqs-grievance`,
+      jsonLd: schemas,
       faqs,
     });
   } catch (err) {
@@ -153,9 +223,11 @@ async function renderArchive(req, res, next) {
     ]);
 
     res.render('pages/investors/archive', {
-      pageTitle: 'Historical Regulatory Archive',
-      metaDescription: 'Permanent archive of superseded and historical filings retained under SEBI LODR Reg 46(3).',
+      pageTitle: 'Document Archive',
+      metaDescription:
+        'Permanent archive of superseded and historical corporate documents retained by Life Warriors Limited for transparency and auditability.',
       canonicalUrl: `${res.locals.appOrigin}/investors/archive`,
+      robotsContent: 'noindex, follow',
       archivedDocs,
       categories: DOCUMENT_CATEGORIES,
       selectedCategory,

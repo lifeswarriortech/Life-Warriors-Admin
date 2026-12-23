@@ -7,9 +7,9 @@
       <span class="tabular-nums">Helpline: <a href="tel:<%= brand.support.partnerHelplineTel %>"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a></span>
     </div>
     <div class="topbar__meta">
+      <a href="/careers">Careers</a>
+      <a href="/investors#investor-enquiry">Investor Enquiry</a>
       <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/data-deletion">Data Deletion</a>
-      <a href="/contact">Support</a>
     </div>
   </div>
 </div>
@@ -17,7 +17,7 @@
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="<%= brand.legalName %> home">
-      <img src="/img/logo-mark.png" alt="" width="42" height="42" style="border-radius: 6px; border: 1px solid var(--color-border); background: #FCFBF8;" />
+      <img class="brand__logo" src="/img/logo-mark.png" alt="" width="40" height="40" decoding="async" />
       <span class="brand__text">
         <span class="brand__name"><%= brand.legalName %></span>
         <span class="brand__sub"><%= brand.tagline %></span>
@@ -26,19 +26,17 @@
 
     <nav class="site-nav" aria-label="Primary navigation">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link <%= currentPath === '/' ? 'is-active' : '' %>" href="/">Home</a></li>
         <li><a class="site-nav__link <%= currentPath.startsWith('/about') ? 'is-active' : '' %>" href="/about">About</a></li>
         <li><a class="site-nav__link <%= currentPath.startsWith('/business') ? 'is-active' : '' %>" href="/business">Business</a></li>
+        <li><a class="site-nav__link <%= currentPath.startsWith('/partnerships') ? 'is-active' : '' %>" href="/partnerships">Partnerships</a></li>
         <li><a class="site-nav__link <%= currentPath.startsWith('/investors') ? 'is-active' : '' %>" href="/investors">Investors</a></li>
-        <li><a class="site-nav__link <%= currentPath.startsWith('/sustainability') ? 'is-active' : '' %>" href="/sustainability">ESG</a></li>
         <li><a class="site-nav__link <%= currentPath.startsWith('/media') ? 'is-active' : '' %>" href="/media">Media</a></li>
-        <li><a class="site-nav__link <%= currentPath.startsWith('/careers') ? 'is-active' : '' %>" href="/careers">Careers</a></li>
         <li><a class="site-nav__link <%= currentPath.startsWith('/contact') ? 'is-active' : '' %>" href="/contact">Contact</a></li>
       </ul>
     </nav>
 
     <div class="site-header__actions">
-      <a class="btn btn--gold site-header__cta" href="/book-a-meeting">Book a Meeting</a>
+      <a class="btn btn--teal site-header__cta" href="/book-a-meeting">Book a Meeting</a>
       <button
         type="button"
         class="nav-toggle"
@@ -60,13 +58,14 @@
     <ul class="mobile-nav__list">
       <li><a class="mobile-nav__link <%= currentPath === '/' ? 'is-active' : '' %>" href="/">Home</a></li>
       <li><a class="mobile-nav__link <%= currentPath.startsWith('/about') ? 'is-active' : '' %>" href="/about">About Us</a></li>
-      <li><a class="mobile-nav__link <%= currentPath.startsWith('/business') ? 'is-active' : '' %>" href="/business">Business &amp; Healthcare Platform</a></li>
-      <li><a class="mobile-nav__link <%= currentPath.startsWith('/investors') ? 'is-active' : '' %>" href="/investors">Investors (Reg 46)</a></li>
-      <li><a class="mobile-nav__link <%= currentPath.startsWith('/sustainability') ? 'is-active' : '' %>" href="/sustainability">Sustainability (ESG)</a></li>
-      <li><a class="mobile-nav__link <%= currentPath.startsWith('/media') ? 'is-active' : '' %>" href="/media">Media &amp; Press</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/business') ? 'is-active' : '' %>" href="/business">Our Business &amp; Ecosystem</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/partnerships') ? 'is-active' : '' %>" href="/partnerships">Partnerships</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/investors') ? 'is-active' : '' %>" href="/investors">Investor Relations</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/sustainability') ? 'is-active' : '' %>" href="/sustainability">Governance &amp; ESG</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/media') ? 'is-active' : '' %>" href="/media">Media &amp; News</a></li>
       <li><a class="mobile-nav__link <%= currentPath.startsWith('/careers') ? 'is-active' : '' %>" href="/careers">Careers</a></li>
-      <li><a class="mobile-nav__link <%= currentPath.startsWith('/contact') ? 'is-active' : '' %>" href="/contact">Contact &amp; Grievances</a></li>
+      <li><a class="mobile-nav__link <%= currentPath.startsWith('/contact') ? 'is-active' : '' %>" href="/contact">Contact Us</a></li>
     </ul>
-    <a class="btn btn--gold" style="width: 100%;" href="/book-a-meeting">Book a Meeting</a>
+    <a class="btn btn--teal btn--block" href="/book-a-meeting">Book a Meeting</a>
   </nav>
 </header>

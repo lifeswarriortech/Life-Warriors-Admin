@@ -1,7 +1,15 @@
 'use strict';
 
-const { NewsItem, Metric, Shareholding, SiteConfig, ContactInquiry } = require('../../models');
-const { NEWS_CATEGORIES } = require('../../config/constants');
+const {
+  NewsItem,
+  Metric,
+  Shareholding,
+  SiteConfig,
+  ContactInquiry,
+  InvestorEnquiry,
+  JobApplication,
+} = require('../../models');
+const { NEWS_CATEGORIES, INVESTOR_ENQUIRY_STATUSES } = require('../../config/constants');
 const { uploadBuffer } = require('../../config/cloudinary');
 const { recordAudit } = require('../../services/auditService');
 const { invalidateSiteConfigCache } = require('../../middleware/locals');
@@ -13,15 +21,18 @@ function slugify(str = '') {
 
 async function renderContentManager(req, res, next) {
   try {
-    const [newsItems, metrics, shareholdingRows, inquiries] = await Promise.all([
-      NewsItem.find().sort({ publishedDate: -1 }).limit(50).lean(),
-      Metric.find().sort({ section: 1, sortOrder: 1 }).lean(),
-      Shareholding.find().sort({ sortOrder: 1 }).lean(),
-      ContactInquiry.find().sort({ createdAt: -1 }).limit(30).lean(),
-    ]);
+    const [newsItems, metrics, shareholdingRows, inquiries, investorEnquiries, jobApplications] =
+      await Promise.all([
+        NewsItem.find().sort({ publishedDate: -1 }).limit(50).lean(),
+        Metric.find().sort({ section: 1, sortOrder: 1 }).lean(),
+        Shareholding.find().sort({ sortOrder: 1 }).lean(),
+        ContactInquiry.find().sort({ createdAt: -1 }).limit(30).lean(),
+        InvestorEnquiry.find().sort({ createdAt: -1 }).limit(50).lean(),
+        JobApplication.find().sort({ createdAt: -1 }).limit(50).lean(),
+      ]);
 
     res.render('admin/content', {
-      pageTitle: 'News, Metrics & Shareholding',
+      pageTitle: 'Content, Investor Enquiries & Applications',
       adminSection: 'content',
       robotsContent: 'noindex, nofollow',
       newsItems,
@@ -29,6 +40,9 @@ async function renderContentManager(req, res, next) {
       metrics,
       shareholdingRows,
       inquiries,
+      investorEnquiries,
+      investorEnquiryStatuses: INVESTOR_ENQUIRY_STATUSES,
+      jobApplications,
     });
   } catch (err) {
     next(err);
@@ -168,6 +182,62 @@ async function updateInquiryStatus(req, res, next) {
   }
 }
 
+async function updateInvestorEnquiryStatus(req, res, next) {
+  try {
+    const status = INVESTOR_ENQUIRY_STATUSES.includes(req.body.status) ? req.body.status : 'Reviewed';
+    const internalNotes = String(req.body.internalNotes || '').trim().slice(0, 1000);
+    const update = { status };
+    if (req.body.internalNotes !== undefined) update.internalNotes = internalNotes;
+
+    const enquiry = await InvestorEnquiry.findByIdAndUpdate(
+      req.params.id,
+      { $set: update },
+      { new: true }
+    );
+    if (enquiry) {
+      await recordAudit({
+        actor: req.user,
+        req,
+        action: 'INVESTOR_ENQUIRY_UPDATED',
+        entityType: 'InvestorEnquiry',
+        entityId: enquiry._id,
+        summary: `Updated investor enquiry ${enquiry.referenceId} (${enquiry.organization}) -> ${status}.`,
+      });
+      addFlash(req, 'success', `Investor enquiry ${enquiry.referenceId} updated to ${status}.`);
+    }
+    return res.redirect('/admin/content#investor-enquiries');
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function updateJobApplicationStatus(req, res, next) {
+  try {
+    const status = ['New', 'Shortlisted', 'Interviewing', 'Closed'].includes(req.body.status)
+      ? req.body.status
+      : 'New';
+    const app = await JobApplication.findByIdAndUpdate(
+      req.params.id,
+      { $set: { status } },
+      { new: true }
+    );
+    if (app) {
+      await recordAudit({
+        actor: req.user,
+        req,
+        action: 'JOB_APPLICATION_UPDATED',
+        entityType: 'JobApplication',
+        entityId: app._id,
+        summary: `Updated job application ${app.referenceId} (${app.jobTitle}) -> ${status}.`,
+      });
+      addFlash(req, 'success', `Application ${app.referenceId} updated to ${status}.`);
+    }
+    return res.redirect('/admin/content#applications');
+  } catch (err) {
+    return next(err);
+  }
+}
+
 async function renderSiteConfig(req, res, next) {
   try {
     const config = await SiteConfig.findOne({ key: 'default' }).lean();
@@ -238,6 +308,8 @@ module.exports = {
   archiveNews,
   updateMetric,
   updateInquiryStatus,
+  updateInvestorEnquiryStatus,
+  updateJobApplicationStatus,
   renderSiteConfig,
   saveSiteConfig,
 };

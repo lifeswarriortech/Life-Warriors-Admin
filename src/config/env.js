@@ -46,11 +46,11 @@ const envSchema = z.object({
   SEED_MANAGER_EMAIL: z.string().email().optional(),
   SEED_MANAGER_PASSWORD: z.string().min(8).optional(),
 
-  SEED_SUPER_ADMIN_EMAIL: z.string().email().default('admin@lifeswarrior.in'),
+  SEED_SUPER_ADMIN_EMAIL: z.string().email().default('admin@lifewarriorslimited.com'),
   SEED_SUPER_ADMIN_PASSWORD: z.string().min(8).default('ChangeMe!2026Strong'),
-  SEED_IR_MANAGER_EMAIL: z.string().email().default('ir@lifeswarrior.in'),
+  SEED_IR_MANAGER_EMAIL: z.string().email().default('ceo@lifewarriorslimited.com'),
   SEED_IR_MANAGER_PASSWORD: z.string().min(8).default('ChangeMe!2026IrMgr'),
-  SEED_CS_EMAIL: z.string().email().default('cs@lifeswarrior.in'),
+  SEED_CS_EMAIL: z.string().email().default('manager@lifewarriorslimited.com'),
   SEED_CS_PASSWORD: z.string().min(8).default('ChangeMe!2026CompSec'),
 
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
@@ -63,9 +63,9 @@ const envSchema = z.object({
   SMTP_SECURE: boolFromEnv(false),
   SMTP_USER: z.string().optional().default(''),
   SMTP_PASS: z.string().optional().default(''),
-  EMAIL_FROM: z.string().default('Life Warriors Limited <noreply@lifeswarrior.in>'),
-  IR_NOTIFICATION_EMAIL: z.string().email().default('contact@lifeswarrior.com'),
-  COMPANY_SECRETARY_EMAIL: z.string().email().default('support@lifeswarrior.com'),
+  EMAIL_FROM: z.string().default('Life Warriors Limited <noreply@lifewarriorslimited.com>'),
+  IR_NOTIFICATION_EMAIL: z.string().email().default('lifewarriorsoffical@gmail.com'),
+  COMPANY_SECRETARY_EMAIL: z.string().email().default('lifewarriorsoffical@gmail.com'),
 
   TURNSTILE_SITE_KEY: z.string().optional().default(''),
   TURNSTILE_SECRET_KEY: z.string().optional().default(''),
@@ -80,6 +80,10 @@ const envSchema = z.object({
   ANALYTICS_PROVIDER: z.string().optional().default(''),
   ANALYTICS_DOMAIN: z.string().optional().default(''),
   ANALYTICS_SCRIPT_URL: z.string().optional().default(''),
+
+  // Search Engine Verification & Analytics Hooks
+  GOOGLE_SITE_VERIFICATION: z.string().optional().default(''),
+  BING_SITE_VERIFICATION: z.string().optional().default(''),
 
   // Meta Business Verification & Developer App Settings
   META_DOMAIN_VERIFICATION_TOKEN: z.string().optional().default(''),
@@ -123,12 +127,21 @@ if (raw.NODE_ENV === 'production') {
   }
 }
 
+// Guard against accidental localhost APP_URL leaking into production canonicals/sitemaps/OG tags.
+const rawOrigin = raw.APP_URL.replace(/\/+$/, '');
+const isLocalhostOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawOrigin);
+const effectiveAppOrigin =
+  (raw.NODE_ENV === 'production' || isServerless) && isLocalhostOrigin
+    ? 'https://lifewarriorslimited.com'
+    : rawOrigin;
+
 const env = Object.freeze({
   ...raw,
   isProd: raw.NODE_ENV === 'production',
   isDev: raw.NODE_ENV === 'development',
   isTest: raw.NODE_ENV === 'test',
-  appOrigin: raw.APP_URL.replace(/\/+$/, ''),
+  isServerless,
+  appOrigin: effectiveAppOrigin,
   cloudinaryConfigured: Boolean(
     raw.CLOUDINARY_CLOUD_NAME && raw.CLOUDINARY_API_KEY && raw.CLOUDINARY_API_SECRET
   ),

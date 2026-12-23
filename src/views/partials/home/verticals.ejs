@@ -1,78 +1,60 @@
-<section class="section section--surface">
+<section class="section section--surface" data-reveal>
   <div class="container">
     <div class="section__header section__header--split">
       <div>
         <span class="eyebrow">Business Verticals</span>
-        <h2 style="margin-bottom: 0;">Integrated Patient Services &amp; Partner Solutions</h2>
+        <h2 class="mb-0">Integrated Patient Services &amp; Partner Solutions</h2>
       </div>
-      <a class="btn btn--outline" href="/business">View Full Service &amp; Roadmap Profile &rarr;</a>
+      <a class="btn btn--outline" href="/business">Explore All Services &rarr;</a>
     </div>
 
     <div class="grid grid--3">
-      <article class="card">
-        <span class="badge badge--active" style="margin-bottom: var(--space-3);">Active</span>
+      <article class="card card-lift">
+        <div class="icon-badge"><%- include('../icon', { name: 'stethoscope', size: 20 }) %></div>
+        <span class="badge badge--active mb-2">Active</span>
         <h3>Doctor Consultations</h3>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted mb-0">
           Verified specialists and general physicians searchable by department, fees, qualification, and experience across both hospital OPD duties and personal clinics.
         </p>
-        <ul class="tracking-steps" aria-label="OPD tracking steps">
-          <li>Request Sent</li>
-          <li>Confirmed</li>
-          <li>OPD Check-In</li>
-          <li>Consultation</li>
-          <li>Prescription</li>
-          <li>Completed</li>
-        </ul>
+        <p class="step-trail"><strong>6-step OPD tracking:</strong> Request &rarr; Confirmed &rarr; Check-In &rarr; Consult &rarr; Prescription &rarr; Done</p>
       </article>
 
-      <article class="card">
-        <span class="badge badge--active" style="margin-bottom: var(--space-3);">Active</span>
+      <article class="card card-lift">
+        <div class="icon-badge"><%- include('../icon', { name: 'flask', size: 20 }) %></div>
+        <span class="badge badge--active mb-2">Active</span>
         <h3>Diagnostic Lab Tests</h3>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted mb-0">
           Blood, kidney, cardiac, hormone, allergy, imaging, and genetic panels with doorstep sample collection or lab visit, NABL status visibility, and verified digital PDF reports.
         </p>
-        <ul class="tracking-steps" aria-label="Diagnostic tracking steps">
-          <li>Requested</li>
-          <li>Slot Confirmed</li>
-          <li>Sample Collected</li>
-          <li>Lab Testing</li>
-          <li>Report Ready</li>
-          <li>Completed</li>
-        </ul>
+        <p class="step-trail"><strong>6-step sample tracking:</strong> Requested &rarr; Confirmed &rarr; Collected &rarr; Testing &rarr; Ready &rarr; Done</p>
       </article>
 
-      <article class="card">
-        <span class="badge badge--active" style="margin-bottom: var(--space-3);">Active</span>
+      <article class="card card-lift">
+        <div class="icon-badge"><%- include('../icon', { name: 'home-care', size: 20 }) %></div>
+        <span class="badge badge--active mb-2">Active</span>
         <h3>Home Caregivers &amp; Nursing</h3>
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted mb-0">
           Verified staff for elderly care, post-surgery recovery, bedridden/critical care, mother-infant support, physiotherapy, and palliative care across 8h, 12h, and 24/7 shifts.
         </p>
-        <ul class="tracking-steps" aria-label="Home care tracking steps">
-          <li>Requested</li>
-          <li>Confirmed</li>
-          <li>On the Way</li>
-          <li>Care In Progress</li>
-          <li>Vitals Logged</li>
-          <li>Completed</li>
-        </ul>
+        <p class="step-trail"><strong>6-step duty tracking:</strong> Requested &rarr; Confirmed &rarr; En Route &rarr; Care &rarr; Vitals Logged &rarr; Done</p>
       </article>
     </div>
 
-    <div class="grid grid--3" style="margin-top: var(--space-6);">
+    <div class="grid grid--3 mt-6">
       <article class="card card--flat">
-        <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+        <div class="icon-badge icon-badge--navy"><%- include('../icon', { name: 'hospital', size: 20 }) %></div>
         <h4>Hospitals &amp; Clinics Directory</h4>
-        <p class="text-sm text-muted" style="margin: 0;">Verified directory showing bed capacity, facility type, distance, and on-duty doctors for direct OPD booking.</p>
+        <p class="text-sm text-muted mb-0">Verified directory showing bed capacity, facility type, distance, and on-duty doctors for direct OPD booking.</p>
       </article>
       <article class="card card--flat">
-        <span class="badge badge--active" style="margin-bottom: var(--space-2);">Active</span>
+        <div class="icon-badge icon-badge--navy"><%- include('../icon', { name: 'article', size: 20 }) %></div>
         <h4>Doctor-Authored Health Articles</h4>
-        <p class="text-sm text-muted" style="margin: 0;">Reliable symptom guides, preventive checkup checklists, and category-filtered health education written by qualified doctors.</p>
+        <p class="text-sm text-muted mb-0">Reliable symptom guides, preventive checkup checklists, and category-filtered health education written by qualified doctors.</p>
       </article>
       <article class="card card--flat">
-        <span class="badge badge--upcoming" style="margin-bottom: var(--space-2);">Preview / Roadmap</span>
+        <div class="icon-badge"><%- include('../icon', { name: 'sparkles', size: 20 }) %></div>
         <h4>MediScan AI &amp; Digital Wallet</h4>
-        <p class="text-sm text-muted" style="margin: 0;">AI report breakdowns (web preview), digital wallet &amp; online payments, pharmacy delivery, ambulance, and 7+ upcoming verticals.</p>
+        <p class="text-sm text-muted mb-0">AI report breakdowns (web preview), digital wallet &amp; online payments, pharmacy delivery, ambulance, and upcoming verticals.</p>
       </article>
     </div>
   </div>

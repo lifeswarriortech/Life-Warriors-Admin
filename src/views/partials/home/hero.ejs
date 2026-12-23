@@ -4,35 +4,24 @@
       <span class="eyebrow"><%= brand.legalName %> &middot; <%= brand.tagline %></span>
       <h1 class="hero__headline"><%= brand.heroHeadline %></h1>
       <p class="hero__lead">
-        An integrated digital healthcare platform uniting patients and verified doctors, hospitals, diagnostic pathology labs, and home caregivers — delivered with transparent pricing, real-time care tracking, and institutional governance.
+        An integrated healthcare technology platform connecting patients with verified doctors, hospitals, diagnostic pathology labs, and home caregivers — built around transparent pricing, dual booking workflows, and real-time care visibility.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--gold btn--lg" href="/book-a-meeting">Book a Meeting</a>
+        <a class="btn btn--teal btn--lg" href="/business">Explore Our Business</a>
         <a class="btn btn--outline-inverse btn--lg" href="/investors">Investor Relations</a>
-        <a class="btn btn--outline-inverse btn--lg" href="/business">Explore Platform</a>
       </div>
+      <p class="text-xs hero__footnote">
+        <%= siteConfig.listingStatus %> &middot; Initial hubs: Patna &amp; Samastipur, Bihar
+      </p>
     </div>
 
-    <aside class="hero__panel" aria-label="Platform snapshot">
-      <div class="hero__panel-title">Institutional Profile</div>
-      <ul class="hero__facts">
-        <li>
-          <strong>Dual Booking Architecture</strong>
-          <span>Direct Provider Booking &amp; Reverse Bidding Marketplace</span>
-        </li>
-        <li>
-          <strong>City-Based Local Hubs</strong>
-          <span>Active in Patna &amp; Samastipur; designed for pan-India scale</span>
-        </li>
-        <li>
-          <strong>4 Verified Partner Verticals</strong>
-          <span>Doctors, Hospitals &amp; Clinics, Diagnostic Labs, Home Caregivers</span>
-        </li>
-        <li>
-          <strong>Company Type</strong>
-          <span><%= siteConfig.listingStatus %></span>
-        </li>
-      </ul>
+    <aside class="editorial-frame editorial-frame--hero" aria-label="Integrated healthcare ecosystem visual">
+      <img src="/img/editorial-ecosystem.svg" alt="Connected healthcare network diagram linking patients, doctors, hospitals, diagnostic labs, and home caregivers" width="640" height="400" decoding="async" fetchpriority="high" />
+      <div class="editorial-caption">
+        <span>4 Verified Verticals</span>
+        <span>Direct &amp; Reverse Bidding</span>
+        <span>Local Hub Model</span>
+      </div>
     </aside>
   </div>
 </section>

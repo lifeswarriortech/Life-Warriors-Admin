@@ -89,6 +89,8 @@ router.post(
 router.post('/content/news/:id/archive', requireAuth, requireRole(ROLES.CEO), verifyCsrf, contentController.archiveNews);
 router.post('/content/metrics/:id', requireAuth, requireRole(ROLES.CEO), verifyCsrf, contentController.updateMetric);
 router.post('/content/inquiries/:id/status', requireAuth, requireRole(ROLES.CEO), verifyCsrf, contentController.updateInquiryStatus);
+router.post('/content/investor-enquiries/:id/status', requireAuth, requireRole(ROLES.CEO), verifyCsrf, contentController.updateInvestorEnquiryStatus);
+router.post('/content/applications/:id/status', requireAuth, requireRole(ROLES.CEO), verifyCsrf, contentController.updateJobApplicationStatus);
 
 // Site & Statutory Configuration (CEO ONLY)
 router.get('/site-config', requireAuth, requireRole(ROLES.CEO), contentController.renderSiteConfig);

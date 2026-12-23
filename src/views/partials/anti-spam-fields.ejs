@@ -1,0 +1,9 @@
+<input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+<input type="hidden" name="_formToken" value="<%= typeof formToken !== 'undefined' ? formToken : '' %>" />
+<div class="hp-field" aria-hidden="true">
+  <label for="hp-website">Leave this field blank</label>
+  <input id="hp-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+</div>
+<% if (typeof turnstileSiteKey !== 'undefined' && turnstileSiteKey) { %>
+<div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>" style="margin-bottom: var(--space-3);"></div>
+<% } %>

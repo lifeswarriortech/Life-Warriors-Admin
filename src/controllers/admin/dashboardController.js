@@ -1,7 +1,15 @@
 'use strict';
 
 const { ROLES } = require('../../config/constants');
-const { Appointment, Document, AuditLog, ContactInquiry, Member } = require('../../models');
+const {
+  Appointment,
+  Document,
+  AuditLog,
+  ContactInquiry,
+  InvestorEnquiry,
+  JobApplication,
+  Member,
+} = require('../../models');
 
 async function renderDashboard(req, res, next) {
   try {
@@ -19,6 +27,8 @@ async function renderDashboard(req, res, next) {
       activeDocs,
       archivedDocs,
       newInquiries,
+      newInvestorEnquiries,
+      newJobApplications,
       bookableMembers,
       recentAudit,
     ] = await Promise.all([
@@ -35,6 +45,8 @@ async function renderDashboard(req, res, next) {
       isCeo ? Document.countDocuments({ isArchived: false }) : 0,
       isCeo ? Document.countDocuments({ isArchived: true }) : 0,
       isCeo ? ContactInquiry.countDocuments({ status: 'New' }) : 0,
+      isCeo ? InvestorEnquiry.countDocuments({ status: 'New' }) : 0,
+      isCeo ? JobApplication.countDocuments({ status: 'New' }) : 0,
       isCeo ? Member.countDocuments({ isActive: true, isBookable: true }) : 0,
       isCeo ? AuditLog.find().sort({ createdAt: -1 }).limit(8).lean() : [],
     ]);
@@ -49,6 +61,8 @@ async function renderDashboard(req, res, next) {
         activeDocs,
         archivedDocs,
         newInquiries,
+        newInvestorEnquiries,
+        newJobApplications,
         bookableMembers,
       },
       recentAudit,

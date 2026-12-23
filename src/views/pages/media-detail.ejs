@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { extraCss: ['/css/home.css'] }) %>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container container--narrow">
+        <div style="margin-bottom: var(--space-3);">
+          <span class="badge badge--teal"><%= item.category.replace('_', ' ') %></span>
+          <span class="text-xs tabular-nums" style="color: #CBD5E1; margin-left: var(--space-2);">
+            Published <%= formatDate(item.publishedDate) %> &middot; <%= item.sourceLabel || brand.legalName %>
+          </span>
+        </div>
+        <h1 style="font-size: clamp(1.7rem, 4vw, 2.5rem);"><%= item.title %></h1>
+        <p class="page-hero__lead"><%= item.summary %></p>
+      </div>
+    </section>
+
+    <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'Media', href: '/media' }, { label: item.title }] }) %>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <article class="card article-body">
+          <% if (item.body) { %>
+            <% String(item.body).split(/\n{2,}/).forEach(function (para) { %>
+              <p><%= para.trim() %></p>
+            <% }); %>
+          <% } else { %>
+            <p><%= item.summary %></p>
+          <% } %>
+
+          <% if (item.pdfUrl || item.externalUrl) { %>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border);">
+              <% if (item.pdfUrl) { %>
+                <a class="btn btn--teal btn--sm" href="<%= item.pdfUrl %>" target="_blank" rel="noopener noreferrer">Download Official PDF &darr;</a>
+              <% } %>
+              <% if (item.externalUrl) { %>
+                <a class="btn btn--outline btn--sm" href="<%= item.externalUrl %>" target="_blank" rel="noopener noreferrer">External Reference ↗</a>
+              <% } %>
+            </div>
+          <% } %>
+        </article>
+
+        <div style="margin-top: var(--space-8); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); align-items: center;">
+          <a class="btn btn--outline btn--sm" href="/media">&larr; Back to Media &amp; News</a>
+          <a class="btn btn--teal btn--sm" href="/contact">Media Enquiry</a>
+        </div>
+
+        <% if (related && related.length > 0) { %>
+          <section style="margin-top: var(--space-12);">
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-4);">More Updates</h2>
+            <div class="grid grid--3">
+              <% related.forEach(function (rel) { %>
+                <article class="news-card">
+                  <div class="card__meta tabular-nums"><%= formatDate(rel.publishedDate) %></div>
+                  <h3 style="font-size: var(--text-base);"><a href="/media/<%= rel.slug %>" style="text-decoration:none;color:inherit;"><%= rel.title %></a></h3>
+                  <a class="text-xs" href="/media/<%= rel.slug %>">Read article &rarr;</a>
+                </article>
+              <% }); %>
+            </div>
+          </section>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -18,9 +18,9 @@
     <%- include('../partials/breadcrumb', { breadcrumbs: [{ label: 'About Us' }] }) %>
     <%- include('../partials/flash') %>
 
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="container">
-        <div class="grid grid--2" style="gap: var(--space-10);">
+        <div class="grid grid--2 items-center gap-10">
           <div>
             <span class="eyebrow">Our Story</span>
             <h2>From Fragmented Calls to One Accountable Care Platform</h2>
@@ -30,29 +30,31 @@
             <p>
               <strong><%= brand.legalName %></strong> (<%= brand.alternateName %>) was founded to unify patients and verified healthcare providers — doctors, hospitals, diagnostic pathology labs, and home caregivers — inside a single digital platform accessible on both mobile apps and web portals.
             </p>
-            <p>
+            <p class="mb-0">
               Our city-based operating model starts with deep local supply density in Bihar&rsquo;s key hubs (<strong>Patna</strong> and <strong>Samastipur</strong>), ensuring reliable doorstep service and verified fulfillment before replicating city playbooks across India.
             </p>
           </div>
-          <div class="grid" style="gap: var(--space-5);">
-            <article class="card" style="border-top: 3px solid var(--color-navy);">
-              <h3>Vision &amp; Promise</h3>
-              <p class="text-sm text-muted" style="margin: 0;">
-                <em>&ldquo;<%= brand.tagline %>&rdquo;</em> — To give every household transparent pricing, credential-verified providers, doorstep convenience, and real-time care tracking in one place.
-              </p>
-            </article>
-            <article class="card" style="border-top: 3px solid var(--color-gold);">
-              <h3>Mission</h3>
-              <p class="text-sm text-muted" style="margin: 0;">
-                To digitize local healthcare supply across Tier-1, Tier-2, and Tier-3 India through standardized onboarding, dual booking modes (Direct Booking &amp; Reverse Bidding), and digital medical record continuity.
-              </p>
-            </article>
+          <div class="editorial-frame">
+            <img src="/img/editorial-clinic.svg" alt="Minimalist visual representing Life Warriors integrated digital care coordination" width="640" height="400" loading="lazy" decoding="async" />
           </div>
+        </div>
+
+        <div class="grid grid--2 mt-8">
+          <article class="pillar-card pillar-card--navy">
+            <div class="icon-badge icon-badge--navy"><%- include('../partials/icon', { name: 'trend', size: 20 }) %></div>
+            <h3>Vision &amp; Promise</h3>
+            <p><em>&ldquo;<%= brand.tagline %>&rdquo;</em> — To give every household transparent pricing, credential-verified providers, doorstep convenience, and real-time care tracking in one place.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'shield', size: 20 }) %></div>
+            <h3>Mission</h3>
+            <p>To digitize local healthcare supply across Tier-1, Tier-2, and Tier-3 India through standardized onboarding, dual booking modes (Direct Booking &amp; Reverse Bidding), and digital medical record continuity.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="directors" class="section section--surface">
+    <section id="directors" class="section section--surface" data-reveal>
       <div class="container">
         <div class="section__header">
           <span class="eyebrow">Board of Directors</span>
@@ -66,7 +68,7 @@
       </div>
     </section>
 
-    <section id="shareholders" class="section">
+    <section id="shareholders" class="section" data-reveal>
       <div class="container">
         <div class="section__header">
           <span class="eyebrow">Leadership &amp; Shareholders</span>
@@ -80,24 +82,27 @@
       </div>
     </section>
 
-    <section id="trust" class="section section--surface">
+    <section id="trust" class="section section--surface" data-reveal>
       <div class="container">
         <div class="section__header">
           <span class="eyebrow">Trust &amp; Verification</span>
-          <h2>Certifications, Compliance &amp; Quality Standards</h2>
+          <h2>Compliance &amp; Quality Standards</h2>
         </div>
         <div class="grid grid--3">
           <article class="card card--flat">
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'shield', size: 20 }) %></div>
             <h4>Verified Partner Onboarding</h4>
-            <p class="text-sm text-muted" style="margin: 0;">Mobile OTP verification plus manual review of medical degrees, registration licences, NABL/establishment certificates, and government/tax IDs before any provider goes live.</p>
+            <p class="text-sm text-muted mb-0">Mobile OTP verification plus manual review of medical degrees, registration licences, NABL/establishment certificates, and government/tax IDs before any provider goes live.</p>
           </article>
           <article class="card card--flat">
+            <div class="icon-badge icon-badge--navy"><%- include('../partials/icon', { name: 'flask', size: 20 }) %></div>
             <h4>NABL Status Transparency</h4>
-            <p class="text-sm text-muted" style="margin: 0;">Diagnostic lab listings explicitly display NABL accreditation status, fasting rules, sample type, and expected report turnaround times before booking confirmation.</p>
+            <p class="text-sm text-muted mb-0">Diagnostic lab listings explicitly display NABL accreditation status, fasting rules, sample type, and expected report turnaround times before booking confirmation.</p>
           </article>
           <article class="card card--flat">
-            <h4>Awards &amp; Recognition</h4>
-            <p class="text-sm text-muted" style="margin: 0;">Recognitions, healthcare quality benchmarks, and formal certifications will be published here as verified documentation is issued.</p>
+            <div class="icon-badge"><%- include('../partials/icon', { name: 'article', size: 20 }) %></div>
+            <h4>Recognitions &amp; Milestones</h4>
+            <p class="text-sm text-muted mb-0">Formal recognitions, quality benchmarks, and statutory registrations will be published here strictly as verified documentation is issued.</p>
           </article>
         </div>
       </div>

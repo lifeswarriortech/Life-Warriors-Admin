@@ -1,0 +1,103 @@
+<%
+  const fd = typeof enquiryFormData !== 'undefined' && enquiryFormData ? enquiryFormData : {};
+  const fe = typeof enquiryFieldErrors !== 'undefined' && enquiryFieldErrors ? enquiryFieldErrors : {};
+  const cats = typeof investorCategories !== 'undefined' ? investorCategories : [];
+  const interests = typeof investorInterests !== 'undefined' ? investorInterests : [];
+  const ranges = typeof investmentRanges !== 'undefined' ? investmentRanges : [];
+  const srcPage = typeof sourcePage !== 'undefined' ? sourcePage : currentPath || '/investors';
+%>
+<div class="enquiry-panel" id="investor-enquiry">
+  <span class="eyebrow">Confidential Management Channel</span>
+  <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Investor &amp; Strategic Partner Enquiry</h2>
+  <p class="text-sm text-muted" style="margin-bottom: var(--space-5);">
+    Reach the management team directly regarding investment interest, strategic partnerships, or institutional briefings. Enquiries are stored securely, restricted to authorized management, and never displayed publicly.
+  </p>
+
+  <div id="investor-enquiry-status" class="enquiry-status" role="status" aria-live="polite" hidden></div>
+
+  <form id="investor-enquiry-form" action="/api/investor-enquiries" method="post" novalidate>
+    <%- include('../anti-spam-fields') %>
+    <input type="hidden" name="sourcePage" value="<%= srcPage %>" />
+
+    <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+      <div class="form-group">
+        <label class="form-label" for="inv-fullName">Full Name <span class="form-required">*</span></label>
+        <input id="inv-fullName" name="fullName" type="text" class="form-control" required maxlength="120" value="<%= fd.fullName || '' %>" aria-invalid="<%= fe.fullName ? 'true' : 'false' %>" />
+        <div class="form-error" data-field-error="fullName" <%= fe.fullName ? '' : 'hidden' %>><%= fe.fullName || '' %></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inv-organization">Organization / Investment Firm <span class="form-required">*</span></label>
+        <input id="inv-organization" name="organization" type="text" class="form-control" required maxlength="180" value="<%= fd.organization || '' %>" aria-invalid="<%= fe.organization ? 'true' : 'false' %>" />
+        <div class="form-error" data-field-error="organization" <%= fe.organization ? '' : 'hidden' %>><%= fe.organization || '' %></div>
+      </div>
+    </div>
+
+    <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+      <div class="form-group">
+        <label class="form-label" for="inv-email">Official Email Address <span class="form-required">*</span></label>
+        <input id="inv-email" name="email" type="email" class="form-control" required maxlength="180" value="<%= fd.email || '' %>" aria-invalid="<%= fe.email ? 'true' : 'false' %>" />
+        <div class="form-error" data-field-error="email" <%= fe.email ? '' : 'hidden' %>><%= fe.email || '' %></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inv-phone">Contact Number (optional)</label>
+        <input id="inv-phone" name="phone" type="tel" class="form-control" maxlength="25" placeholder="+91 ..." value="<%= fd.phone || '' %>" aria-invalid="<%= fe.phone ? 'true' : 'false' %>" />
+        <div class="form-error" data-field-error="phone" <%= fe.phone ? '' : 'hidden' %>><%= fe.phone || '' %></div>
+      </div>
+    </div>
+
+    <div class="form-grid form-grid--2" style="margin-bottom: var(--space-4);">
+      <div class="form-group">
+        <label class="form-label" for="inv-category">Investor Category <span class="form-required">*</span></label>
+        <select id="inv-category" name="investorCategory" class="form-control" required aria-invalid="<%= fe.investorCategory ? 'true' : 'false' %>">
+          <option value="">Select category…</option>
+          <% cats.forEach(function (c) { %>
+            <option value="<%= c %>" <%= fd.investorCategory === c ? 'selected' : '' %>><%= c %></option>
+          <% }); %>
+        </select>
+        <div class="form-error" data-field-error="investorCategory" <%= fe.investorCategory ? '' : 'hidden' %>><%= fe.investorCategory || '' %></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inv-interest">Investment / Discussion Interest <span class="form-required">*</span></label>
+        <select id="inv-interest" name="investmentInterest" class="form-control" required aria-invalid="<%= fe.investmentInterest ? 'true' : 'false' %>">
+          <option value="">Select interest area…</option>
+          <% interests.forEach(function (area) { %>
+            <option value="<%= area %>" <%= fd.investmentInterest === area ? 'selected' : '' %>><%= area %></option>
+          <% }); %>
+        </select>
+        <div class="form-error" data-field-error="investmentInterest" <%= fe.investmentInterest ? '' : 'hidden' %>><%= fe.investmentInterest || '' %></div>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-4);">
+      <label class="form-label" for="inv-range">Proposed Investment Range (optional)</label>
+      <select id="inv-range" name="investmentRange" class="form-control">
+        <option value="">Prefer not to specify yet</option>
+        <% ranges.forEach(function (rng) { %>
+          <option value="<%= rng %>" <%= fd.investmentRange === rng ? 'selected' : '' %>><%= rng %></option>
+        <% }); %>
+      </select>
+      <div class="form-error" data-field-error="investmentRange" <%= fe.investmentRange ? '' : 'hidden' %>><%= fe.investmentRange || '' %></div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-4);">
+      <label class="form-label" for="inv-message">Message &amp; Context <span class="form-required">*</span></label>
+      <textarea id="inv-message" name="message" rows="4" class="form-control" required maxlength="2500" placeholder="Share your organization background, focus area, and preferred next steps…" aria-invalid="<%= fe.message ? 'true' : 'false' %>"><%= fd.message || '' %></textarea>
+      <div class="form-error" data-field-error="message" <%= fe.message ? '' : 'hidden' %>><%= fe.message || '' %></div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: var(--space-5);">
+      <label class="checkbox-row">
+        <input type="checkbox" name="privacyConsent" value="true" required <%= fd.privacyConsent ? 'checked' : '' %> />
+        <span class="text-sm text-muted">
+          I agree to the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and acknowledge that submitting this inquiry does not constitute an offer to sell or solicit securities.
+        </span>
+      </label>
+      <div class="form-error" data-field-error="privacyConsent" <%= fe.privacyConsent ? '' : 'hidden' %>><%= fe.privacyConsent || '' %></div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);">
+      <button type="submit" class="btn btn--teal btn--lg">Submit Confidential Enquiry</button>
+      <a class="text-sm" href="/book-a-meeting">Or book a scheduled call &rarr;</a>
+    </div>
+  </form>
+</div>

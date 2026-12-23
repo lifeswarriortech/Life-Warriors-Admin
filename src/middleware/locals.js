@@ -5,6 +5,7 @@ const { BRAND } = require('../config/constants');
 const { SiteConfig } = require('../models');
 const { formatDate, formatDateTime } = require('../utils/dateTime');
 const { consumeFlash } = require('../utils/flash');
+const { issueFormToken } = require('./antiSpam');
 
 let cachedConfig = null;
 let cachedAt = 0;
@@ -97,6 +98,10 @@ async function attachLocals(req, res, next) {
     res.locals.formatDateTime = formatDateTime;
     res.locals.metaVerificationToken = env.META_DOMAIN_VERIFICATION_TOKEN || '';
     res.locals.metaAppId = env.META_APP_ID || '';
+    res.locals.googleSiteVerification = env.GOOGLE_SITE_VERIFICATION || '';
+    res.locals.bingSiteVerification = env.BING_SITE_VERIFICATION || '';
+    res.locals.turnstileSiteKey = env.turnstileConfigured ? env.TURNSTILE_SITE_KEY : '';
+    res.locals.formToken = issueFormToken();
     res.locals.socialLinks = {
       facebook: env.FACEBOOK_URL || '',
       instagram: env.INSTAGRAM_URL || '',

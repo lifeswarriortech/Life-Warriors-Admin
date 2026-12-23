@@ -7,10 +7,10 @@
   <main id="main-content">
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Contact &amp; Statutory Details</span>
-        <h1>Corporate, Investor &amp; Partner Contacts</h1>
+        <span class="eyebrow">Contact &amp; Dedicated Channels</span>
+        <h1>Reach <%= brand.legalName %></h1>
         <p class="page-hero__lead">
-          Reach our registered office, Investor Relations desk, Company Secretary &amp; Compliance Officer, or provider onboarding support.
+          Dedicated paths for general corporate inquiries, investor relations, healthcare partnerships, media requests, and grievance redressal.
         </p>
       </div>
     </section>
@@ -20,6 +20,30 @@
 
     <section class="section">
       <div class="container">
+        <!-- Quick Routing Cards -->
+        <div class="grid grid--4" style="margin-bottom: var(--space-10);">
+          <a class="card" href="#contact-form" style="text-decoration:none;border-top:3px solid var(--color-navy);">
+            <div class="pillar-card__index">General</div>
+            <h3 style="font-size:var(--text-base);margin:var(--space-1) 0;">General Enquiries</h3>
+            <p class="text-xs text-muted" style="margin:0;">Support, feedback, and corporate information.</p>
+          </a>
+          <a class="card" href="/investors#investor-enquiry" style="text-decoration:none;border-top:3px solid var(--color-teal);">
+            <div class="pillar-card__index">Investors</div>
+            <h3 style="font-size:var(--text-base);margin:var(--space-1) 0;">Investor Relations</h3>
+            <p class="text-xs text-muted" style="margin:0;">Confidential investor &amp; VC/PE enquiry form &rarr;</p>
+          </a>
+          <a class="card" href="/partnerships" style="text-decoration:none;border-top:3px solid var(--color-navy);">
+            <div class="pillar-card__index">Healthcare</div>
+            <h3 style="font-size:var(--text-base);margin:var(--space-1) 0;">Partner Onboarding</h3>
+            <p class="text-xs text-muted" style="margin:0;">Hospitals, doctors, diagnostic labs &amp; caregivers &rarr;</p>
+          </a>
+          <a class="card" href="/book-a-meeting?purpose=media" style="text-decoration:none;border-top:3px solid var(--color-teal);">
+            <div class="pillar-card__index">Press</div>
+            <h3 style="font-size:var(--text-base);margin:var(--space-1) 0;">Media &amp; Briefings</h3>
+            <p class="text-xs text-muted" style="margin:0;">Book a leadership briefing slot &rarr;</p>
+          </a>
+        </div>
+
         <div class="grid grid--2" style="gap: var(--space-8); align-items: start;">
           <div class="grid" style="gap: var(--space-5);">
             <article class="card">
@@ -29,7 +53,8 @@
                 <%= siteConfig.registeredOffice %>
               </p>
               <p class="text-xs tabular-nums text-secondary" style="margin: 0;">
-                Website: <a href="<%= brand.websiteUrl %>"><%= brand.domain %></a>
+                Website: <a href="<%= brand.websiteUrl %>"><%= brand.domain %></a><br />
+                Status: <%= siteConfig.listingStatus %>
                 <% if (siteConfig.cin) { %><br />CIN: <%= siteConfig.cin %><% } %>
                 <% if (siteConfig.gstin) { %><br />GSTIN: <%= siteConfig.gstin %><% } %>
                 <% if (siteConfig.isin) { %><br />ISIN: <%= siteConfig.isin %><% } %>
@@ -37,7 +62,7 @@
             </article>
 
             <article class="card">
-              <h3>Investor Relations Contact</h3>
+              <h3>Investor Relations Desk</h3>
               <p class="text-sm text-muted" style="margin: 0;">
                 <strong><%= siteConfig.irContact.name %></strong> — <%= siteConfig.irContact.designation %><br />
                 Email: <a href="mailto:<%= siteConfig.irContact.email %>"><%= siteConfig.irContact.email %></a><br />
@@ -46,7 +71,7 @@
             </article>
 
             <article class="card">
-              <h3>Compliance &amp; Grievance Officer</h3>
+              <h3>Compliance &amp; Grievance Desk</h3>
               <p class="text-sm text-muted" style="margin: 0;">
                 <strong><%= siteConfig.complianceOfficer.name %></strong> — <%= siteConfig.complianceOfficer.designation %><br />
                 Email: <a href="mailto:<%= siteConfig.complianceOfficer.email %>"><%= siteConfig.complianceOfficer.email %></a><br />
@@ -55,11 +80,7 @@
             </article>
 
             <article class="card card--flat">
-              <h3>Patient &amp; Healthcare Partner Support</h3>
-              <p class="text-sm text-muted" style="margin-bottom: var(--space-2);">
-                <strong>Official Support Email:</strong>
-                <a href="mailto:<%= siteConfig.supportEmail || brand.support.primaryEmail %>"><%= siteConfig.supportEmail || brand.support.primaryEmail %></a>
-              </p>
+              <h3>Support Hours &amp; Emergency Notice</h3>
               <p class="text-sm text-muted tabular-nums" style="margin-bottom: var(--space-2);">
                 <strong>Helpline:</strong> <a href="tel:<%= brand.support.partnerHelplineTel %>"><%= siteConfig.supportPhone || brand.support.partnerHelpline %></a><br />
                 <span class="text-xs"><%= brand.support.supportHours %></span>
@@ -70,20 +91,21 @@
             </article>
           </div>
 
-          <article class="card">
+          <article class="enquiry-panel" id="contact-form">
+            <span class="eyebrow">Protected Inquiry Form</span>
             <h2 style="font-size: var(--text-2xl);">Send an Inquiry or Grievance</h2>
-            <p class="text-sm text-muted">For meeting requests with leadership, please use <a href="/book-a-meeting">Book a Meeting</a>.</p>
+            <p class="text-sm text-muted">For dedicated investment discussions, please use our <a href="/investors#investor-enquiry">Investor Enquiry Form</a>. For leadership calls, use <a href="/book-a-meeting">Book a Meeting</a>.</p>
 
             <form action="/contact" method="post" novalidate>
-              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <%- include('../partials/anti-spam-fields') %>
 
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label" for="inquiry-type">Inquiry Type <span class="form-required">*</span></label>
                   <select id="inquiry-type" name="type" class="form-control" required>
-                    <option value="general" <%= formData?.type === 'general' ? 'selected' : '' %>>General Corporate Inquiry</option>
-                    <option value="grievance" <%= formData?.type === 'grievance' ? 'selected' : '' %>>Investor Grievance Redressal</option>
+                    <option value="general" <%= formData?.type === 'general' ? 'selected' : '' %>>General Corporate / Media Inquiry</option>
                     <option value="partner" <%= formData?.type === 'partner' ? 'selected' : '' %>>Healthcare Partner / Provider Onboarding</option>
+                    <option value="grievance" <%= formData?.type === 'grievance' ? 'selected' : '' %>>Grievance Redressal</option>
                   </select>
                 </div>
 
@@ -123,7 +145,7 @@
                 </div>
 
                 <div>
-                  <button type="submit" class="btn btn--gold">Submit Inquiry</button>
+                  <button type="submit" class="btn btn--teal btn--lg">Submit Inquiry</button>
                 </div>
               </div>
             </form>

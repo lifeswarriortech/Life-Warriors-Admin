@@ -10,9 +10,11 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "build:assets": "node scripts/build-assets.js",
     "seed": "node src/seeds/seed.js",
     "seed:sync-passwords": "node src/seeds/seed.js --sync-passwords",
-    "check:syntax": "node scripts/check-syntax.js"
+    "check:syntax": "node scripts/check-syntax.js",
+    "test": "node scripts/test-unit.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

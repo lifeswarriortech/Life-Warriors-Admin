@@ -49,7 +49,7 @@ function labelFor(list, value) {
 function generateAppointmentIcs(appointment, member, method = 'REQUEST') {
   const purposeLabel = labelFor(APPOINTMENT_PURPOSES, appointment.purpose);
   const modeLabel = labelFor(MEETING_MODES, appointment.mode);
-  const organizerEmail = env.IR_NOTIFICATION_EMAIL || 'contact@lifeswarrior.com';
+  const organizerEmail = env.IR_NOTIFICATION_EMAIL || 'lifewarriorsoffical@gmail.com';
   const status = method === 'CANCEL' ? 'CANCELLED' : 'CONFIRMED';
 
   const summary = `${BRAND.legalName} — ${purposeLabel} (${appointment.referenceId})`;

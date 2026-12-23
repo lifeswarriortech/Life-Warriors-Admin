@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<%- include('../../partials/head', { extraCss: ['/css/investors.css'] }) %>
+<%- include('../../partials/head', { extraCss: ['/css/investors.css', '/css/home.css'] }) %>
 <body>
   <%- include('../../partials/header') %>
 
@@ -8,105 +8,143 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Investor Relations</span>
-        <h1>SEBI LODR Regulation 46 Disclosures</h1>
+        <h1>Investor Relations &amp; Corporate Overview</h1>
         <p class="page-hero__lead">
-          Centralized repository for financial statements, annual reports, governance policies, shareholding patterns, statutory notices, and shareholder grievance redressal.
+          Transparent corporate profile, healthcare market opportunity, business model, expansion strategy, and confidential investor enquiry portal for <%= brand.legalName %>.
         </p>
       </div>
     </section>
 
-    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investors' }] }) %>
+    <%- include('../../partials/breadcrumb', { breadcrumbs: [{ label: 'Investor Relations' }] }) %>
     <%- include('../../partials/flash') %>
 
     <section class="section">
       <div class="container ir-layout">
         <%- include('../../partials/investors/subnav', { activeTab: 'overview' }) %>
 
-        <div>
+        <div class="grid" style="gap: var(--space-8);">
           <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.financialsLastUpdated }) %>
 
-          <div class="grid grid--2" style="margin-bottom: var(--space-8);">
-            <article class="card">
-              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Latest Results</div>
-              <h3 style="margin: var(--space-2) 0;"><%= siteConfig.latestResultsLabel %></h3>
-              <a class="text-sm" href="/investors/financials">Go to Financial Results &rarr;</a>
-            </article>
-            <article class="card">
-              <div class="text-xs text-secondary" style="text-transform: uppercase; letter-spacing: 0.05em;">Upcoming Annual General Meeting</div>
-              <h3 class="tabular-nums" style="margin: var(--space-2) 0;"><%= siteConfig.nextAgmDateLabel %></h3>
-              <p class="text-xs text-muted" style="margin: 0;"><%= siteConfig.nextAgmVenue %></p>
-            </article>
+          <!-- Honest Corporate Status Banner -->
+          <div class="card" style="border-left: 4px solid var(--color-teal); background: var(--color-surface-subtle);">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-bottom:var(--space-2);">
+              <span class="badge badge--teal"><%= siteConfig.listingStatus %></span>
+              <span class="text-xs text-muted">Not publicly listed on NSE or BSE</span>
+            </div>
+            <p class="text-sm text-muted" style="margin: 0;">
+              <%= brand.legalName %> is building an integrated regional healthcare ecosystem with governance structures modeled for institutional clarity and future readiness. Statutory financial filings, valuation metrics, or investor decks are shared only through authorized management review and never fabricated.
+            </p>
           </div>
 
-          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Regulation 46(2) Disclosure Directory</h2>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Disclosure Item</th>
-                  <th scope="col">Reference</th>
-                  <th scope="col" class="text-right">Section</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Details of business &amp; operational verticals</td>
-                  <td class="text-xs text-muted">Reg 46(2)(a)</td>
-                  <td class="text-right"><a href="/business">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Terms &amp; conditions of Independent Directors</td>
-                  <td class="text-xs text-muted">Reg 46(2)(b)</td>
-                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Composition of various Board committees</td>
-                  <td class="text-xs text-muted">Reg 46(2)(c)</td>
-                  <td class="text-right"><a href="/investors/governance#committees">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Code of Conduct &amp; Whistle Blower / Vigil Mechanism</td>
-                  <td class="text-xs text-muted">Reg 46(2)(d)-(e)</td>
-                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Related Party Transactions &amp; Material Subsidiaries Policies</td>
-                  <td class="text-xs text-muted">Reg 46(2)(g)-(h)</td>
-                  <td class="text-right"><a href="/investors/governance#policies">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Grievance Redressal, Compliance Officer &amp; RTA Details</td>
-                  <td class="text-xs text-muted">Reg 46(2)(j)-(k)</td>
-                  <td class="text-right"><a href="/investors/faqs-grievance">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Financial Results &amp; Annual Reports</td>
-                  <td class="text-xs text-muted">Reg 46(2)(l)</td>
-                  <td class="text-right"><a href="/investors/financials">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Shareholding Pattern &amp; Stock Information</td>
-                  <td class="text-xs text-muted">Reg 46(2)(m)</td>
-                  <td class="text-right"><a href="/investors/stock-shareholding">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>AGM / EGM Notices, Voting Results &amp; Material Disclosures</td>
-                  <td class="text-xs text-muted">Reg 46(2)(n)-(o)</td>
-                  <td class="text-right"><a href="/investors/notices">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>BRSR / Sustainability Disclosures</td>
-                  <td class="text-xs text-muted">Reg 34(2)(f)</td>
-                  <td class="text-right"><a href="/sustainability">View &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>Archival Repository (minimum 5 years)</td>
-                  <td class="text-xs text-muted">Reg 46(3)</td>
-                  <td class="text-right"><a href="/investors/archive">View &rarr;</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <!-- Investment Overview Pillars -->
+          <section>
+            <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Investment Overview &amp; Positioning</h2>
+            <div class="grid grid--2">
+              <article class="pillar-card">
+                <span class="pillar-card__index">Problem Addressed</span>
+                <h3>Fragmented Local Healthcare</h3>
+                <p>Patients in Tier-2 and Tier-3 cities call clinics, diagnostic labs, and nursing agencies individually with limited price visibility or booking tracking. Life Warriors unifies verified care inside one city-based ecosystem.</p>
+              </article>
+              <article class="pillar-card pillar-card--navy">
+                <span class="pillar-card__index">Differentiated Model</span>
+                <h3>Dual Booking Modes</h3>
+                <p><strong>Direct Booking</strong> serves patients who already know their preferred provider; <strong>Reverse Bidding Marketplace</strong> lets families broadcast a single lab or home-care request to compare verified local quotes side-by-side.</p>
+              </article>
+              <article class="pillar-card">
+                <span class="pillar-card__index">Growth Strategy</span>
+                <h3>Hub-by-Hub Regional Scale</h3>
+                <p>Establishing verified provider supply across Samastipur and Patna, Bihar first — building repeatable verification, dispatch, and reporting workflows designed to expand city by city across India.</p>
+              </article>
+              <article class="pillar-card pillar-card--navy">
+                <span class="pillar-card__index">Technology Foundation</span>
+                <h3>Web &amp; Mobile Care Infrastructure</h3>
+                <p>Step-by-step live order tracking, NABL/credential verification checklists, digital PDF report delivery, personal health records vault, and MediScan AI (currently in web preview mode).</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Product Readiness Separation -->
+          <section>
+            <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Platform Readiness Status</h2>
+            <div class="status-split">
+              <div class="status-column status-column--active">
+                <span class="badge badge--active" style="margin-bottom: var(--space-2);">Operational</span>
+                <ul class="text-sm text-muted" style="margin: 0; padding-left: 1.1rem;">
+                  <li>Doctor Clinic &amp; OPD Bookings</li>
+                  <li>Diagnostic Lab Tests &amp; Home Collection</li>
+                  <li>Home Caregivers &amp; Nursing Shifts</li>
+                  <li>Hospital &amp; Clinic Directory</li>
+                  <li>Health Articles &amp; Digital Records Vault</li>
+                </ul>
+              </div>
+              <div class="status-column status-column--preview">
+                <span class="badge badge--teal" style="margin-bottom: var(--space-2);">Preview / Coming Soon</span>
+                <ul class="text-sm text-muted" style="margin: 0; padding-left: 1.1rem;">
+                  <li>MediScan AI (web preview mode)</li>
+                  <li>In-App Wallet &amp; Online Payments (currently Pay at Visit)</li>
+                </ul>
+              </div>
+              <div class="status-column status-column--planned">
+                <span class="badge badge--navy" style="margin-bottom: var(--space-2);">Planned Roadmap</span>
+                <ul class="text-sm text-muted" style="margin: 0; padding-left: 1.1rem;">
+                  <li>Online Medicine Delivery &amp; Ambulance Support</li>
+                  <li>Clinical Home Nursing &amp; Physiotherapy</li>
+                  <li>Dental, Vaccination, Nutrition &amp; Blood Bank</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Corporate Documents Availability Directory -->
+          <section>
+            <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Corporate Documents &amp; Disclosures</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Section</th>
+                    <th scope="col">Availability</th>
+                    <th scope="col" class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Business Model &amp; Ecosystem Architecture</td>
+                    <td><span class="badge badge--active">Published</span></td>
+                    <td class="text-right"><a href="/business">Explore &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td>Leadership, Board of Directors &amp; Shareholders</td>
+                    <td><span class="badge badge--active">Published</span></td>
+                    <td class="text-right"><a href="/investors/governance">View Governance &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td>Audited Financial Statements &amp; Investor Deck</td>
+                    <td><span class="badge badge--navy">Available on Request / Audit</span></td>
+                    <td class="text-right"><a href="/investors/financials">View Section &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td>Corporate Registration &amp; Capital Structure</td>
+                    <td><span class="badge badge--teal">MCA In Process</span></td>
+                    <td class="text-right"><a href="/investors/stock-shareholding">View Status &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td>Corporate Notices &amp; Resolutions</td>
+                    <td><span class="badge badge--navy">Updated as Issued</span></td>
+                    <td class="text-right"><a href="/investors/notices">View Notices &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td>Investor FAQs &amp; Grievance Redressal</td>
+                    <td><span class="badge badge--active">Published</span></td>
+                    <td class="text-right"><a href="/investors/faqs-grievance">View FAQs &rarr;</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Confidential Investor Enquiry Form -->
+          <%- include('../../partials/investors/enquiry-form', { sourcePage: '/investors' }) %>
         </div>
       </div>
     </section>
@@ -114,5 +152,6 @@
 
   <%- include('../../partials/footer') %>
   <script src="/js/main.js" defer></script>
+  <script src="/js/forms.js" defer></script>
 </body>
 </html>

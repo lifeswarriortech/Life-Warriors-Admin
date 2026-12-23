@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Minimalist healthcare platform architecture visual">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F9FB"/>
+      <stop offset="100%" stop-color="#E4F0F0"/>
+    </linearGradient>
+    <linearGradient id="tealCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D6E6E"/>
+      <stop offset="100%" stop-color="#094F54"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#canvas)"/>
+  <!-- Calm architectural framing lines -->
+  <circle cx="520" cy="70" r="120" fill="#0D6E6E" fill-opacity="0.06"/>
+  <circle cx="90" cy="340" r="110" fill="#0B1F3A" fill-opacity="0.05"/>
+  <!-- Abstract portal window frame -->
+  <rect x="64" y="54" width="512" height="292" rx="16" fill="#FFFFFF" stroke="#CFDCE8" stroke-width="1.5"/>
+  <rect x="64" y="54" width="512" height="36" rx="16" fill="#0B1F3A"/>
+  <rect x="64" y="76" width="512" height="14" fill="#0B1F3A"/>
+  <circle cx="92" cy="72" r="4.5" fill="#8FD3CE" fill-opacity="0.9"/>
+  <circle cx="109" cy="72" r="4.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <circle cx="126" cy="72" r="4.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <!-- Left column cards (verified care slots) -->
+  <rect x="92" y="114" width="214" height="70" rx="10" fill="#F2F7FA" stroke="#D7E2EC"/>
+  <rect x="110" y="132" width="34" height="34" rx="8" fill="#0D6E6E" fill-opacity="0.14"/>
+  <path d="M127 141 v16 M119 149 h16" stroke="#0D6E6E" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="158" y="134" width="124" height="10" rx="5" fill="#0B1F3A" fill-opacity="0.82"/>
+  <rect x="158" y="152" width="88" height="8" rx="4" fill="#64748B" fill-opacity="0.45"/>
+
+  <rect x="92" y="198" width="214" height="70" rx="10" fill="#FFFFFF" stroke="#B2D8D8" stroke-width="1.4"/>
+  <rect x="110" y="216" width="34" height="34" rx="8" fill="url(#tealCard)"/>
+  <path d="M120 233 l5 5 10-10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="218" width="116" height="10" rx="5" fill="#0D6E6E"/>
+  <rect x="158" y="236" width="96" height="8" rx="4" fill="#64748B" fill-opacity="0.42"/>
+
+  <rect x="92" y="282" width="214" height="40" rx="8" fill="#ECF2F7"/>
+  <rect x="110" y="297" width="142" height="10" rx="5" fill="#0B1F3A" fill-opacity="0.22"/>
+  <!-- Right column (digital tracking timeline visual) -->
+  <rect x="330" y="114" width="218" height="208" rx="12" fill="url(#tealCard)"/>
+  <rect x="356" y="140" width="92" height="8" rx="4" fill="#8FD3CE"/>
+  <rect x="356" y="158" width="154" height="14" rx="5" fill="#FFFFFF" fill-opacity="0.92"/>
+  <!-- Stepper bars -->
+  <line x1="366" y1="202" x2="366" y2="288" stroke="#8FD3CE" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="366" cy="204" r="6" fill="#FFFFFF"/>
+  <rect x="386" y="199" width="128" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.88"/>
+  <circle cx="366" cy="242" r="6" fill="#8FD3CE"/>
+  <rect x="386" y="237" width="108" height="9" rx="4.5" fill="#8FD3CE" fill-opacity="0.72"/>
+  <circle cx="366" cy="280" r="6" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="386" y="275" width="94" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.32"/>
+</svg>
