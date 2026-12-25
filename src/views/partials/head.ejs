@@ -56,12 +56,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Bundled & Minified Corporate CSS (4 core files -> 1 request) -->
-  <link rel="preload" href="/css/core.min.css?v=6" as="style" />
-  <link rel="stylesheet" href="/css/core.min.css?v=6" />
+  <link rel="preload" href="/css/core.min.css?v=7" as="style" />
+  <link rel="stylesheet" href="/css/core.min.css?v=7" />
   <% if (typeof extraCss !== 'undefined' && Array.isArray(extraCss)) { %>
     <% extraCss.forEach(function (href) { %>
       <% const minHref = href.endsWith('.css') && !href.endsWith('.min.css') ? href.replace(/\.css$/, '.min.css') : href; %>
-  <link rel="stylesheet" href="<%= minHref.includes('?') ? minHref + '&v=6' : minHref + '?v=6' %>" />
+  <link rel="stylesheet" href="<%= minHref.includes('?') ? minHref + '&v=7' : minHref + '?v=7' %>" />
     <% }); %>
   <% } %>
 

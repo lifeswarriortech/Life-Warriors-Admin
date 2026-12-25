@@ -46,7 +46,7 @@
 
     <div class="form-group">
       <span class="form-label">Meeting Mode <span class="form-required">*</span></span>
-      <div class="choice-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+      <div class="choice-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));">
         <% modes.forEach(function (m) { %>
           <label class="choice-card">
             <input type="radio" name="mode" value="<%= m.value %>" required <%= wizard.mode === m.value ? 'checked' : '' %> />

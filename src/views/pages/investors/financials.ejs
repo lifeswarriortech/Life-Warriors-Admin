@@ -23,7 +23,7 @@
           <%- include('../../partials/investors/disclaimer-bar', { lastUpdated: siteConfig.financialsLastUpdated }) %>
 
           <form class="filter-bar" method="get" action="/investors/financials">
-            <div class="form-group" style="min-width: 180px;">
+            <div class="form-group" style="flex: 1 1 180px; min-width: 0;">
               <label class="form-label" for="fy-filter">Financial Year</label>
               <select id="fy-filter" name="fy" class="form-control">
                 <option value="">All Years</option>

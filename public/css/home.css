@@ -126,16 +126,22 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
-@media (max-width: 380px) {
+@media (max-width: 379px) {
   .metrics-strip__grid { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 380px) and (max-width: 639px) {
+  .metrics-strip__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
   .metrics-strip__grid { gap: var(--space-4); grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 1024px) {
-  .metrics-strip__grid { grid-template-columns: repeat(5, 1fr); }
+  .metrics-strip__grid { gap: var(--space-4); grid-template-columns: repeat(5, 1fr); }
 }
 
 /* Mode Comparison Cards */

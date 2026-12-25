@@ -32,7 +32,7 @@ main, section, article, aside, header, footer {
 }
 
 a, p, li, dd, td, th, h1, h2, h3, h4 {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4 {
