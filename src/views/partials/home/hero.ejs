@@ -1,26 +1,129 @@
-<section class="hero">
+<section class="hero" aria-label="Introduction">
+  <div class="hero__bg-pattern" aria-hidden="true"></div>
   <div class="container hero__grid">
-    <div>
-      <span class="eyebrow"><%= brand.legalName %> &middot; <%= brand.tagline %></span>
-      <h1 class="hero__headline"><%= brand.heroHeadline %></h1>
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="hero__badge-dot" aria-hidden="true"></span>
+        <span>Integrated Healthcare Ecosystem &middot; Patna &amp; Samastipur</span>
+      </div>
+
+      <h1 class="hero__headline">
+        Building healthcare infrastructure for the <span class="hero__accent">next generation</span> of India.
+      </h1>
+
       <p class="hero__lead">
-        An integrated healthcare technology platform connecting patients with verified doctors, hospitals, diagnostic pathology labs, and home caregivers — built around transparent pricing, dual booking workflows, and real-time care visibility.
+        <strong><%= brand.legalName %></strong> connects patients with verified doctors, hospitals, diagnostic labs, and home caregivers — with transparent pricing, side-by-side quote comparison, and real-time care tracking.
       </p>
+
       <div class="hero__actions">
-        <a class="btn btn--teal btn--lg" href="/business">Explore Our Business</a>
+        <a class="btn btn--teal btn--lg hero__btn-primary" href="/business">
+          <span>Explore Our Business</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
         <a class="btn btn--outline-inverse btn--lg" href="/investors">Investor Relations</a>
       </div>
-      <p class="text-xs hero__footnote">
-        <%= siteConfig.listingStatus %> &middot; Initial hubs: Patna &amp; Samastipur, Bihar
-      </p>
+
+      <ul class="hero__pillars" aria-label="Core platform standards">
+        <li>
+          <span class="hero__pillar-check" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          </span>
+          <span>OTP &amp; Licence-Verified Providers</span>
+        </li>
+        <li>
+          <span class="hero__pillar-check" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          </span>
+          <span>Dual Booking Modes</span>
+        </li>
+        <li>
+          <span class="hero__pillar-check" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          </span>
+          <span>Digital Records Vault</span>
+        </li>
+      </ul>
     </div>
 
-    <aside class="editorial-frame editorial-frame--hero" aria-label="Integrated healthcare ecosystem visual">
-      <img src="/img/editorial-ecosystem.svg" alt="Connected healthcare network diagram linking patients, doctors, hospitals, diagnostic labs, and home caregivers" width="640" height="400" decoding="async" fetchpriority="high" />
-      <div class="editorial-caption">
-        <span>4 Verified Verticals</span>
-        <span>Direct &amp; Reverse Bidding</span>
-        <span>Local Hub Model</span>
+    <aside class="hero-showcase" aria-label="Life Warriors platform overview">
+      <div class="hero-showcase__top">
+        <div>
+          <div class="hero-showcase__eyebrow">Platform Architecture</div>
+          <div class="hero-showcase__title">One Unified Care Network</div>
+        </div>
+        <span class="hero-showcase__live">
+          <span class="hero-showcase__live-dot" aria-hidden="true"></span>
+          Active
+        </span>
+      </div>
+
+      <div class="hero-showcase__modes" role="list" aria-label="Booking modes">
+        <div class="hero-mode" role="listitem">
+          <span class="hero-mode__num">01</span>
+          <div>
+            <strong>Direct Booking</strong>
+            <span>Choose provider, fees &amp; slot</span>
+          </div>
+        </div>
+        <div class="hero-mode hero-mode--teal" role="listitem">
+          <span class="hero-mode__num">02</span>
+          <div>
+            <strong>Reverse Bidding</strong>
+            <span>1 request, multiple local quotes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase__grid" role="list" aria-label="Verified healthcare verticals">
+        <a class="hero-tile" href="/business" role="listitem">
+          <span class="hero-tile__icon"><%- include('../icon', { name: 'stethoscope', size: 18 }) %></span>
+          <span class="hero-tile__text">
+            <strong>Doctors</strong>
+            <span>Clinic &amp; OPD</span>
+          </span>
+        </a>
+        <a class="hero-tile" href="/business" role="listitem">
+          <span class="hero-tile__icon"><%- include('../icon', { name: 'hospital', size: 18 }) %></span>
+          <span class="hero-tile__text">
+            <strong>Hospitals</strong>
+            <span>Directory &amp; Rosters</span>
+          </span>
+        </a>
+        <a class="hero-tile" href="/business" role="listitem">
+          <span class="hero-tile__icon"><%- include('../icon', { name: 'flask', size: 18 }) %></span>
+          <span class="hero-tile__text">
+            <strong>Diagnostic Labs</strong>
+            <span>Home Pickup &amp; PDF</span>
+          </span>
+        </a>
+        <a class="hero-tile" href="/business" role="listitem">
+          <span class="hero-tile__icon"><%- include('../icon', { name: 'home-care', size: 18 }) %></span>
+          <span class="hero-tile__text">
+            <strong>Home Care</strong>
+            <span>8h / 12h / 24&times;7</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-track">
+        <div class="hero-track__label">
+          <span>Live 6-Step Care Tracking</span>
+          <span class="hero-track__meta">Real-Time Status</span>
+        </div>
+        <div class="hero-track__bar" aria-hidden="true">
+          <span class="hero-track__fill"></span>
+        </div>
+        <div class="hero-track__steps">
+          <span>Requested</span>
+          <span>Confirmed</span>
+          <span>In Progress</span>
+          <span>Completed</span>
+        </div>
+      </div>
+
+      <div class="hero-showcase__foot">
+        <span><%= siteConfig.listingStatus %></span>
+        <a href="/partnerships">Partner With Us &rarr;</a>
       </div>
     </aside>
   </div>
