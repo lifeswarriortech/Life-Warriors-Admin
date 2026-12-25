@@ -1,63 +1,63 @@
-<section class="section">
+<section class="section" data-reveal>
   <div class="container">
     <div class="section__header section__header--split">
       <div>
-        <span class="eyebrow">Investor Relations</span>
-        <h2 style="margin-bottom: 0;">Investor Snapshot</h2>
+        <span class="eyebrow">For Investors &amp; Strategic Partners</span>
+        <h2 class="mb-0">Executive Investor Snapshot</h2>
       </div>
       <span class="last-updated tabular-nums">Last updated: <%= formatDate(siteConfig.financialsLastUpdated) %></span>
     </div>
 
     <div class="snapshot-grid">
       <div class="quote-box">
-        <div class="text-xs text-muted" style="text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;">
-          Corporate &amp; Listing Status
+        <div class="badge badge--teal mb-3">Confidential Investor Desk</div>
+        <div class="quote-box__price mb-2">
+          <%= siteConfig.listingStatus %>
         </div>
-        <div class="quote-box__price tabular-nums" style="margin: var(--space-2) 0;">
-          <%= siteConfig.stockSnapshot.priceLabel %>
-        </div>
-        <p class="text-sm text-muted" style="margin-bottom: var(--space-4);">
-          <%= siteConfig.stockSnapshot.exchangeNote %> &middot; <%= siteConfig.stockSnapshot.asOnLabel %>
+        <p class="text-sm text-muted mb-5">
+          We maintain transparent, pre-listing corporate disclosures — no inflated metrics, no fictional financial projections. Audited records, capital structure details, and management briefings are shared directly with verified investors upon enquiry.
         </p>
 
-        <div class="grid grid--2" style="gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+        <div class="grid grid--2 gap-4" style="padding-top: var(--space-4); border-top: 1px solid var(--color-border); margin-bottom: var(--space-5);">
           <div>
-            <div class="text-xs text-secondary">Corporate Status</div>
-            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><%= siteConfig.listingStatus %></div>
+            <div class="text-xs text-secondary">Initial Operating Hubs</div>
+            <div class="text-sm text-navy" style="font-weight: 600;">Patna &amp; Samastipur, Bihar</div>
           </div>
           <div>
-            <div class="text-xs text-secondary">Investor Desk</div>
-            <div class="text-sm" style="font-weight: 600; color: var(--color-navy);"><a href="/investors#investor-enquiry">Direct Enquiry &rarr;</a></div>
+            <div class="text-xs text-secondary">Governance Structure</div>
+            <div class="text-sm text-navy" style="font-weight: 600;">3 Directors &middot; 4 Shareholders</div>
           </div>
           <% if (siteConfig.cin) { %>
             <div>
               <div class="text-xs text-secondary">CIN</div>
-              <div class="text-xs tabular-nums" style="color: var(--color-navy);"><%= siteConfig.cin %></div>
+              <div class="text-xs tabular-nums text-navy"><%= siteConfig.cin %></div>
             </div>
           <% } %>
           <% if (siteConfig.gstin) { %>
             <div>
               <div class="text-xs text-secondary">GSTIN</div>
-              <div class="text-xs tabular-nums" style="color: var(--color-navy);"><%= siteConfig.gstin %></div>
+              <div class="text-xs tabular-nums text-navy"><%= siteConfig.gstin %></div>
             </div>
           <% } %>
-          <% if (siteConfig.isin) { %>
-            <div>
-              <div class="text-xs text-secondary">ISIN</div>
-              <div class="text-xs tabular-nums" style="color: var(--color-navy);"><%= siteConfig.isin %></div>
-            </div>
-          <% } %>
+        </div>
+
+        <div class="flex-wrap">
+          <a class="btn btn--teal" href="/investors#investor-enquiry">Submit Investor Enquiry &rarr;</a>
+          <a class="btn btn--outline" href="/book-a-meeting?purpose=investor_shareholder">Schedule 1-on-1 Call</a>
         </div>
       </div>
 
       <div>
+        <div class="text-xs text-muted mb-3" style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;">
+          Investor Data Room &amp; Briefings
+        </div>
         <ul class="quick-links">
-          <li><a href="/investors/financials">Financial Results &amp; Annual Reports <span>&rarr;</span></a></li>
+          <li><a href="/investors">Investment Overview &amp; Readiness Matrix <span>&rarr;</span></a></li>
+          <li><a href="/business">Business Model, Moat &amp; Roadmap <span>&rarr;</span></a></li>
+          <li><a href="/investors/governance">Board, Shareholders &amp; Governance Policies <span>&rarr;</span></a></li>
           <li><a href="/investors/stock-shareholding">Corporate Status &amp; Capital Structure <span>&rarr;</span></a></li>
-          <li><a href="/investors/governance">Corporate Governance &amp; Policies <span>&rarr;</span></a></li>
-          <li><a href="/investors/notices">Corporate Notices &amp; Disclosures <span>&rarr;</span></a></li>
-          <li><a href="/investors/faqs-grievance">Investor FAQs &amp; Grievance Redressal <span>&rarr;</span></a></li>
-          <li><a href="/investors#investor-enquiry">Submit Confidential Investor Enquiry <span>&rarr;</span></a></li>
+          <li><a href="/investors/financials">Documents &amp; Presentations <span>&rarr;</span></a></li>
+          <li><a href="/investors/faqs-grievance">Investor FAQs &amp; Compliance Desk <span>&rarr;</span></a></li>
         </ul>
       </div>
     </div>
